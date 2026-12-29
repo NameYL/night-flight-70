@@ -2,7 +2,7 @@
 
 在锦江水面加速，穿过安顺廊桥的拱洞，在天府街区的玻璃连廊之间选择下一条线路。竞速局限时 70 秒，自由飞行没有倒计时。
 
-[**下载离线游玩包**](https://github.com/NameYL/night-flight-70/raw/refs/heads/main/%E5%A4%9C%E8%88%AA70-%E7%A6%BB%E7%BA%BF%E6%B8%B8%E7%8E%A9.zip)　·　[源码](src)　·　[性能与验收报告](性能与验收报告.md)　·　[技术说明](技术说明.md)
+[**直接开始游戏**](https://nameyl.github.io/night-flight-70/)　·　[**Windows 离线包**](https://github.com/NameYL/night-flight-70/raw/refs/heads/main/NightFlight70-Windows.zip)　·　[**Mac 离线包**](https://github.com/NameYL/night-flight-70/raw/refs/heads/main/%E5%A4%9C%E8%88%AA70-%E7%A6%BB%E7%BA%BF%E6%B8%B8%E7%8E%A9.zip)　·　[源码](src)　·　[性能与验收报告](性能与验收报告.md)　·　[技术说明](技术说明.md)
 
 ![夜航 70 主菜单，穿越机悬停在锦江与安顺廊桥上空](reports/skin-menu.jpg)
 
@@ -12,9 +12,21 @@
 | --- | --- |
 | ![九眼桥追尾视角](reports/04-after-river.jpg) | ![玻璃连廊和紫色支线](reports/04-after-lowroute.jpg) |
 
-## 下载游玩
+## 手机和电脑直接玩
 
-下载上面的 ZIP 并解压，再打开其中的 `game/NightFlight70.html`。请使用支持 WebGL 2 的桌面浏览器。GitHub 的代码预览页不会运行游戏。
+[打开《夜航 70》](https://nameyl.github.io/night-flight-70/) 或用手机相机扫码。无需启动电脑或连接同一 Wi-Fi。建议使用支持 WebGL 2 的 Safari、Chrome 或 Edge。首次打开需要网络，成绩与设置保存在当前浏览器本地。
+
+<img src="reports/play-qr.png" width="170" alt="夜航 70 线上游戏二维码">
+
+手机横屏后点 **飞行教学** 或 **自由飞行**。街机模式用右摇杆前进、刹车和转向，用左摇杆升降、平移。按住超频加速，高速时点翻滚。遇到卡顿时打开设置，将画质切到「性能」。
+
+![手机横屏触控飞行](reports/mobile-flight.png)
+
+## 离线游玩
+
+### 在 Windows 上起飞
+
+下载 [Windows ZIP](https://github.com/NameYL/night-flight-70/raw/refs/heads/main/NightFlight70-Windows.zip)，右键选择「全部解压」，进入 NightFlight70 文件夹，双击 **Play-NightFlight70.bat**。也可以把其中的 `game/NightFlight70.html` 拖入 Edge 或 Chrome。无需安装程序或管理员权限。
 
 ### 在 Mac 上起飞
 
@@ -83,7 +95,7 @@ npm test
 npm run build
 ```
 
-构建输出位于 `game/NightFlight70.html`。下载完整源码后，可用浏览器打开 `reports/index.html`，拖动分隔线查看五轮实机对照。
+构建输出为完全相同的 `game/NightFlight70.html` 和 `docs/index.html`。执行 `python3 qa/package.py` 和 `python3 qa/package_windows.py` 生成两个平台的离线包。下载完整源码后，可用浏览器打开 `reports/index.html`，拖动分隔线查看五轮实机对照。
 
 ## 项目文件
 

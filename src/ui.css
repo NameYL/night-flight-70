@@ -59,21 +59,21 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
 #photo label{display:flex;align-items:center;gap:.6em}#photo b{gap:.6em}#photo input{width:9vw}#replay progress{width:66%;accent-color:var(--y)}.dot{background:#ff5937;display:inline-block;width:.55em;height:.55em;margin-right:.52em;border-radius:50%;animation:pulse .6s infinite alternate}
 #toast{position:absolute;left:50%;top:9%;transform:translateX(-50%);background:#081025de;border-left:3px solid var(--y);padding:.72em 1.5em;z-index:8;pointer-events:none}#toast:empty,#perf:empty,#touch{display:none}#perf{position:absolute;right:8px;bottom:5px;background:#081125aa;padding:3px 6px;font:11px monospace;color:#9ef6de;pointer-events:none}
 @keyframes reveal{from{opacity:0}}@keyframes pulse{from{opacity:.35}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(1em)}}@keyframes tick{from{opacity:0;scale:1.3}18%,64%{opacity:1;scale:1}to{opacity:0;scale:.88}}@keyframes medal{from{opacity:0;top:32%}12%,73%{opacity:1;top:28%}to{opacity:0;top:23%}}
-@media(pointer:coarse){#touch{display:block;pointer-events:auto}#help,.hints{display:none}.stick,#touch button{position:absolute;bottom:6%;border:1px solid #fff7;background:#01112755;border-radius:50%;height:19vmin;width:19vmin;display:grid;place-items:center;touch-action:none}.stick b{border-radius:50%;background:#fff6;display:block;width:43%;height:43%}.stick:first-child{left:5%}.stick:nth-child(2){right:5%}#touch button{right:calc(6% + 20vmin);width:11vmin;height:11vmin}#touch #nitro{bottom:calc(6% + 13vmin);background:#ffce2dcc;color:#050918}.bl,.br{bottom:calc(8% + 20vmin);font-size:.75em}#lesson{bottom:calc(9% + 22vmin)}}
+@media(any-pointer:coarse){#touch{display:block;pointer-events:auto}#help,.hints{display:none}.stick,#touch button{position:absolute;bottom:6%;border:1px solid #fff7;background:#01112755;border-radius:50%;height:19vmin;width:19vmin;display:grid;place-items:center;touch-action:none}.stick b{border-radius:50%;background:#fff6;display:block;width:43%;height:43%}.stick:first-child{left:5%}.stick:nth-child(2){right:5%}#touch button{right:calc(6% + 20vmin);width:11vmin;height:11vmin}#touch #nitro{bottom:calc(6% + 13vmin);background:#ffce2dcc;color:#050918}.bl,.br{bottom:calc(8% + 20vmin);font-size:.75em}#lesson{bottom:calc(9% + 22vmin)}}
 @media(max-aspect-ratio:112/100){.place span,.hints{display:none}#home{background:linear-gradient(180deg,#030d20b0,transparent 43%,#02061ae6)}#brand{width:72vw;left:14vw;top:13%}.logo span{font-size:18.55vw}.english span{font-size:2.64vw}.english{margin-top:.42em}#nav{top:auto;bottom:16%;left:22vw;width:56vw;font-size:min(3.1vw,1.58vh)}#home footer{justify-content:center;font-size:1.1em}#photo footer{font-size:.9em}#photo footer>span{display:none}.toolbar{gap:.65em}#clock{font-size:2em}.tr,.tl{font-size:.75em}#help{display:none}#lesson{bottom:38%;font-size:.94em;width:90%}.bl,.br{font-size:.8em}#card{padding:1.5em}}
 @media(max-height:510px) and (min-aspect-ratio:112/100){:root{--s:clamp(9px,2.15vh,11px)}#nav{width:40vh;top:48%}#brand{top:17%}#card{font-size:12px}#help{display:none}}
 
 #nav button{border-left-width:2px} .logo svg{margin-left:.02em} #help kbd{font-size:.95em} #help{padding:.42em .7em;border-radius:4px;background:#0309165e} #help:empty{display:none}
 #hud.explore .tr,#hud.explore #timeBar{display:none}
 #hud.clean{opacity:0}
-@media (pointer:coarse){.br button{min-height:3em;min-width:3em}#photo footer span{display:none}#photo footer{gap:.3em}#photo .cta{padding:.6em}#photo input{width:16vw}}
+@media (any-pointer:coarse){.br button{min-height:3em;min-width:3em}#photo footer span{display:none}#photo footer{gap:.3em}#photo .cta{padding:.6em}#photo input{width:16vw}}
 #turnCue:not(:empty){display:block;font-size:1.05em;background:var(--y);color:#0a1021;padding:.28em .74em;transform:skew(-8deg);text-shadow:none;margin-top:.52em;font-weight:800}
 #delta{font:650 .76em system-ui;margin-top:.76em;letter-spacing:.03em;color:var(--cyan)}
 #ghostLabel{position:absolute;transform:translate(-50%,-182%);font:800 italic .7em Arial;letter-spacing:.07em;color:#82f8ff;filter:drop-shadow(0 0 4px #001b2a);background:#091630a6;padding:.18em .46em}
 #playbackScore{color:var(--y);font:bold italic 1.2em Arial}
 #touch #touchReset{right:auto;left:calc(6% + 20vmin)}
 #hud.acro #touch [data-action=roll]{display:none}
-@media(pointer:coarse){
+@media(any-pointer:coarse){
  .br{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:end}
  .br .over,.br .battery{grid-column:1/3}
  .br .battery{margin-bottom:.45em}
@@ -86,12 +86,12 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
  #photo footer input{width:14vw}
  #nav button,.tool,.row button{min-height:32px}
 }
-@media(pointer:coarse){
+@media(any-pointer:coarse){
  .br{bottom:calc(9.5% + 22.5vmin)}
  #touch #nitro{bottom:calc(6% + 12.25vmin)}
  #lesson{max-width:49%}
 }
-@media(pointer:coarse) and (max-aspect-ratio:1/1){
+@media(any-pointer:coarse) and (max-aspect-ratio:1/1){
  #lesson{max-width:82%;bottom:38%}
 }
 
@@ -160,7 +160,7 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
  #lvDesc{font-size:min(2.6vw,1.5vh);letter-spacing:0}
  #mount{font-size:min(3vw,1.75vh);gap:.5em;padding:.95em 1.12em;margin-bottom:.52em}
 }
-@media(pointer:coarse){#previewInfo>span span,#showFx kbd,#leave kbd,#locker kbd{display:none}}
+@media(any-pointer:coarse){#previewInfo>span span,#showFx kbd,#leave kbd,#locker kbd{display:none}}
 @media(max-height:540px) and (min-aspect-ratio:1/1){
  #shelf{top:4vh}#bayTitle{margin:3.4vh 0 2.4vh}#airframes button{height:15.1vh}
  #airframes button b{font-size:2.08vh}#lvDesc{font-size:1.95vh}#mount{padding:.88em 1.1em;font-size:2.48vh}
@@ -168,7 +168,7 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
 }
 @media(max-width:410px){#record span{display:none}#locker{font-size:1em;left:calc(var(--px) + 7.1em)}}
 @media(max-width:350px){.place b{display:none}#locker{left:calc(var(--px) + 3.5em)}}
-@media(pointer:coarse){
+@media(any-pointer:coarse){
  #leave,#showFx,#mount,#collection button,#locker{min-height:32px}
  #collection button{padding-bottom:.28em}
  #leave,#showFx{font-size:max(11px,.94em)}
@@ -179,4 +179,24 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
  #lvDesc{font-size:min(2.55vw,1.55vh)}
  #bill{bottom:54vh}
  #brand{width:min(72vw,44vh);left:50%;transform:translateX(-50%)}.logo span{font-size:min(18.55vw,11.34vh)}.english span{font-size:min(2.64vw,1.62vh)}
+}
+/* Keep controls clear of phone notches and home indicators in either orientation. */
+@media(any-pointer:coarse){
+ :root{--cutL:max(5vw,env(safe-area-inset-left,0px) + 6px);--cutR:max(5vw,env(safe-area-inset-right,0px) + 6px);--cutB:max(6vh,env(safe-area-inset-bottom,0px) + 4px)}
+ body,html{overscroll-behavior:none;-webkit-touch-callout:none}
+ .stick:first-child,.tl,.bl{left:var(--cutL)}
+ .stick:nth-child(2),.tr,.br{right:var(--cutR)}
+ .stick,#touch button{bottom:var(--cutB)}
+ #touch button{right:calc(var(--cutR) + 21vmin)}
+ #touch #touchReset{left:calc(var(--cutL) + 21vmin)}
+ #touch #nitro{bottom:calc(var(--cutB) + 12.25vmin)}
+ header,footer{left:max(var(--px),var(--cutL));right:max(var(--px),var(--cutR))}
+ .br,.bl{bottom:calc(var(--cutB) + 3.5vh + 22.5vmin)}
+ #home footer{bottom:max(calc(var(--py) + .6em),env(safe-area-inset-bottom,0px) + 8px)}
+ #home header,#locker,#photo header,#replay header{top:max(var(--py),env(safe-area-inset-top,0px) + 4px)}
+}
+@media(any-pointer:coarse) and (min-aspect-ratio:113/100){
+ #locker{top:auto;right:var(--cutR)}
+ #shelf{left:var(--cutL)}
+ #previewInfo,#bill{right:var(--cutR)}
 }

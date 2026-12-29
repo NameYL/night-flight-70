@@ -1,0 +1,64 @@
+// Run against a ZIP extracted into .tools/夜航 70, or the published Pages site.
+import {chromium} from 'playwright-core'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+const online=process.argv.includes('--pages')
+const touch=process.argv.includes('--touch')
+const win=process.platform==='win32'
+const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve('.tools/夜航 70/NightFlight70/game/NightFlight70.html')).href
+const tmp=resolve('.tools/tmp')
+mkdirSync(tmp,{recursive:true})
+process.env.TMPDIR=tmp
+const args=['--no-first-run','--disable-sync','--disable-background-networking','--mute-audio']
+if(!win)args.push('--enable-gpu','--use-angle=metal')
+const browser=await chromium.launch({headless:true,channel:win?'msedge':'chrome',args,
+  env:win?process.env:{...process.env,HOME:resolve('.tools')}})
+try{
+  const ctx=await browser.newContext({offline:!online,hasTouch:touch,isMobile:touch,
+    viewport:touch?{width:844,height:390}:{width:1366,height:768},deviceScaleFactor:touch?2:1})
+  const page=await ctx.newPage()
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,450))})
+  page.setDefaultTimeout(40000)
+  const response=await page.goto(target,{waitUntil:'load'})
+  if(online)assert.equal(response.status(),200)
+  await page.waitForSelector('#home:visible')
+  console.log('Menu loaded',await page.title(),browser.version())
+  const hit=sel=>page.locator(sel)[touch?'tap':'click']()
+  await hit('#locker')
+  assert.equal(await page.locator('#airframes button').count(),16)
+  await hit('[data-livery="6"]')
+  await hit('#mount')
+  await hit('[data-action="free"]')
+  await page.waitForSelector('#hud:visible')
+  assert.equal(await page.locator('.stick:visible').count(),touch?2:0)
+  if(touch){
+    const point=async(sel,id,ratio=.5)=>{
+      const {x,y,width,height}=await page.locator(sel).boundingBox()
+      return {id,x:x+width/2,y:y+height*ratio}
+    }
+    const stick=await point('[data-stick="right"]',1,.14)
+    const boost=await point('#nitro',2)
+    const cdp=await ctx.newCDPSession(page)
+    const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
+    await send('touchStart',[stick])
+    await send('touchStart',[stick,boost])
+    await page.waitForFunction(()=>parseInt(document.querySelector('#speed').textContent)>45&&parseInt(document.querySelector('#energy').textContent)<100)
+    await page.screenshot({path:'.tools/phone-flight.png'})
+    await send('touchEnd',[])
+  }else{
+    await page.keyboard.down('w')
+    await page.waitForFunction(()=>parseInt(document.querySelector('#speed').textContent)>45)
+    await page.keyboard.up('w')
+  }
+  console.log('Flight speed (km/h)',await page.locator('#speed').textContent())
+  await hit('#hud [data-action="pause"]')
+  await hit('#card [data-action="menu"]')
+  await hit('[data-action="race"]')
+  await page.waitForSelector('body[data-screen="play"] #hud:visible')
+  assert.deepEqual(errors,[])
+  console.log('PASS',touch?'touch + simultaneous boost':'keyboard',online?'GitHub Pages':'offline ZIP', 'hangar, free flight, pause, race')
+}finally{await browser.close()}

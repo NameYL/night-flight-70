@@ -1,0 +1,30 @@
+name: Windows offline game
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  play:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract the distribution in a path with spaces and Chinese characters
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath 'NightFlight70-Windows.zip' -DestinationPath '.tools/夜航 70'
+          $file = '.tools/夜航 70/NightFlight70/game/NightFlight70.html'
+          if ((Get-FileHash $file).Hash -ne (Get-FileHash 'docs/index.html').Hash) { throw 'Game build mismatch' }
+          if ((Get-FileHash 'game/NightFlight70.html').Hash -ne (Get-FileHash $file).Hash) { throw 'Desktop build mismatch' }
+      - name: Run the Windows launcher
+        shell: cmd
+        working-directory: .tools/夜航 70/NightFlight70
+        run: call Play-NightFlight70.bat <NUL
+      - name: Install locked browser test tooling
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Launch Edge offline and fly from the extracted archive
+        run: node qa/portable.mjs

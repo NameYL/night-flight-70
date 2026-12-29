@@ -72,13 +72,33 @@ export class Controls{
        el.firstElementChild.style.transform='translate('+x*72+'%,'+(-y*72)+'%)'
        this.touches[stick]=[x,y]
      }
-     el.onpointerdown=e=>{id=e.pointerId;el.setPointerCapture(id);move(e)}
+     el.onpointerdown=e=>{if(id!==-1)return;id=e.pointerId;el.setPointerCapture(id);move(e)}
      el.onpointermove=move
-     el.onpointerup=el.onpointercancel=e=>{if(id===e.pointerId){id=-1;el.firstElementChild.style.transform='';delete this.touches[stick]}}
+     el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(id===e.pointerId){id=-1;el.firstElementChild.style.transform='';delete this.touches[stick]}}
+   }
+   // Secondary touches may not emit a synthetic click while a stick is held.
+   for(const button of document.querySelectorAll('#touch [data-action]')){
+     let handled=-Infinity
+     button.onpointerdown=e=>{
+       if(e.pointerType!=='touch'||g.mode!=='play')return
+       e.preventDefault()
+       handled=performance.now()
+       g.sound.unlock()
+       g.action(button.dataset.action)
+     }
+     button.addEventListener('click',e=>{
+       if(e.detail&&performance.now()-handled<800){e.preventDefault();e.stopPropagation()}
+     })
    }
    const nitro=document.getElementById('nitro')
-   nitro.onpointerdown=e=>{nitro.setPointerCapture(e.pointerId);this.nitro=true}
-   nitro.onpointerup=nitro.onpointercancel=()=>this.nitro=false
+   let boosting=-1
+   nitro.onpointerdown=e=>{
+     if(boosting!==-1)return
+     boosting=e.pointerId;nitro.setPointerCapture(boosting);this.nitro=true
+   }
+   nitro.onpointerup=nitro.onpointercancel=nitro.onlostpointercapture=e=>{
+     if(e.pointerId===boosting){this.nitro=false;boosting=-1}
+   }
  }
  reset(){this.held.clear();this.mx=this.my=0;this.mouse=null;this.nitro=false;this.touches={}}
  sample(){

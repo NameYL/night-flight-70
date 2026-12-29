@@ -162,6 +162,7 @@ export class Cinema{
     const moon=this.moon=new T.DirectionalLight(0xb2caff,1.05);moon.position.set(100,140,-100)
     s.add(light,moon)
     this.grade='auto';this.scale=1;this.frames=0
+    this.handheld=matchMedia('(pointer:coarse)').matches
     const hdr=r.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType
     this.buffer=new T.WebGLRenderTarget(8,8,{type:hdr,depthTexture:new T.DepthTexture(8,8,T.UnsignedIntType)})
     this.mirror=new T.WebGLRenderTarget(8,8,{type:hdr})
@@ -195,7 +196,7 @@ export class Cinema{
   }
   resize(){
     const w=innerWidth,h=innerHeight
-    const factor=Math.min(devicePixelRatio,(this.grade==='high'?1.65:this.grade==='low'?.88:1.28),Math.sqrt((this.grade==='high'?4550000:this.grade==='low'?1110000:2400000)/(w*h)))*this.scale
+    const factor=Math.min(devicePixelRatio,(this.grade==='high'?1.65:this.grade==='low'?.88:1.28),Math.sqrt((this.grade==='high'?4550000:this.grade==='low'?1110000:this.handheld?1350000:2400000)/(w*h)))*this.scale
     const x=Math.max(4,Math.round(w*factor)),y=Math.max(4,Math.round(h*factor))
     this.cam.aspect=w/h;this.cam.updateProjectionMatrix()
     this.r.setSize(x,y,false)

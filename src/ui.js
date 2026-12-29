@@ -210,9 +210,10 @@ export class UI{
    }else if(f.free&&t<9)lesson=short(keys.photo)+' 摄影模式　·　'+short(keys.view)+' 切换视角　·　'+short(keys.hud)+' 隐藏仪表'
    else if((f.hit>.1||f.missed>0&&f.p.distanceTo(f.target.p)>128))lesson=short(keys.respawn)+' 回到航线'
    else if(f.sprint)lesson='最后十秒　·　积分 ×2'
-   if(matchMedia('(pointer:coarse)').matches){
+   if(matchMedia('(any-pointer:coarse)').matches){
      if(f.tutorial)lesson=!f.passed?'右摇杆向上飞行，穿过黄色光环':f.passed<3?'左摇杆调整高度，通过三个光环':!g.trainedBoost?'按住超频按钮加速':'高速飞行时按翻滚'
      else if(f.free&&t<9)lesson='右杆前进和转向，左杆平移和升降'
+     else if(f.hit>.1||f.missed>0&&f.p.distanceTo(f.target.p)>128)lesson='点按复位回到航线'
    }
    text('lesson',lesson)
  }

@@ -243,10 +243,10 @@ function ghostDrone(){
   return {root,update(t){mat.opacity=.47+.08*Math.sin(t*5)}};
 }
 
-export function createDrone(ghost=false){
+export function createDrone(ghost=false,studioLight=true){
   if(ghost)return ghostDrone();
   const root=new THREE.Group();root.name='NF70 • Jinjiang';
-  const envMap=studio();
+  const envMap=studioLight?studio():null;
   const material=(metalness,roughness,extras={})=>new THREE.MeshStandardMaterial({envMap,envMapIntensity:1.25,metalness,roughness,...extras});
   const metal=material(.78,.31),paint=material(.22,.44),poly=material(.15,.62),carbon=material(.39,.56,{map:weave(),envMapIntensity:.86});
   // Matte vinyl must remain legible when the studio rim lights hit it broadside.

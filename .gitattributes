@@ -6,3 +6,7 @@
 *.zip binary
 game/NightFlight70.html -diff linguist-generated=true
 reports/*.json linguist-generated=true
+*.bat text eol=crlf
+*.png binary
+game/*.html text eol=lf
+docs/index.html text eol=lf -diff linguist-generated=true
