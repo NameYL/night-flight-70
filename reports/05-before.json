@@ -1,0 +1,70 @@
+{
+  "test": "05-before",
+  "viewport": [
+    1728,
+    1117
+  ],
+  "stats": [
+    {
+      "label": "Retina · auto",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        1927,
+        1246
+      ],
+      "quality": "auto",
+      "scale": 1,
+      "weather": "clear",
+      "n": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 552614,
+      "calls": 132,
+      "audio": "running"
+    },
+    {
+      "label": "Retina · high",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        2653,
+        1715
+      ],
+      "quality": "high",
+      "scale": 1,
+      "weather": "clear",
+      "n": 150,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 559300,
+      "calls": 133,
+      "audio": "running"
+    },
+    {
+      "label": "Retina · low",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        1310,
+        847
+      ],
+      "quality": "low",
+      "scale": 1,
+      "weather": "clear",
+      "n": 150,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 372730,
+      "calls": 86,
+      "audio": "running"
+    }
+  ],
+  "errors": []
+}

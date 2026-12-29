@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080e1d"><title>夜航 70 ｜ NIGHT FLIGHT 70</title><style>/*CSS*/</style></head>
+<body data-screen="loading">
+<canvas id="view" aria-label="锦江实时飞行场景"></canvas>
+<section id="boot"><div><b>夜航 <em>70</em></b><small>正在点亮锦江沿岸</small><i></i></div></section>
+<main id="home">
+  <header><div class="place"><svg class="wing" viewBox="0 0 54 34" fill="currentColor"><path d="M0 5h16l10 13L42 1h12L28 32h-6zM1 16h9l12 16h-9zM24 4h10l-7 8-6-8z"/></svg><b>成都</b><span>CHENGDU</span></div>
+  <div class="toolbar"><button id="record" data-action="record"><i data-i="cup"></i>个人最佳 <strong id="best">000000</strong></button><span class="rule"></span><button class="tool" data-action="mute" aria-label="切换声音" title="切换声音"><i id="soundIcon" data-i="sound"></i></button><button class="tool" data-action="settings" aria-label="设置" title="设置"><i data-i="settings"></i></button></div></header>
+  <div id="brand">
+    <div class="logo"><span>夜航</span><svg viewBox="0 0 212 122" aria-label="70"><path fill-rule="evenodd" d="M0 3H104V29L58 119H18L67 32H0ZM134 3H194L208 18V103L192 119H124L110 104V21ZM151 30L145 36V91H167L173 85V30Z"/></svg></div>
+    <div class="english"><span>NIGHT FLIGHT 70</span><b></b></div>
+  </div>
+  <nav id="nav">
+    <button class="chosen" data-action="race"><i data-i="flag"></i><span>70 秒竞速</span><i class="go" data-i="chevrons"></i></button>
+    <button data-action="free"><i data-i="flight"></i><span>自由飞行</span><i class="go" data-i="chevrons"></i></button>
+    <button data-action="training"><i data-i="book"></i><span>飞行教学</span><i class="go" data-i="chevrons"></i></button>
+  </nav>
+  <footer><div class="row"><button data-action="weather" id="weather"></button><span class="rule"></span><button data-action="control" id="control"></button></div>
+  <div class="row hints"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd> 确认</div></footer>
+</main>
+<section id="hud">
+  <div class="tl"><div class="over"><i data-i="pin"></i><span id="sector"></span></div><div id="target"></div><span id="turnCue"></span></div>
+  <div class="tr"><span class="caption" id="scoreLabel">飞行积分</span><strong id="score"></strong><div id="combo"></div><i id="chain"></i><div id="delta"></div></div>
+  <div id="clock"><b id="time"></b><div id="timeBar"></div></div>
+  <div class="bl"><div><strong id="speed">000</strong> <em>KM/H</em></div><div id="speedBar"></div><div class="over"><i data-i="height"></i>高度 <b id="height"></b> M</div></div>
+  <div class="br"><div class="over"><i data-i="bolt"></i>超频 <b id="energy"></b>%</div><div class="battery"><i id="power"></i></div><button data-action="view" id="pov"></button><button data-action="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
+  <div id="aim"><div id="level"></div><i></i></div><div id="arrow"><i data-i="up"></i></div>
+  <div id="ghostLabel">◇ PB</div><div id="notice"></div><div id="lesson"></div>
+  <div id="help"></div><div id="count"></div>
+  <div id="touch"><div data-stick="left" class="stick"><b></b></div><div data-stick="right" class="stick"><b></b></div><button id="touchReset" data-action="respawn">复位</button><button data-action="roll">翻滚</button><button id="nitro">超频</button></div>
+</section>
+<div id="modal" hidden><article id="card" role="dialog" aria-modal="true"></article></div>
+<section id="photo" hidden><header><b><i data-i="camera"></i> 摄影模式</b><button data-action="exitphoto">返回飞行 <kbd>Esc</kbd></button></header>
+<footer><span>拖动环绕 · 滚轮调整距离</span><label>视角<input type="range" id="lens" min="26" max="104" value="55"></label><label>曝光<input type="range" id="ev" min="40" max="200" value="100"></label><button data-action="snap" class="cta"><i data-i="camera"></i> 保存照片</button></footer></section>
+<section id="replay" hidden><header><b><i class="dot"></i> 精彩回放</b><button data-action="skip">跳过 <kbd>↵</kbd></button></header><footer><b id="clip"></b><strong id="playbackScore"></strong><progress max="1" id="progress"></progress></footer></section>
+<small id="toast"></small><small id="perf"></small>
+<script>/*BUNDLE*/</script></body></html>

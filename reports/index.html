@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜航 70 · 实机影像与评审</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda24;background:#080e19;color:#f2f6ff;font:16px/1.65 "PingFang SC",system-ui}*{box-sizing:border-box}body{max-width:1380px;margin:auto;padding:30px 5vw 75px}header,.note,nav,aside{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ffffff24;padding:0 0 18px}strong{font-weight:900;font-style:italic;font-size:1.65em}em,small{color:var(--gold)}small{font:bold 12px Arial;letter-spacing:.22em}h1{font-size:clamp(26px,4.2vw,62px);letter-spacing:-.03em;line-height:1.22;margin:.28em 0 .4em}h2{font-size:1.8em;line-height:1.2}p{color:#c1cce2}a{color:inherit;text-decoration:none}header a{color:var(--gold);font-weight:bold}article{margin-top:48px}.note{justify-content:space-between;gap:6px;font-size:.9em}nav{gap:3px;margin-top:32px}button{flex:1;padding:14px 7px;background:#152135;color:#dbe5fb;border:0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}button.picked{background:var(--gold);color:#041021}aside{margin:26px 0 0;gap:8px}aside span{flex:1;min-width:125px;padding:14px 16px;background:#101b2c;color:#c6d4ec;font-size:.83em}aside b{display:block;font:bold italic 1.85em Arial;color:#fff}figure{margin:0;position:relative}img{width:100%;display:block}#compare{overflow:hidden;background:#060910;position:relative;touch-action:pan-y}#overlay{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}#handle{position:absolute;top:0;bottom:0;border-left:2px solid var(--gold);left:50%;pointer-events:none}#handle:before{content:"↔";display:grid;place-items:center;color:#131827;background:var(--gold);border-radius:50%;font-size:22px;font-weight:bold;width:40px;height:40px;position:absolute;top:50%;transform:translate(-50%,-50%)}input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}#album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}#album span{display:block;padding:.7em 0;color:#c4d2e8;font-weight:600}#album img{aspect-ratio:16/10;object-fit:cover}a:hover{color:var(--gold)}#caption{min-height:3.25em}footer{margin-top:42px;color:#a4b8cf;font-size:.85em}
+</style>
+</head>
+<body>
+<header><strong>夜航 <em>70</em></strong><a href="../game/NightFlight70.html">开始飞行　↗</a></header>
+<article><small>CHENGDU　 /　NIGHT FLIGHT 70</small><h1>锦江上空的 70 秒</h1>
+<p>在 Apple M5 Pro 上进行三次完整挑战。下面是最终版在 Chrome 无头模式、Retina 尺寸窗口中的实测结果。点击图片可查看原始截图。</p>
+<aside><span><b>60.00</b>平均 FPS</span><span><b>18.1 ms</b>P95 帧耗时</span><span><b>70.05 s</b>实测用时</span><span><b>94,117</b>模拟手柄成绩</span></aside>
+</article>
+<article><small>01　/　REVIEW</small><h2>五轮实机对照</h2>
+<nav></nav><p id="caption"></p>
+<figure id="compare"><img id="after" alt="复测画面"><div id="overlay"><img id="before" alt="调整前画面"></div><div id="handle"></div><input aria-label="对比修改前后" type="range" min="0" max="100" value="50"></figure>
+<p class="note"><a id="left">↖　修改前</a><span>左右拖动比较</span><a id="right">复测　↗</a></p>
+</article>
+<article><small>02　/　FLIGHT LOG</small><h2>赛道与城市</h2><div id="album"></div></article>
+<footer>测试窗口 1728 × 1117 · DPR 2 · 绘图缓冲 1927 × 1246 · ANGLE Metal · 约 60 Hz<br>本机未验证 120 Hz 显示表现。查看 <a href="04-retina-full.json">全局采样记录</a> · <a href="../性能与验收报告.md">完整验收报告</a></footer>
+<script>
+const rounds=[
+ ['机位','01-before','01-after','展机曾超出右边界。按画幅重算机身距离和转角，让机头、四个电机与天线在画框内。'],
+ ['标题','02-before-menu','02-after-menu','收窄中文描边，给右侧机身使用独立深度通道，轻微柔化背景。第一人称仍保留清晰的远处光环。'],
+ ['晨雾','03-before-mist','03-after-mist','调整雾层的深度采样，减少远处天空噪点。关掉自由飞行中的赛道辅助，让航向完全交给玩家。'],
+ ['街区','04-before-street','04-after-street','西岸直道新增玻璃连廊、上下分层的捷径与交错光环。同一比赛时间点，飞行姿态会随线路变化。'],
+ ['触控','05-before-touch','05-final-touch','扩大视角与暂停按钮，补上复位功能。模拟触屏复测确认各热区没有重叠。']
+]
+const gallery=[
+ ['05-final-title','夜航 70 · 实时菜单'],['02-after-fpv','第一人称 · 锦江'],['04-after-river','追尾 · 九眼桥'],['04-after-flyover','天府街区 · 穿越高架'],['04-after-lowroute','分岔 · 玻璃连廊'],['04-after-last','最后十秒 · 双倍积分'],['03-after-rain','雨夜 · 水面倒影'],['03-after-inverted','黄昏 · Acro 翻滚'],['05-after-festival','自由飞行 · 江上烟花'],['04-after-ghost','幽灵竞速 · 航迹'],['04-after-replay','精彩回放 · 追拍'],['04-retina-result','挑战完成 · 飞行报告']
+]
+const el=id=>document.getElementById(id),range=document.querySelector('input')
+range.oninput=()=>{el('overlay').style.clipPath='inset(0 '+(100-range.value)+'% 0 0)';el('handle').style.left=range.value+'%'}
+rounds.forEach(([title,b,a,caption],i)=>{
+ const btn=document.createElement('button');btn.textContent='0'+(i+1)+'　'+title
+ btn.onclick=()=>{
+  document.querySelectorAll('button').forEach(n=>n.classList.toggle('picked',n===btn))
+  el('caption').textContent=caption
+  el('left').href=el('before').src=b+'.jpg'
+  el('right').href=el('after').src=a+'.jpg'
+  range.value=50;range.oninput()
+ }
+ document.querySelector('nav').append(btn)
+})
+document.querySelector('button').click()
+for(const [src,caption] of gallery){
+ const link=document.createElement('a'),img=new Image(),span=document.createElement('span')
+ link.href=img.src=src+'.jpg';img.loading='lazy';img.alt=span.textContent=caption;link.append(img,span);el('album').append(link)
+}
+</script></body></html>

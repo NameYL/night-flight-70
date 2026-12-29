@@ -1,0 +1,50 @@
+{
+  "test": "03-after",
+  "viewport": [
+    1440,
+    900
+  ],
+  "stats": [
+    {
+      "label": "morning mist",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "quality": "auto",
+      "scale": 1,
+      "weather": "mist",
+      "n": 90,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 534841,
+      "calls": 102,
+      "audio": "running"
+    },
+    {
+      "label": "rain",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "quality": "auto",
+      "scale": 1,
+      "weather": "rain",
+      "n": 105,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 534012,
+      "calls": 104,
+      "audio": "running"
+    }
+  ],
+  "errors": []
+}

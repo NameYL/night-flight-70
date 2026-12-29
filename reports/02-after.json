@@ -1,0 +1,30 @@
+{
+  "test": "02-after",
+  "viewport": [
+    1440,
+    900
+  ],
+  "stats": [
+    {
+      "label": "FPV",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "quality": "auto",
+      "scale": 1,
+      "weather": "clear",
+      "n": 110,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "triangles": 561365,
+      "calls": 127,
+      "audio": "running"
+    }
+  ],
+  "errors": []
+}
