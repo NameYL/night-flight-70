@@ -21,7 +21,9 @@ export class Controls{
        return
      }
      if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(e.code))e.preventDefault()
+     if(g.mode==='hangar'){g.ui.hangar.key(e.code);return}
      if(g.mode==='menu'){
+       if(e.code==='KeyG')g.action('hangar')
        if(e.code==='ArrowUp'||e.code==='KeyW')g.ui.move(-1)
        if(e.code==='ArrowDown'||e.code==='KeyS')g.ui.move(1)
        if(e.code==='Enter'||e.code==='Space')g.ui.go()
@@ -86,12 +88,17 @@ export class Controls{
    const ax=i=>dead(pad?.axes[i]||0)
    const bt=i=>pad?.buttons[i]?.pressed
    if(pad){
-     for(const i of [0,1,2,3,9,12,13]){
+     for(const i of [0,1,2,3,9,12,13,14,15]){
        if(bt(i)&&!this.lastPad[i]){
          g.sound.unlock()
          if(i===9||i===1)g.back()
          else if(g.ui.dialog){if(i===0)g.ui.primary();if(i===12||i===13)g.ui.cycle(i===12?-1:1)}
-         else if(g.mode==='menu'){if(i===0)g.ui.go();if(i===12||i===13)g.ui.move(i===12?-1:1)}
+         else if(g.mode==='hangar'){
+           if(i===0)g.action('equip')
+           if(i===2)g.action('fx')
+           if(i>=12)g.ui.hangar.move([-4,4,-1,1][i-12])
+         }
+         else if(g.mode==='menu'){if(i===3)g.action('hangar');if(i===0)g.ui.go();if(i===12||i===13)g.ui.move(i===12?-1:1)}
          else if(g.mode==='play'){if(i===2)g.action('roll');if(i===3)g.action('view');if(i===0)g.action('respawn')}
          else if(g.mode==='replay'&&i===0)g.action('skip')
        }

@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {skinById,hex} from './skins.js';
+import {ribbons} from './ribbons.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -58,11 +60,11 @@ function weave() {
   return map;
 }
 
-function decals() {
+function decals(skin) {
   // One atlas, eight panels. The tilted stencil is drawn as outlines to stay
   // consistent between the menu close-up and the small chase camera view.
   return painted(1024,2048,c=>{
-    const black='#0a0f18',sun='#ffc30e',paper='#f3f5fb';
+    const black='#0a0f18',sun=skin?.index?hex(skin.primary):'#ffc30e',paper='#f3f5fb';
     function panel(n,color=black){
       c.setTransform(1,0,0,1,0,n*256);
       c.fillStyle=color;c.fillRect(0,0,1024,256)
@@ -91,7 +93,7 @@ function decals() {
     c.fillStyle=sun;c.font='italic 1000 63px Arial,sans-serif';c.fillText('NIGHT FLIGHT',522,84);
     c.fillStyle=paper;c.font='bold 39px monospace';c.fillText('6S  /  RACING   FPV',522,173);
     panel(1);number(36,28,374,200,sun);
-    c.fillStyle=paper;c.font='italic 900 91px Arial,sans-serif';c.fillText('CHENGDU',458,79);
+    c.fillStyle=paper;c.font='italic 900 91px Arial,sans-serif';c.fillText(skin?.index?skin.en:'CHENGDU',458,79,540);
     c.font='bold 39px monospace';c.fillText('22.2V   1500mAh   130C',452,185);
     c.fillStyle=sun;c.fillRect(454,129,502,9);
     panel(2);
@@ -125,7 +127,7 @@ function glass() {
   });
 }
 
-function propGeometry() {
+function propGeometry(skin) {
   // Vary pitch, camber and chord along the span. The tip is swept back and clipped.
   const positions=[],colors=[],indices=[],col=new THREE.Color();
   const nx=28, nz=5;
@@ -137,7 +139,7 @@ function propGeometry() {
       const chord=.017+.039*Math.pow(Math.sin(u*PI*.95),.54);
       const pitch=.66-u*.52;
       const sweep=.038*u*u-.012*Math.sin(u*PI);
-      col.set(i===nx?dark:i>=nx-3?gold:i===nx-5?steel:0x283442);
+      col.set(i===nx?dark:i>=nx-3?(skin?.primary??gold):i===nx-5?(skin?.trim??steel):(skin?.secondary??0x283442));
       for(let j=0;j<=nz;j++){
         const v=j/nz-.5,z=sweep+v*chord*Math.cos(pitch);
         const y=v*chord*Math.sin(pitch)+(.25-v*v)*.009;
@@ -154,7 +156,7 @@ function propGeometry() {
   g.computeVertexNormals();return g;
 }
 
-function motionDisc() {
+function motionDisc(skin) {
   const map=painted(256,256,c=>{
     c.translate(128,128);
     for(let i=0;i<720;i++){
@@ -162,7 +164,7 @@ function motionDisc() {
       const u=(i%240)/240;
       const opacity=(.24+.74*Math.pow(1-u,1.8));
       c.globalAlpha=opacity;
-      for(const [r,width,s] of [[71,105,'#859ebb77'],[115,12,'#fbb929bc'],[107,1.3,'#f2faff99'],[126,2,'#d8e8f588']]){
+      for(const [r,width,s] of [[71,105,'#859ebb77'],[115,12,skin?.index?hex(skin.glow)+'bc':'#fbb929bc'],[107,1.3,'#f2faff99'],[126,2,'#d8e8f588']]){
         c.strokeStyle=s;c.lineWidth=width;c.beginPath();c.arc(0,0,r,a,a+.010);c.stroke()
       }
     }
@@ -172,7 +174,10 @@ function motionDisc() {
 
 function parts(group) {
   // Batch the hardware by material once. Only the four moving rotors stay independent.
-  const batches = new Map();
+  const batches = new Map(), runs=[];
+  // Save offsets of colored panels in the merged geometry, never rebuild the chassis on selection.
+  const accents = new Map([[gold,'primary'],[mango,'trim'],[0xb98a25,'trim'],[0x303947,'secondary'],
+    [0x677184,'secondary'],[0x607082,'secondary'],[0x465566,'trim'],[0x252f39,'secondary']]);
   function part(mat,color,g,x,y,z,rx=0,ry=0,rz=0) {
     if(g.index) g=g.toNonIndexed();
     g.clearGroups();
@@ -183,7 +188,11 @@ function parts(group) {
     for(let i=0;i<data.length;i+=3){data[i]=c.r;data[i+1]=c.g;data[i+2]=c.b}
     g.setAttribute('color',new THREE.BufferAttribute(data,3));
     if(!batches.has(mat))batches.set(mat,[]);
-    batches.get(mat).push(g);
+    const batch=batches.get(mat);
+    const role=accents.get(color)||color?.isColor&&color.r>3&&'glow'
+    if(role)runs.push({batch,offset:batch.size||0,count:data.length,role,initial:c})
+    batch.size=(batch.size||0)+data.length
+    batch.push(g);
   }
   function block(m,c,x,y,z,w,h,d,r=0,ry=0,rx=0,rz=0){
     part(m,c,r?new RoundedBoxGeometry(w,h,d,1,r):new THREE.BoxGeometry(w,h,d),x,y,z,rx,ry,rz)
@@ -199,10 +208,23 @@ function parts(group) {
     for(const [m,geos] of batches){
       m.vertexColors=true;
       const geo=mergeGeometries(geos,false);
+      for(const run of runs)if(run.batch===geos){
+        run.attr=geo.attributes.color
+        delete run.batch
+      }
       group.add(new THREE.Mesh(geo,m));
     }
   }
-  return {part,block,hub,cable,finish};
+  function paintSkin(s){
+    const c=new THREE.Color()
+    for(const {attr,offset,count,role,initial} of runs){
+      if(!s.index)c.copy(initial)
+      else c.setHex(s[role]).multiplyScalar(role==='glow'?3.5:1)
+      for(let i=offset;i<offset+count;i+=3)c.toArray(attr.array,i)
+      attr.needsUpdate=true
+    }
+  }
+  return {part,block,hub,cable,finish,paintSkin};
 }
 
 function ghostDrone(){
@@ -233,7 +255,7 @@ export function createDrone(ghost=false){
   const tail=new THREE.MeshBasicMaterial();
   const optic=new THREE.MeshBasicMaterial({map:glass()});
   const snow=new THREE.Color(2.8,3.6,4),hot=new THREE.Color(4,.043,.018),amber=new THREE.Color(3.7,.9,.03);
-  const {block,hub,cable,part,finish}=parts(root);
+  const {block,hub,cable,part,finish,paintSkin}=parts(root);
   function label(idx,x,y,z,w,h,ry=0,rx=0,rz=0){
     const g=new THREE.PlaneGeometry(w,h);
     const uv=g.attributes.uv;
@@ -406,8 +428,43 @@ export function createDrone(ghost=false){
     trail.position.copy(rotor.position);trail.position.y-=.002;
     root.add(rotor,trail);return rotor
   });
-  let rpm=0;
+  const exhaust=ribbons(root)
+  let rpm=0,accessory,animate,active=skinById('classic')
+  function equip(id){
+    const next=skinById(id)
+    if(next===active)return
+    if(accessory){
+      root.remove(accessory)
+      const owned=new Set()
+      accessory.traverse(o=>{
+        if(o.geometry)owned.add(o.geometry)
+        for(const m of [].concat(o.material||[])){
+          owned.add(m)
+          for(const v of Object.values(m))if(v?.isTexture)owned.add(v)
+        }
+        if(o.isInstancedMesh)owned.add(o)
+      })
+      for(const item of owned)item.dispose()
+    }
+    active=next
+    paintSkin(next)
+    labels.map?.dispose();labels.map=decals(next)
+    const prop=propGeometry(next.index?next:null)
+    wheels[0].geometry.dispose()
+    for(const wheel of wheels)wheel.geometry=prop
+    const newDisc=motionDisc(next)
+    blur.map?.dispose();blur.map=newDisc.map;newDisc.dispose()
+    accessory=new THREE.Group()
+    accessory.name=next.id
+    root.add(accessory)
+    animate=next.build?.(accessory,next)
+    exhaust.set(next)
+  }
   function update(t,dt,throttle=.06,boost=false){
+    if(root.visible){
+      animate?.(t,dt,throttle,boost)
+      exhaust.update(t,throttle,boost)
+    }
     rpm+=((.04+Math.max(0,Math.min(1,throttle))*.88+(boost?.15:0))-rpm)*(1-Math.exp(-dt*11));
     const smear=THREE.MathUtils.smoothstep(rpm,.09,.53);
     for(let i=0;i<4;i++){
@@ -418,5 +475,5 @@ export function createDrone(ghost=false){
     blur.opacity=smear*.9;
     tail.color.setScalar(boost?1.48:.83+Math.sin(t*5)*.12)
   }
-  return {root,update};
+  return {root,update,equip,get skin(){return active}};
 }

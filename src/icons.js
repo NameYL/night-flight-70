@@ -1,4 +1,7 @@
 const paths={
+ hangar:'M3 20V9l9-6 9 6v11M6 20V10h12v10M6 14h12M6 17h12M2 20h20',
+ back:'M20 12H4m7-7-7 7 7 7',
+ orbit:'M16 9l4 3 3-4M20 12c0-3-4-6-9-6S2 9 2 12s4 6 9 6q5 0 8-3M10 2v20',
  cup:'M6 4h12v5a6 6 0 0 1-12 0ZM6 6H2v1q0 6 5 6M18 6h4v1q0 6-5 6M12 15v5M7 21h10',
  sound:'M3 9v6h4l5 4V5L7 9ZM16 8q4 4 0 8M19 5q7 7 0 14',
  mute:'M3 9v6h4l5 4V5L7 9ZM16 9l6 6m0-6-6 6',

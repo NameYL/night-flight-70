@@ -1,0 +1,72 @@
+{
+  "viewport": [
+    1512,
+    982
+  ],
+  "deviceScaleFactor": 1.5,
+  "offline": true,
+  "errors": [],
+  "external": [],
+  "stats": {
+    "duckChase": {
+      "fps": 60,
+      "p95": 16.8,
+      "size": [
+        1922,
+        1248
+      ],
+      "calls": 145,
+      "triangles": 558766,
+      "geometries": 96,
+      "textures": 24,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+    },
+    "medusaStudio": {
+      "fps": 60,
+      "p95": 16.7,
+      "size": [
+        1922,
+        1248
+      ],
+      "calls": 84,
+      "triangles": 324166,
+      "geometries": 83,
+      "textures": 24,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+    },
+    "cycle0": {
+      "geometries": 98,
+      "textures": 24
+    },
+    "cycle1": {
+      "geometries": 98,
+      "textures": 24
+    },
+    "novaFpv": {
+      "fps": 60,
+      "p95": 16.7,
+      "size": [
+        1922,
+        1248
+      ],
+      "calls": 140,
+      "triangles": 555684,
+      "geometries": 117,
+      "textures": 24,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+    },
+    "novaChase": {
+      "fps": 60,
+      "p95": 16.7,
+      "size": [
+        1922,
+        1248
+      ],
+      "calls": 174,
+      "triangles": 572144,
+      "geometries": 119,
+      "textures": 24,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+    }
+  }
+}

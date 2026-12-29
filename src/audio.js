@@ -194,7 +194,7 @@ export class Sound {
     if(t-this.lastTick<1/45)return;
     this.lastTick=t;
     smooth(this.scoreFilter.frequency,quiet?500:mode==='count'?1190:play?3650+this.heat*9900:2900,t,.13);
-    smooth(this.engine.gain,play?(mode==='replay'?.57:.9):mode==='count'?.43:0,t,.063);
+    smooth(this.engine.gain,play?(mode==='replay'?.57:.9):mode==='count'?.43:mode==='hangar'&&boost?.36:0,t,.063);
     smooth(this.city.gain,quiet?.1:play?.64:.78,t,.45);
     smooth(this.rain.g.gain,weather==='rain'?.041:0,t,.5);
     smooth(this.dd.p.pan,Math.sin(t*.42)*.7,t,.12);

@@ -1,4 +1,5 @@
 import {Vector3,MathUtils} from 'three'
+import {Hangar} from './hangar.js'
 import {icon} from './icons.js'
 import {short,labels,defaults} from './inputs.js'
 import {formats} from './flight.js'
@@ -17,6 +18,7 @@ export class UI{
  constructor(game){
   this.g=game;this.selection=0;this.dialog='';this.binding=null;this.tab='graphic'
   document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i))
+  this.hangar=new Hangar(game)
   this.nav=[...document.querySelectorAll('nav button')]
   this.nav.forEach((el,i)=>el.onpointerenter=()=>this.choose(i))
   document.addEventListener('click',e=>{
@@ -45,6 +47,7 @@ export class UI{
  }
  sync(){
   const g=this.g,s=g.settings,w=s.weather
+  text('outfit',g.world.ship.skin.name)
   text('best',numbers(g.record?.score||0))
   html('soundIcon',icon(s.mute||!s.master?'mute':'sound'))
   html('weather','<i>'+icon(({clear:'moon',rain:'rain',dusk:'sun',mist:'mist'})[w])+'</i>'+names[w]+'<i>'+icon('down')+'</i>')
@@ -52,6 +55,7 @@ export class UI{
  }
  screen(mode){
   document.body.dataset.screen=mode
+  $('hangar').hidden=mode!=='hangar'
   $('photo').hidden=mode!=='photo';$('replay').hidden=mode!=='replay'
   this.close()
  }

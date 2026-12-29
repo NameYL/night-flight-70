@@ -1,0 +1,36 @@
+✔ Arcade accelerates, retains momentum when banking, brakes and levels (2.475875ms)
+✔ Arcade opening line clears the first covered bridge with assist (1.604959ms)
+✔ Rain changes both crosswind and aerodynamic drag (2.018709ms)
+✔ Boost trades energy for acceleration, resets below threshold and regenerates (0.752667ms)
+✔ Roll consumes energy once, requires speed and cannot repeat mid-manoeuvre (0.590917ms)
+✔ Acro neutral balances gravity, zero thrust falls and inversion reverses thrust (0.563834ms)
+✔ Acro limited torque ramps angular rates and stick release preserves bank (0.41375ms)
+✔ Acro logs a complete roll and pitch flip on their corresponding axes (0.671625ms)
+✔ Only forward crossings inside the aperture count, with higher reward near centre (0.106291ms)
+✔ Every hidden route can be entered without premature main-gate skip (0.588625ms)
+✔ A fast bridge crossing earns its own event while a slow one does not (0.263416ms)
+✔ Full circuit advances sequentially, wraps and limits the multiplier (0.061167ms)
+✔ Expired and missed chains reset their multiplier without destroying score (0.624875ms)
+✔ Last ten seconds start at tick 7200, double points and warn exactly once (14.137ms)
+✔ Low-altitude and near-wall awards require sustained fast movement (0.448042ms)
+✔ Spatial hash spans negative cells, honors clearance radius and matches the riverbank (0.135833ms)
+✔ Thin walls stop a high-speed impact; grace prevents chained penalties (0.142875ms)
+✔ Ground contact rebounds, then leaving bounds respawns at the saved gate (0.093333ms)
+✔ Ghost interpolates positions and normalized orientation without mutating samples (0.1595ms)
+✔ Ghost does not fly across a respawn discontinuity and clamps at the last frame (0.032458ms)
+✔ Telemetry samples at 20 Hz are repeatable across 70 seconds, free flight stays bounded (14.232708ms)
+✔ A full Acro race with mixed inputs keeps finite transforms, speed, energy and scores (6.643792ms)
+✔ An inverted dive into the river cannot teleport a drone to the bank (0.187333ms)
+✔ An exact intermediate ghost timestamp picks the new checkpoint and score (0.041041ms)
+✔ Scenic flight ignores virtual gates, combo and automatic heading correction (2.927917ms)
+✔ Respawn after multiple misses reacquires the gate immediately following the checkpoint (0.078167ms)
+✔ 16 unique liveries, 5 per new collection and a safe fallback for old saves (0.554625ms)
+✔ Every attachment animates within bounds and is released when replaced (274.50275ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.081125

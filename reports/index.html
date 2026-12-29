@@ -29,7 +29,7 @@ const rounds=[
  ['触控','05-before-touch','05-final-touch','扩大视角与暂停按钮，补上复位功能。模拟触屏复测确认各热区没有重叠。']
 ]
 const gallery=[
- ['05-final-title','夜航 70 · 实时菜单'],['02-after-fpv','第一人称 · 锦江'],['04-after-river','追尾 · 九眼桥'],['04-after-flyover','天府街区 · 穿越高架'],['04-after-lowroute','分岔 · 玻璃连廊'],['04-after-last','最后十秒 · 双倍积分'],['03-after-rain','雨夜 · 水面倒影'],['03-after-inverted','黄昏 · Acro 翻滚'],['05-after-festival','自由飞行 · 江上烟花'],['04-after-ghost','幽灵竞速 · 航迹'],['04-after-replay','精彩回放 · 追拍'],['04-retina-result','挑战完成 · 飞行报告']
+ ['skin-menu','夜航 70 · 实时菜单'],['skin-panda','机库 · 熊猫出差'],['skin-hotpot','整活 · 微辣警告'],['skin-boost','蜀韵 · 朱雀焚天'],['skin-void','幻光 · 奇点引擎'],['skin-jelly','幻光 · 霓虹水母'],['06-retina-bridge','朱雀 · 横滚出桥'],['02-after-fpv','第一人称 · 锦江'],['04-after-river','追尾 · 九眼桥'],['04-after-flyover','天府街区 · 穿越高架'],['04-after-lowroute','分岔 · 玻璃连廊'],['04-after-last','最后十秒 · 双倍积分'],['03-after-rain','雨夜 · 水面倒影'],['03-after-inverted','黄昏 · Acro 翻滚'],['05-after-festival','自由飞行 · 江上烟花'],['04-after-ghost','幽灵竞速 · 航迹'],['04-after-replay','精彩回放 · 追拍'],['04-retina-result','挑战完成 · 飞行报告']
 ]
 const el=id=>document.getElementById(id),range=document.querySelector('input')
 range.oninput=()=>{el('overlay').style.clipPath='inset(0 '+(100-range.value)+'% 0 0)';el('handle').style.left=range.value+'%'}

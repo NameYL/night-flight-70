@@ -94,3 +94,89 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
 @media(pointer:coarse) and (max-aspect-ratio:1/1){
  #lesson{max-width:82%;bottom:38%}
 }
+
+/* Aircraft collection */
+#locker{position:absolute;right:var(--px);bottom:calc(var(--py) + 4.7em);background:linear-gradient(100deg,#040c1a66,#081124ec);border-right:3px solid var(--y);height:3em;padding:0 1.25em 0 1.8em;gap:.7em;transform:skew(-9deg);font-weight:800;letter-spacing:.08em}
+#locker i{color:var(--y)}#locker>*{transform:skew(9deg)}#locker kbd{font-family:Arial}
+#outfit{font-weight:550;font-size:.83em;letter-spacing:.1em;color:#e8edfc;border-left:1px solid #fff5;padding-left:1em;margin:0 .45em 0 .12em}
+#locker:hover{background:#0a1426e8}
+#hangar{position:absolute;inset:0;--edge:5.25vw;--bay:min(37vw,65vh);background:linear-gradient(90deg,#030814fa 0%,#040c1ae8 25%,#08112a00 53%),linear-gradient(0deg,#020615ef 0%,transparent 26%,transparent 78%,#02091d83);animation:reveal .25s both}
+#turntable{position:absolute;inset:0;cursor:grab;touch-action:none}
+#turntable:active{cursor:grabbing}
+#shelf{position:absolute;left:var(--edge);width:var(--bay);top:5.6vh}
+#leave{font-weight:620;letter-spacing:.055em;gap:.64em;font-size:.89em}
+#leave i{color:var(--y)}#leave kbd{margin-left:.2em}
+#bayTitle{margin:5.7vh 0 3.8vh;display:flex;align-items:center;gap:1.33em;transform:skew(-9deg)}
+#bayTitle b{font-size:min(4.3vw,6.5vh);line-height:1;letter-spacing:.025em;font-weight:900}
+#bayTitle span,.lvTag{font:900 .85em/1 Arial;letter-spacing:.24em;color:var(--y)}
+#bayTitle:after{content:"";flex:1;height:3px;background:linear-gradient(90deg,#ffda20 6%,transparent 6% 9%,#ffda20 9% 15%,transparent 15% 18%,#ffda20 18%,#ffda2000 97%)}
+#collection{display:flex;gap:0;border-bottom:1px solid #ffffff2b;margin-bottom:2.3vh}
+#collection button{position:relative;width:25%;font-weight:700;color:#acb9d1;padding-bottom:.8em;letter-spacing:.08em}
+#collection button:hover,#collection button[aria-pressed=true]{color:var(--y)}
+#collection button[aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--y)}
+#airframes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:min(1.1vh,.7vw)}
+#airframes button{display:flex;flex-direction:column;justify-content:flex-end;gap:0;position:relative;height:min(14.35vh,8.85vw);background:linear-gradient(155deg,#283454b3,#0c1428ed);border:1px solid #d9eaff26;transition:background .15s,color .15s;isolation:isolate}
+#airframes button:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 31%,var(--paint),transparent 75%);opacity:.21;z-index:-1}
+#airframes button span{pointer-events:none;position:absolute;width:100%;max-height:82%;aspect-ratio:1.25;top:0;background:url(/*SPRITES*/) var(--pos)/400% 400% no-repeat}
+#airframes button b{font-size:min(1vw,1.72vh);letter-spacing:.05em;margin:0 0 .57em;z-index:1;text-shadow:0 1px 4px #04091d}
+#airframes button i{position:absolute;right:0;top:0;width:1.85em;height:1.85em;background:var(--y);clip-path:polygon(0 0,100% 0,100% 100%);color:#101428;font-size:.9em;justify-content:end;align-items:start}
+#airframes button i svg{height:1.1em;width:1.1em;stroke-width:3.3}
+#airframes button[aria-pressed=true]{color:var(--y);border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 18px #ffda2020}
+#airframes button:is(:hover,[aria-pressed=true]):before{opacity:.49}
+#previewInfo,#bill{position:absolute;left:47vw;right:var(--edge);display:flex;justify-content:space-between;align-items:center}
+#previewInfo{top:5.6vh;color:#dbe4f5;font-size:.84em}
+#previewInfo>span{display:flex;align-items:center;gap:.45em}
+#showFx{border:1px solid #ffffff45;background:#07102280;padding:.65em 1.2em;font-weight:700;color:white}
+#showFx i{color:var(--accent)}
+#showFx:hover,#showFx[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#showFx[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);background:#081122de}
+#bill{bottom:7.8vh;align-items:flex-end;text-shadow:0 2px 10px #010513}
+.lvTag{display:flex;align-items:center;gap:1.5em;color:var(--accent);font-size:.8em}
+.lvTag strong{letter-spacing:.18em;padding:.36em .54em .36em .72em;background:var(--accent);color:#070d15;text-shadow:none}
+.lvTitle{display:flex;align-items:baseline;gap:1.12em;margin:.8em 0}
+#lvName{font-size:min(3.65vw,5.8vh);line-height:1.2;font-weight:900;transform:skew(-9deg)}
+.lvTitle span{font:italic 800 1em Arial;letter-spacing:.055em;color:#c2cde4}
+#lvNo{font-size:1.4em;color:white}
+#lvDesc{color:#d3deef;font-size:.89em;letter-spacing:.038em}
+#mount{background:var(--y);color:#070d16;position:relative;transform:skew(-9deg);font-size:1.11em;font-weight:900;padding:1.04em 1.48em;gap:1.3em;margin-bottom:.2em}
+#mount:hover{background:#fff092}
+#mount:before{content:"";position:absolute;top:0;bottom:0;width:3px;background:inherit;left:-.42em}
+@media(max-aspect-ratio:112/100){
+ #locker{top:var(--py);height:2.25em;padding:0 .65em;right:auto;left:calc(var(--px) + 7.35em);font-size:.92em}#locker kbd,#outfit{display:none}
+}
+@media(max-aspect-ratio:1/1){
+ #hangar{background:linear-gradient(0deg,#040919fa,#051024c9 52%,transparent 68%,transparent 90%,#03091795);--edge:5vw;--bay:90vw}
+ #shelf{position:static}
+ #leave{position:absolute;top:3.3vh;left:var(--edge);font-size:1.1em}
+ #bayTitle{display:none}
+ #collection{position:absolute;left:var(--edge);top:48vh;width:var(--bay);font-size:1.13em}
+ #airframes{position:absolute;width:var(--bay);height:43vh;bottom:3.4vh;left:var(--edge);grid-template-rows:repeat(4,1fr);gap:min(1vh,1.6vw)}
+ #airframes button{height:100%}#airframes button b{font-size:min(3vw,1.44vh);margin-bottom:.36em}
+ #airframes button span{height:77%;max-width:100%;width:auto}
+ #previewInfo{top:2.4vh;left:auto;font-size:1em}
+ #previewInfo>span,#showFx kbd,#leave kbd{display:none}
+ #bill{bottom:54.7vh;left:var(--edge)}
+ #lvName{font-size:min(6.1vw,3.6vh)}.lvTitle{margin:.5em 0}.lvTag{font-size:.8em}
+ #lvDesc{font-size:min(2.6vw,1.5vh);letter-spacing:0}
+ #mount{font-size:min(3vw,1.75vh);gap:.5em;padding:.95em 1.12em;margin-bottom:.52em}
+}
+@media(pointer:coarse){#previewInfo>span span,#showFx kbd,#leave kbd,#locker kbd{display:none}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #shelf{top:4vh}#bayTitle{margin:3.4vh 0 2.4vh}#airframes button{height:15.1vh}
+ #airframes button b{font-size:2.08vh}#lvDesc{font-size:1.95vh}#mount{padding:.88em 1.1em;font-size:2.48vh}
+ #bill{bottom:5vh}#previewInfo{top:4vh}
+}
+@media(max-width:410px){#record span{display:none}#locker{font-size:1em;left:calc(var(--px) + 7.1em)}}
+@media(max-width:350px){.place b{display:none}#locker{left:calc(var(--px) + 3.5em)}}
+@media(pointer:coarse){
+ #leave,#showFx,#mount,#collection button,#locker{min-height:32px}
+ #collection button{padding-bottom:.28em}
+ #leave,#showFx{font-size:max(11px,.94em)}
+}
+@media(max-height:660px) and (max-aspect-ratio:1/1){
+ #collection{top:47.4vh}
+ #airframes{height:41.5vh;bottom:3.2vh}
+ #lvDesc{font-size:min(2.55vw,1.55vh)}
+ #bill{bottom:54vh}
+ #brand{width:min(72vw,44vh);left:50%;transform:translateX(-50%)}.logo span{font-size:min(18.55vw,11.34vh)}.english span{font-size:min(2.64vw,1.62vh)}
+}

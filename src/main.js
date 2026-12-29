@@ -3,7 +3,7 @@ import {Flight,STEP} from './flight.js'
 import {Sound} from './audio.js'
 import {UI,$} from './ui.js'
 import {Controls,defaults} from './inputs.js'
-const prefs={weather:'clear',acro:false,quality:'auto',master:70,music:56,mute:false,sensitivity:1,stats:false,assist:true,motion:true,ghost:true,third:false,fov:75}
+const prefs={skin:'classic',weather:'clear',acro:false,quality:'auto',master:70,music:56,mute:false,sensitivity:1,stats:false,assist:true,motion:true,ghost:true,third:false,fov:75}
 const read=k=>{try{return JSON.parse(localStorage.getItem('nf70.'+k))}catch{return null}}
 const save=(k,v)=>{try{localStorage.setItem('nf70.'+k,JSON.stringify(v));return true}catch{return false}}
 const seconds=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')
@@ -27,14 +27,19 @@ class Game{
   this.sound.setVolume(s.mute?0:s.master/100,s.music/100)
   if(c.grade!==s.quality){c.grade=s.quality;c.scale=1;c.resize();this.prevTime=performance.now()}
   c.setWeather(s.weather);this.flight.assist=s.assist
-  if(persist){save('prefs',s);save('keys',this.keys)}
+  this.world.ship.equip(s.skin)
+  s.skin=this.world.ship.skin.id
+  const saved=!persist||save('prefs',s)
+  if(persist)save('keys',this.keys)
   this.ui.sync()
+  return saved
  }
  set(mode){
    this.mode=mode;this.ui.screen(mode)
    if(mode!=='play')this.controls.reset()
  }
  start(kind){
+   $('toast').textContent=''
    $('hud').classList.remove('clean');this.kind=kind;this.acc=0;this.count=3;this.tickCount=0;this.trainedBoost=false
    const f=this.flight=new Flight(this.world.grid,(k,d,pan)=>{
      this.sound.event(k,pan);this.ui.notice(k,d)
@@ -56,6 +61,7 @@ class Game{
    if(this.mode==='count')this.ui.countdown(Math.ceil(this.count))
  }
  back(){
+   if(this.mode==='hangar'){this.ui.hangar.leave(false);return}
    if(this.ui.binding){this.ui.rebind('Escape');return}
    if(this.ui.dialog==='settings'&&this.mode==='pause'){this.ui.pause();return}
    if(this.mode==='photo'){this.action('exitphoto');return}
@@ -70,6 +76,9 @@ class Game{
    if(id.startsWith('weather-')){s.weather=id.slice(8);this.apply();ui.close();return}
    switch(id){
     case 'race':case 'training':case 'free':this.start(id);break
+    case 'hangar':ui.hangar.open();break
+    case 'fx':ui.hangar.fx(!ui.hangar.boost);break
+    case 'equip':ui.hangar.leave(true);break
     case 'mute':s.mute=!s.mute;this.apply();break
     case 'back':this.back();break
     case 'settings':ui.settings();break
@@ -113,7 +122,7 @@ class Game{
    const f=this.flight
    f.time=70
    const {score,passed,precise,secrets,stunts,crashes,maxCombo,trail,marks,weather,acro}=f
-   this.summary={score,passed,precise,secrets,stunts,crashes,maxCombo,trail,marks,weather,acro,date:new Date().toLocaleDateString('zh-CN')}
+   this.summary={skin:this.settings.skin,score,passed,precise,secrets,stunts,crashes,maxCombo,trail,marks,weather,acro,date:new Date().toLocaleDateString('zh-CN')}
    this.newBest=!this.record||score>this.record.score
    if(this.newBest){
      this.record=this.summary
@@ -128,6 +137,7 @@ class Game{
    if(best){
      const f=this.flight=new Flight(this.world.grid)
      Object.assign(f,{trail:rec.trail,weather:rec.weather,acro:rec.acro})
+     this.world.ship.equip(rec.skin)
      this.world.cine.setWeather(f.weather)
    }
    // Locate the 5 second window with the greatest total award.
@@ -145,8 +155,8 @@ class Game{
    this.set('result');this.ui.records(true)
  }
  draw(dt){
-   const s=this.settings,weather=this.mode==='menu'?s.weather:this.flight.weather
-   this.world.frame(dt,this.flight,{mode:this.mode,weather,photo:this.photo,third:this.third,replay:this.replay,ghost:s.ghost,record:this.record,fov:s.fov,motion:s.motion})
+   const s=this.settings,weather=['menu','hangar'].includes(this.mode)?s.weather:this.flight.weather
+   this.world.frame(dt,this.flight,{mode:this.mode,hangar:this.ui.hangar,weather,photo:this.photo,third:this.third,replay:this.replay,ghost:s.ghost,record:this.record,fov:s.fov,motion:s.motion})
  }
  loop(now){
    const raw=this.last?(now-this.last)/1000:0
@@ -187,12 +197,12 @@ class Game{
    }
    const play=this.mode==='play'
    const ratio=this.lastDraw?now-this.lastDraw:Infinity
-   if((!['result','pause','training'].includes(this.mode)&&this.mode!=='menu')||ratio>=(this.mode==='menu'?14:60)){
+   if((!['result','pause','training'].includes(this.mode)&&!['menu','hangar'].includes(this.mode))||ratio>=(['menu','hangar'].includes(this.mode)?14:60)){
      this.draw(dt+(this.unsent||0));this.lastDraw=now;this.unsent=0
    }else this.unsent=(this.unsent||0)+dt
    if(play||this.mode==='count')this.ui.hud()
-   const audio=this.mode==='replay'?this.world.movie:f
-   this.sound.update(dt,{throttle:audio.throttle,boost:audio.boost,speed:audio.speed,combo:audio.combo,left:f.free||f.tutorial?Infinity:70-(this.mode==='replay'?this.replay.t:f.time),mode:this.mode,weather:this.mode==='menu'?this.settings.weather:f.weather,pan:Math.sin(-f.roll)})
+   const audio=this.mode==='replay'?this.world.movie:this.mode==='hangar'?{throttle:this.ui.hangar.boost?1:.085,boost:this.ui.hangar.boost,speed:0,combo:0}:f
+   this.sound.update(dt,{throttle:audio.throttle,boost:audio.boost,speed:audio.speed,combo:audio.combo,left:f.free||f.tutorial?Infinity:70-(this.mode==='replay'?this.replay.t:f.time),mode:this.mode,weather:['menu','hangar'].includes(this.mode)?this.settings.weather:f.weather,pan:Math.sin(-f.roll)})
    this.samples.push(raw*1000)
    if(this.samples.length>=55){
      const ms=this.samples.reduce((s,x)=>s+x,0)/this.samples.length

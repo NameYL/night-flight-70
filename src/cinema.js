@@ -88,6 +88,7 @@ uniform sampler2D base,b1,b2,b3,b4,depth;
 uniform float glow,boost,impact,flash,expose,t,blur,weather,menu,rate,nearPlane,farPlane;
 uniform mat4 unproject,worldMat;
 uniform vec2 px;
+uniform vec3 tint;
 ${noise}
 void main(){
  vec2 uv=vUv-.5;
@@ -129,7 +130,7 @@ void main(){
   c=mix(c,vec3(.31,.382,.54),1.-exp(-weather*path*f*.00049));
  }
  c*=expose*(1.-smoothstep(.04,.6,r)*(.46+boost*.49));
- c+=vec3(1.,.018,.002)*impact*r*1.2+vec3(.14,.58,1.)*boost*pow(2.*r,3.)*.44;
+ c+=vec3(1.,.018,.002)*impact*r*1.2+(.14+.86*tint)*boost*pow(2.*r,3.)*.44;
  c+=flash*vec3(.4,.25,.048)*r;
  c=pow(max(vec3(0.),c),vec3(1.061));
  c=c/(1.+c*.23);
@@ -176,7 +177,18 @@ export class Cinema{
     const extra={depthTest:false,depthWrite:false}
     this.filter=makeShader(quadVS,blurFS,{px:new T.Vector2(),src:null,thresh:0},extra)
     this.final=makeShader(quadVS,gradeFS,{base:this.buffer.texture,depth:this.buffer.depthTexture,b1:this.blur[0].texture,b2:this.blur[1].texture,b3:this.blur[2].texture,b4:this.blur[3].texture,
-      px:new T.Vector2(),glow:.7,boost:0,impact:0,flash:0,expose:1,t:0,blur:0,weather:0,rate:0,menu:0,nearPlane:0,farPlane:0,unproject:this.cam.projectionMatrixInverse,worldMat:this.cam.matrixWorld},extra)
+      px:new T.Vector2(),glow:.7,boost:0,impact:0,flash:0,expose:1,t:0,blur:0,weather:0,rate:0,tint:new T.Color(),menu:0,nearPlane:0,farPlane:0,unproject:this.cam.projectionMatrixInverse,worldMat:this.cam.matrixWorld},extra)
+    this.defocus=makeShader(quadVS,`varying vec2 vUv;
+      uniform sampler2D src;
+      uniform vec3 tint;
+      uniform vec2 center;
+      void main(){
+        vec2 r=vUv-center;
+        float glow=exp(-dot(r,r)*11.);
+        vec3 c=texture2D(src,vUv).rgb;
+        c=c/(1.+c*.8)*vec3(.25,.32,.52);
+        gl_FragColor=vec4(c+(.018+.068*tint)*glow,1.);
+      }`,{src:this.blur[2].texture,tint:new T.Color(),center:new T.Vector2()},extra)
     this.post=new T.Mesh(new T.PlaneGeometry(2,2),this.final);this.post.frustumCulled=false
     this.flatCam=new T.OrthographicCamera(-1,1,1,-1,0,1)
     this.setWeather('clear');this.resize()
@@ -231,6 +243,21 @@ export class Cinema{
     }
     this.sky.position.copy(cam.position)
     r.setRenderTarget(this.buffer);r.render(s,cam)
+    // Reuse three downsample passes for a soft city backdrop, then render the airframe in focus.
+    if(opts.hangar){
+      let src=this.buffer
+      this.post.material=this.filter
+      const f=this.filter.uniforms
+      f.thresh.value=-.32
+      for(let i=0;i<3;i++){
+        f.src.value=src.texture;f.px.value.set(1.65/src.width,1.65/src.height)
+        src=this.blur[i];r.setRenderTarget(src);r.render(this.post,this.flatCam)
+      }
+      this.post.material=this.defocus
+      this.defocus.uniforms.tint.value.setHex(opts.tint)
+      this.defocus.uniforms.center.value.set(cam.aspect>1?.7:.5,cam.aspect>1?.56:.78)
+      r.setRenderTarget(this.buffer);r.render(this.post,this.flatCam)
+    }
     if(opts.hero){
       r.autoClear=false;r.clearDepth();r.render(opts.hero.scene,opts.hero.cam);r.autoClear=true
     }
@@ -245,6 +272,7 @@ export class Cinema{
       }
     }
     this.frames++
+    u.tint.value.setHex(opts.tint??0x249bff)
     u.menu.value=opts.hero?1:0;u.t.value=t;u.boost.value=opts.boost||0;u.impact.value=opts.impact||0;u.flash.value=opts.flash||0
     u.nearPlane.value=cam.near;u.farPlane.value=cam.far;u.expose.value=this.expose*(opts.exposure||1)*(1+flash*.23)
     u.blur.value=opts.motion||0

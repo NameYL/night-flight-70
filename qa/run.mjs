@@ -48,6 +48,16 @@ try{
    await snap('free')
  }
  if(test.startsWith('03'))await (await import('./trial.mjs')).run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
+ if(test==='06-retina'){
+   await ctx.setOffline(true)
+   await page.evaluate(()=>{
+     Object.assign(nf.settings,{weather:'clear',third:true,quality:'auto',acro:false,ghost:true})
+     nf.apply()
+   })
+   await key('g');await page.locator('[data-livery="5"]').click();await click('equip')
+   assert.equal(await page.evaluate(()=>nf.world.ship.skin.id),'phoenix')
+   await (await import('./race.mjs')).run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
+ }
  if(test.startsWith('04'))await (await import('./race.mjs')).run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
  if(test.startsWith('05'))await (await import('./release.mjs')).run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
  if(errors.length)throw Error(errors.join('\n'))

@@ -36,7 +36,7 @@ export class World{
       return line
     })
   }
-  home(){
+  home(bay){
     const t=this.t,cam=this.cam,hero=this.hero,ship=this.ship.root
     const wide=cam.aspect>1.12
     cam.fov=wide?54:65;cam.near=.24
@@ -46,20 +46,31 @@ export class World{
     if(ship.parent!==hero.scene)hero.scene.add(ship)
     this.shadow.root.visible=false;ship.visible=true
     const h=hero.cam;h.aspect=cam.aspect;h.updateProjectionMatrix()
-    const z=wide?Math.max(2.05,4.92/h.aspect):2.98/h.aspect
+    if(bay){
+      const portrait=h.aspect<=1
+      const z=(portrait?Math.max(5.58,2.81/h.aspect):Math.max(2.71,4.49/h.aspect))/bay.zoom
+      h.setViewOffset(cam.aspect*1000,1000,portrait?0:-cam.aspect*203,portrait?284:62,cam.aspect*1000,1000)
+      ship.rotation.set(bay.tilt+.024*Math.sin(t*1.23),bay.yaw+.072*Math.sin(t*.7),-.04+.026*Math.sin(t*.9),'ZXY')
+      ship.position.set(0,.012*Math.sin(t*1.38)-(this.ship.skin.index?.222:.099),-z)
+      return
+    }
+    if(h.view?.enabled)h.clearViewOffset()
+    const dressed=this.ship.skin.index!==0
+    const z=wide?Math.max(dressed?2.56:2.05,4.92/h.aspect):Math.max(2.98/h.aspect,dressed?4.3:3.4)
     ship.position.set(wide?z*.12*h.aspect:0,Math.sin(t*1.45)*.022+z*(wide?-.043:.048),-z)
+    if(dressed)ship.position.y-=wide?.136:.105
     ship.rotation.set(.34+.047*Math.sin(t*.87),2.22+.103*Math.sin(t*.39),.14-.046*Math.cos(t*.79),'ZXY')
   }
   frame(dt,flight,opts){
     const {cine,cam,ship,shadow}=this
     const {mode,weather,third,ghost,photo,replay,record}=opts
-    const onMenu=mode==='menu',playing=mode==='play',view=mode==='photo',rewind=mode==='replay'
+    const bay=mode==='hangar'?opts.hangar:null,onMenu=mode==='menu'||!!bay,playing=mode==='play',view=mode==='photo',rewind=mode==='replay'
     if(!view&&mode!=='pause')this.t+=dt
     const t=this.t,root=ship.root
     let throttle=flight.throttle,boost=flight.boost,speed=flight.speed
     this.ghostSample=null
     this.wake.forEach(l=>l.visible=false)
-    if(onMenu)this.home()
+    if(onMenu)this.home(bay)
     else{
       if(root.parent!==cine.scene)cine.scene.add(root)
       root.position.copy(flight.p);root.quaternion.copy(flight.q)
@@ -121,7 +132,7 @@ export class World{
             const u=(replay.t-replay.from)/(replay.to-replay.from)
             a.set(Math.sin(u*Math.PI*2)*2.9,1.1+Math.cos(u*Math.PI*2)*.38,3.6)
             cam.fov=56
-          }else a.set(0,.72,2.12+this.after*.35)
+          }else a.set(0,1.18,2.31+this.after*.32)
           a.applyQuaternion(chase)
           cam.position.copy(a).add(p)
           for(let i=1;i<=7;i++){
@@ -129,7 +140,7 @@ export class World{
             if(!this.grid.clear(c,.15)){cam.position.copy(a).multiplyScalar((i-1)/7).add(p);break}
           }
           if(cam.position.distanceToSquared(p)<.55)root.visible=false
-          cam.lookAt(b.set(0,.16,rewind?-1.1:-2.3).applyQuaternion(chase).add(p))
+          cam.lookAt(b.set(0,rewind?.21:.62,rewind?-1.1:-3.65).applyQuaternion(chase).add(p))
           cam.rotateZ(clamp(angle.z*.12,-.21,.21))
         }else{
           cam.position.copy(p)
@@ -145,10 +156,10 @@ export class World{
       cam.updateProjectionMatrix()
     }
     this.city.update(t,dt,cam,weather);this.river.update(t,dt,cam,weather)
-    ship.update(t,view||mode==='pause'?0:dt,onMenu?.085:throttle,onMenu?false:boost)
+    ship.update(t,view||mode==='pause'?0:dt,onMenu?(bay?.boost?1:.085):throttle,onMenu?!!bay?.boost:boost)
     this.fx.update(t,dt,cam,rewind?this.movie:flight,!onMenu&&!view&&!flight.free&&mode!=='result',weather)
     this.festival.update(t,flight,(playing||view)&&weather!=='rain'&&weather!=='mist')
-    cine.draw(t,{hero:onMenu?this.hero:null,impact:playing?flight.hit:0,flash:playing?flight.flash:0,boost:playing?this.after:0,
+    cine.draw(t,{hangar:!!bay,tint:ship.skin.index?ship.skin.glow:0x249bff,hero:onMenu?this.hero:null,impact:playing?flight.hit:0,flash:playing?flight.flash:0,boost:playing?this.after:0,
       motion:opts.motion&&playing?Math.max(0,(speed-36)*.007)+this.after*.62:0,exposure:view?photo.exposure:1,glow:onMenu?.59:.49})
   }
 }
