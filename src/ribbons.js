@@ -14,10 +14,12 @@ export function ribbons(root){
     side:T.DoubleSide,forceSinglePass:true,depthWrite:false})
   const mesh=new T.Mesh(geo,mat)
   mesh.frustumCulled=false;mesh.visible=false;root.add(mesh)
-  let active=false,style=0
+  let active=false,style=0,airframe,custom
   const tint=new T.Color()
   function set(s){
-    active=s.index!==0;style=s.group
+    airframe=s
+    if(custom?.mode)s={...s,glow:custom.glow,trim:custom.trim}
+    active=s.index!==0||!!custom?.mode;style=s.group
     for(let j=0;j<count;j++)for(let i=0;i<=n;i++){
       const k=2*(j*(n+1)+i)
       tint.setHex(j<2?s.glow:s.trim).multiplyScalar((j<2?3.8:2.2)*(1-i/n)**1.35)
@@ -40,5 +42,5 @@ export function ribbons(root){
     }
     pos.needsUpdate=true
   }
-  return {set,update}
+  return {set,update,accent(spec){if(custom!==spec){custom=spec;if(airframe)set(airframe)}}}
 }

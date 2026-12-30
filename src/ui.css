@@ -111,13 +111,13 @@ header{top:var(--py);height:2.25em}footer{bottom:var(--py);height:2em}
 #bayTitle span,.lvTag{font:900 .85em/1 Arial;letter-spacing:.24em;color:var(--y)}
 #bayTitle:after{content:"";flex:1;height:3px;background:linear-gradient(90deg,#ffda20 6%,transparent 6% 9%,#ffda20 9% 15%,transparent 15% 18%,#ffda20 18%,#ffda2000 97%)}
 #collection{display:flex;gap:0;border-bottom:1px solid #ffffff2b;margin-bottom:2.3vh}
-#collection button{position:relative;width:25%;font-weight:700;color:#acb9d1;padding-bottom:.8em;letter-spacing:.08em}
+#collection button{position:relative;width:20%;font-weight:700;color:#acb9d1;padding-bottom:.8em;letter-spacing:.08em}
 #collection button:hover,#collection button[aria-pressed=true]{color:var(--y)}
 #collection button[aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--y)}
 #airframes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:min(1.1vh,.7vw)}
 #airframes button{display:flex;flex-direction:column;justify-content:flex-end;gap:0;position:relative;height:min(14.35vh,8.85vw);background:linear-gradient(155deg,#283454b3,#0c1428ed);border:1px solid #d9eaff26;transition:background .15s,color .15s;isolation:isolate}
 #airframes button:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 31%,var(--paint),transparent 75%);opacity:.21;z-index:-1}
-#airframes button span{pointer-events:none;position:absolute;width:100%;max-height:82%;aspect-ratio:1.25;top:0;background:url(/*SPRITES*/) var(--pos)/400% 400% no-repeat}
+#airframes button span{pointer-events:none;position:absolute;width:100%;max-height:82%;aspect-ratio:1.25;top:0;background:url(/*SPRITES*/) var(--pos)/400% 500% no-repeat}
 #airframes button b{font-size:min(1vw,1.72vh);letter-spacing:.05em;margin:0 0 .57em;z-index:1;text-shadow:0 1px 4px #04091d}
 #airframes button i{position:absolute;right:0;top:0;width:1.85em;height:1.85em;background:var(--y);clip-path:polygon(0 0,100% 0,100% 100%);color:#101428;font-size:.9em;justify-content:end;align-items:start}
 #airframes button i svg{height:1.1em;width:1.1em;stroke-width:3.3}

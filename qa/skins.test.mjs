@@ -4,9 +4,9 @@ import {Box3} from 'three'
 import {skins,skinById} from '../src/skins.js'
 import {createDrone} from '../src/drone.js'
 
-test('16 unique liveries, 5 per new collection and a safe fallback for old saves',()=>{
-  for(const key of ['id','name','en']) assert.equal(new Set(skins.map(s=>s[key])).size,16)
-  assert.deepEqual([0,1,2,3].map(g=>skins.filter(s=>s.group===g).length),[1,5,5,5])
+test('20 unique liveries, four medal rewards and a safe fallback for old saves',()=>{
+  for(const key of ['id','name','en']) assert.equal(new Set(skins.map(s=>s[key])).size,20)
+  assert.deepEqual([0,1,2,3,4].map(g=>skins.filter(s=>s.group===g).length),[1,5,5,5,4])
   assert.equal(skinById('old-save').id,'classic')
   assert.equal(skinById(undefined).id,'classic')
 })

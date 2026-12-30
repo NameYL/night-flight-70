@@ -1,0 +1,2626 @@
+{
+  "sha256": "423f8376a29f45ea2e5b917893a1b3267a839f60f58e31c88896a0a5935e638c",
+  "rounds": 40,
+  "warmup": 2,
+  "samples": [
+    {
+      "label": "warmup-1",
+      "heap": {
+        "usedSize": 16054892,
+        "totalSize": 17596416,
+        "embedderHeapUsedSize": 5703024,
+        "backingStorageSize": 58409142
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 93,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 2193,
+          "Program": 103,
+          "VertexArray": 614
+        },
+        "calls": 140,
+        "triangles": 693074,
+        "frame": 161,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "warmup-2",
+      "heap": {
+        "usedSize": 16663648,
+        "totalSize": 18120704,
+        "embedderHeapUsedSize": 5587472,
+        "backingStorageSize": 58409149
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 150,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 3821,
+          "Program": 148,
+          "VertexArray": 1084
+        },
+        "calls": 140,
+        "triangles": 692834,
+        "frame": 319,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-1",
+      "heap": {
+        "usedSize": 16980084,
+        "totalSize": 18120704,
+        "embedderHeapUsedSize": 5067272,
+        "backingStorageSize": 58409149
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 207,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 5449,
+          "Program": 193,
+          "VertexArray": 1554
+        },
+        "calls": 81,
+        "triangles": 361110,
+        "frame": 476,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-2",
+      "heap": {
+        "usedSize": 17219376,
+        "totalSize": 18382848,
+        "embedderHeapUsedSize": 5073992,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 264,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 7077,
+          "Program": 238,
+          "VertexArray": 2024
+        },
+        "calls": 140,
+        "triangles": 693994,
+        "frame": 633,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-3",
+      "heap": {
+        "usedSize": 17415480,
+        "totalSize": 19169280,
+        "embedderHeapUsedSize": 5076992,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 321,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 8705,
+          "Program": 283,
+          "VertexArray": 2494
+        },
+        "calls": 81,
+        "triangles": 362010,
+        "frame": 790,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-4",
+      "heap": {
+        "usedSize": 17513116,
+        "totalSize": 18907136,
+        "embedderHeapUsedSize": 5081512,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 378,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 10333,
+          "Program": 328,
+          "VertexArray": 2964
+        },
+        "calls": 139,
+        "triangles": 684136,
+        "frame": 947,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-5",
+      "heap": {
+        "usedSize": 17581664,
+        "totalSize": 18644992,
+        "embedderHeapUsedSize": 5084304,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 435,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 11961,
+          "Program": 373,
+          "VertexArray": 3434
+        },
+        "calls": 141,
+        "triangles": 686332,
+        "frame": 1105,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-6",
+      "heap": {
+        "usedSize": 17642860,
+        "totalSize": 18382848,
+        "embedderHeapUsedSize": 5087944,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 492,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 13589,
+          "Program": 418,
+          "VertexArray": 3904
+        },
+        "calls": 81,
+        "triangles": 362330,
+        "frame": 1262,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-7",
+      "heap": {
+        "usedSize": 17744404,
+        "totalSize": 18907136,
+        "embedderHeapUsedSize": 5090528,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 549,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 15217,
+          "Program": 463,
+          "VertexArray": 4374
+        },
+        "calls": 80,
+        "triangles": 350912,
+        "frame": 1420,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-8",
+      "heap": {
+        "usedSize": 17805856,
+        "totalSize": 18907136,
+        "embedderHeapUsedSize": 5094568,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 606,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 16845,
+          "Program": 508,
+          "VertexArray": 4844
+        },
+        "calls": 138,
+        "triangles": 672438,
+        "frame": 1577,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-9",
+      "heap": {
+        "usedSize": 18000588,
+        "totalSize": 18907136,
+        "embedderHeapUsedSize": 5097504,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 663,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 18473,
+          "Program": 553,
+          "VertexArray": 5314
+        },
+        "calls": 139,
+        "triangles": 678896,
+        "frame": 1735,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-10",
+      "heap": {
+        "usedSize": 17989436,
+        "totalSize": 19169280,
+        "embedderHeapUsedSize": 5005288,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 720,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 20101,
+          "Program": 598,
+          "VertexArray": 5784
+        },
+        "calls": 139,
+        "triangles": 678816,
+        "frame": 1893,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-11",
+      "heap": {
+        "usedSize": 18084716,
+        "totalSize": 19169280,
+        "embedderHeapUsedSize": 5120744,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 777,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 21729,
+          "Program": 643,
+          "VertexArray": 6254
+        },
+        "calls": 139,
+        "triangles": 679216,
+        "frame": 2051,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-12",
+      "heap": {
+        "usedSize": 18107616,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5012216,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 834,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 23357,
+          "Program": 688,
+          "VertexArray": 6724
+        },
+        "calls": 139,
+        "triangles": 679216,
+        "frame": 2209,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-13",
+      "heap": {
+        "usedSize": 18142920,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5578200,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 891,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 24985,
+          "Program": 733,
+          "VertexArray": 7194
+        },
+        "calls": 81,
+        "triangles": 360370,
+        "frame": 2368,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-14",
+      "heap": {
+        "usedSize": 18143420,
+        "totalSize": 19169280,
+        "embedderHeapUsedSize": 5021376,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 948,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 26613,
+          "Program": 778,
+          "VertexArray": 7664
+        },
+        "calls": 81,
+        "triangles": 360770,
+        "frame": 2526,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-15",
+      "heap": {
+        "usedSize": 18176904,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5610424,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1005,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 28241,
+          "Program": 823,
+          "VertexArray": 8134
+        },
+        "calls": 81,
+        "triangles": 360370,
+        "frame": 2684,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-16",
+      "heap": {
+        "usedSize": 18174168,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5029560,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1062,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 29869,
+          "Program": 868,
+          "VertexArray": 8604
+        },
+        "calls": 140,
+        "triangles": 693154,
+        "frame": 2841,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-17",
+      "heap": {
+        "usedSize": 18186524,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5032992,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1119,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 31497,
+          "Program": 913,
+          "VertexArray": 9074
+        },
+        "calls": 140,
+        "triangles": 691194,
+        "frame": 2999,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-18",
+      "heap": {
+        "usedSize": 18186052,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5036960,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1176,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 33125,
+          "Program": 958,
+          "VertexArray": 9544
+        },
+        "calls": 82,
+        "triangles": 365126,
+        "frame": 3158,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-19",
+      "heap": {
+        "usedSize": 18207392,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5039920,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1233,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 34753,
+          "Program": 1003,
+          "VertexArray": 10014
+        },
+        "calls": 141,
+        "triangles": 691924,
+        "frame": 3315,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-20",
+      "heap": {
+        "usedSize": 18188996,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5044312,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1290,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 36381,
+          "Program": 1048,
+          "VertexArray": 10484
+        },
+        "calls": 82,
+        "triangles": 365524,
+        "frame": 3474,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-21",
+      "heap": {
+        "usedSize": 18288028,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5117184,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1347,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 38009,
+          "Program": 1093,
+          "VertexArray": 10954
+        },
+        "calls": 141,
+        "triangles": 692960,
+        "frame": 3631,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-22",
+      "heap": {
+        "usedSize": 18385344,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5051360,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1404,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 39637,
+          "Program": 1138,
+          "VertexArray": 11424
+        },
+        "calls": 82,
+        "triangles": 370178,
+        "frame": 3790,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-23",
+      "heap": {
+        "usedSize": 18394856,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5054016,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1461,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 41265,
+          "Program": 1183,
+          "VertexArray": 11894
+        },
+        "calls": 141,
+        "triangles": 696756,
+        "frame": 3947,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-24",
+      "heap": {
+        "usedSize": 18388572,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5057856,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1518,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 42893,
+          "Program": 1228,
+          "VertexArray": 12364
+        },
+        "calls": 141,
+        "triangles": 697996,
+        "frame": 4105,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-25",
+      "heap": {
+        "usedSize": 18396900,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5060240,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1575,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 44521,
+          "Program": 1273,
+          "VertexArray": 12834
+        },
+        "calls": 82,
+        "triangles": 366424,
+        "frame": 4264,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-26",
+      "heap": {
+        "usedSize": 18415924,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5064632,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1632,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 46149,
+          "Program": 1318,
+          "VertexArray": 13304
+        },
+        "calls": 141,
+        "triangles": 692964,
+        "frame": 4421,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-27",
+      "heap": {
+        "usedSize": 18420424,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5068024,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1689,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 47777,
+          "Program": 1363,
+          "VertexArray": 13774
+        },
+        "calls": 141,
+        "triangles": 693044,
+        "frame": 4579,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-28",
+      "heap": {
+        "usedSize": 18421280,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5072264,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1746,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 49405,
+          "Program": 1408,
+          "VertexArray": 14244
+        },
+        "calls": 141,
+        "triangles": 689568,
+        "frame": 4737,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-29",
+      "heap": {
+        "usedSize": 18430492,
+        "totalSize": 20480000,
+        "embedderHeapUsedSize": 5075808,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1803,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 51033,
+          "Program": 1453,
+          "VertexArray": 14714
+        },
+        "calls": 142,
+        "triangles": 697826,
+        "frame": 4895,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-30",
+      "heap": {
+        "usedSize": 18472908,
+        "totalSize": 20217856,
+        "embedderHeapUsedSize": 5081376,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1860,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 52661,
+          "Program": 1498,
+          "VertexArray": 15184
+        },
+        "calls": 82,
+        "triangles": 363446,
+        "frame": 5054,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-31",
+      "heap": {
+        "usedSize": 18485076,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5083760,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1917,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 54289,
+          "Program": 1543,
+          "VertexArray": 15654
+        },
+        "calls": 142,
+        "triangles": 696906,
+        "frame": 5211,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-32",
+      "heap": {
+        "usedSize": 18487308,
+        "totalSize": 20217856,
+        "embedderHeapUsedSize": 5087448,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 1974,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 55917,
+          "Program": 1588,
+          "VertexArray": 16124
+        },
+        "calls": 142,
+        "triangles": 693190,
+        "frame": 5369,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-33",
+      "heap": {
+        "usedSize": 18495232,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5090136,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2031,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 57545,
+          "Program": 1633,
+          "VertexArray": 16594
+        },
+        "calls": 82,
+        "triangles": 361128,
+        "frame": 5528,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-34",
+      "heap": {
+        "usedSize": 18495960,
+        "totalSize": 20217856,
+        "embedderHeapUsedSize": 5094376,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2088,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 59173,
+          "Program": 1678,
+          "VertexArray": 17064
+        },
+        "calls": 139,
+        "triangles": 679816,
+        "frame": 5685,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-35",
+      "heap": {
+        "usedSize": 18500752,
+        "totalSize": 19955712,
+        "embedderHeapUsedSize": 5096912,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2145,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 60801,
+          "Program": 1723,
+          "VertexArray": 17534
+        },
+        "calls": 139,
+        "triangles": 680776,
+        "frame": 5843,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-36",
+      "heap": {
+        "usedSize": 18503272,
+        "totalSize": 20217856,
+        "embedderHeapUsedSize": 5101456,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2202,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 62429,
+          "Program": 1768,
+          "VertexArray": 18004
+        },
+        "calls": 139,
+        "triangles": 681896,
+        "frame": 6001,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-37",
+      "heap": {
+        "usedSize": 18267344,
+        "totalSize": 20480000,
+        "embedderHeapUsedSize": 5103840,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2259,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 64057,
+          "Program": 1813,
+          "VertexArray": 18474
+        },
+        "calls": 139,
+        "triangles": 681256,
+        "frame": 6159,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-38",
+      "heap": {
+        "usedSize": 18278920,
+        "totalSize": 19693568,
+        "embedderHeapUsedSize": 5107912,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2316,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 65685,
+          "Program": 1858,
+          "VertexArray": 18944
+        },
+        "calls": 139,
+        "triangles": 684136,
+        "frame": 6317,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-39",
+      "heap": {
+        "usedSize": 18287744,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5110600,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2373,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 67313,
+          "Program": 1903,
+          "VertexArray": 19414
+        },
+        "calls": 138,
+        "triangles": 672678,
+        "frame": 6475,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "round-40",
+      "heap": {
+        "usedSize": 18292520,
+        "totalSize": 19431424,
+        "embedderHeapUsedSize": 5114136,
+        "backingStorageSize": 58409179
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144
+        },
+        "created": {
+          "Texture": 2430,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 68941,
+          "Program": 1948,
+          "VertexArray": 19884
+        },
+        "calls": 138,
+        "triangles": 671398,
+        "frame": 6633,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "rewarm",
+      "heap": {
+        "usedSize": 18983616,
+        "totalSize": 21004288,
+        "embedderHeapUsedSize": 5734768,
+        "backingStorageSize": 58456225
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 10,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144,
+          "Renderbuffer": 1
+        },
+        "created": {
+          "Texture": 93,
+          "Framebuffer": 10,
+          "Buffer": 2193,
+          "Program": 103,
+          "VertexArray": 614,
+          "Renderbuffer": 1
+        },
+        "calls": 139,
+        "triangles": 681696,
+        "frame": 7297,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    },
+    {
+      "label": "restored",
+      "heap": {
+        "usedSize": 18942344,
+        "totalSize": 20742144,
+        "embedderHeapUsedSize": 5267928,
+        "backingStorageSize": 58456225
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1106,
+        "jsEventListeners": 112
+      },
+      "end": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 10,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 144,
+          "Renderbuffer": 1
+        },
+        "created": {
+          "Texture": 150,
+          "Framebuffer": 10,
+          "Buffer": 3821,
+          "Program": 148,
+          "VertexArray": 1084,
+          "Renderbuffer": 1
+        },
+        "calls": 139,
+        "triangles": 682536,
+        "frame": 7455,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "menu",
+        "skin": "classic"
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "mode": "play",
+      "before": {
+        "geometries": 131,
+        "textures": 32,
+        "programs": 58,
+        "alive": {
+          "Texture": 36,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 565,
+          "Program": 58,
+          "VertexArray": 145
+        },
+        "created": {
+          "Texture": 2430,
+          "Framebuffer": 13,
+          "Renderbuffer": 1,
+          "Buffer": 68941,
+          "Program": 1948,
+          "VertexArray": 19885
+        },
+        "calls": 90,
+        "triangles": 336966,
+        "frame": 6677,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "play",
+        "skin": "classic",
+        "mean": 74.57790798611111,
+        "deviation": 44.00983303615233
+      },
+      "after": {
+        "geometries": 81,
+        "textures": 24,
+        "programs": 32,
+        "alive": {
+          "Texture": 28,
+          "Framebuffer": 7,
+          "Buffer": 338,
+          "Program": 32,
+          "VertexArray": 82
+        },
+        "created": {
+          "Texture": 28,
+          "Framebuffer": 7,
+          "Buffer": 338,
+          "Program": 32,
+          "VertexArray": 82
+        },
+        "calls": 88,
+        "triangles": 336964,
+        "frame": 6690,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "pause",
+        "skin": "classic",
+        "mean": 69.85425347222223,
+        "deviation": 42.20865934554486
+      },
+      "state": {
+        "mode": "pause",
+        "lost": true,
+        "time": 0.6833333333333333,
+        "overlay": true,
+        "modeAfterEscape": "pause",
+        "timeDuring": 0.6833333333333333,
+        "recoveredMs": 368,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 7,
+        "modeAfter": "pause",
+        "timeAfter": 0.6833333333333333
+      },
+      "mae": 5.028414351851852
+    },
+    {
+      "mode": "hangar",
+      "before": {
+        "geometries": 116,
+        "textures": 27,
+        "programs": 47,
+        "alive": {
+          "Texture": 31,
+          "Framebuffer": 9,
+          "Buffer": 467,
+          "Program": 47,
+          "VertexArray": 128
+        },
+        "created": {
+          "Texture": 33,
+          "Framebuffer": 9,
+          "Buffer": 471,
+          "Program": 47,
+          "VertexArray": 130
+        },
+        "calls": 108,
+        "triangles": 391148,
+        "frame": 6751,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "hangar",
+        "skin": "otter",
+        "mean": 50.02703993055555,
+        "deviation": 32.219576724577024
+      },
+      "after": {
+        "geometries": 103,
+        "textures": 25,
+        "programs": 36,
+        "alive": {
+          "Texture": 29,
+          "Framebuffer": 7,
+          "Buffer": 406,
+          "Program": 36,
+          "VertexArray": 105
+        },
+        "created": {
+          "Texture": 29,
+          "Framebuffer": 7,
+          "Buffer": 406,
+          "Program": 36,
+          "VertexArray": 105
+        },
+        "calls": 108,
+        "triangles": 391508,
+        "frame": 6790,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "hangar",
+        "skin": "otter",
+        "mean": 49.74891493055556,
+        "deviation": 31.851264462620055
+      },
+      "state": {
+        "mode": "hangar",
+        "lost": true,
+        "time": 0,
+        "overlay": true,
+        "modeAfterEscape": "hangar",
+        "timeDuring": 0,
+        "recoveredMs": 362.1000000089407,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 23,
+        "modeAfter": "hangar",
+        "timeAfter": 0
+      },
+      "mae": 4.959664351851852
+    },
+    {
+      "mode": "replay",
+      "before": {
+        "geometries": 107,
+        "textures": 27,
+        "programs": 46,
+        "alive": {
+          "Texture": 31,
+          "Framebuffer": 9,
+          "Buffer": 458,
+          "Program": 46,
+          "VertexArray": 120
+        },
+        "created": {
+          "Texture": 35,
+          "Framebuffer": 9,
+          "Buffer": 535,
+          "Program": 47,
+          "VertexArray": 145
+        },
+        "calls": 90,
+        "triangles": 252346,
+        "frame": 6837,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "replay",
+        "skin": "koi",
+        "mean": 78.14578993055555,
+        "deviation": 44.147904594727684
+      },
+      "after": {
+        "geometries": 81,
+        "textures": 26,
+        "programs": 34,
+        "alive": {
+          "Texture": 30,
+          "Framebuffer": 9,
+          "Buffer": 330,
+          "Program": 34,
+          "VertexArray": 83
+        },
+        "created": {
+          "Texture": 30,
+          "Framebuffer": 9,
+          "Buffer": 330,
+          "Program": 34,
+          "VertexArray": 83
+        },
+        "calls": 91,
+        "triangles": 258562,
+        "frame": 6875,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "replay",
+        "skin": "koi",
+        "mean": 95.41297743055556,
+        "deviation": 53.756347844536684
+      },
+      "state": {
+        "mode": "replay",
+        "lost": true,
+        "time": 0,
+        "playhead": 31.966599999999957,
+        "overlay": true,
+        "modeAfterEscape": "replay",
+        "timeDuring": 0,
+        "playheadDuring": 31.966599999999957,
+        "recoveredMs": 360.80000001192093,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 23,
+        "modeAfter": "replay",
+        "timeAfter": 0,
+        "playheadAfter": 32.39989999999999
+      },
+      "mae": 56.21435185185185
+    },
+    {
+      "mode": "photo",
+      "before": {
+        "geometries": 124,
+        "textures": 28,
+        "programs": 45,
+        "alive": {
+          "Texture": 32,
+          "Framebuffer": 9,
+          "Buffer": 530,
+          "Program": 45,
+          "VertexArray": 135
+        },
+        "created": {
+          "Texture": 36,
+          "Framebuffer": 9,
+          "Buffer": 606,
+          "Program": 46,
+          "VertexArray": 154
+        },
+        "calls": 102,
+        "triangles": 456400,
+        "frame": 6923,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "photo",
+        "skin": "koi",
+        "mean": 68.31853298611111,
+        "deviation": 36.113332552380754
+      },
+      "after": {
+        "geometries": 101,
+        "textures": 26,
+        "programs": 35,
+        "alive": {
+          "Texture": 30,
+          "Framebuffer": 7,
+          "Buffer": 424,
+          "Program": 35,
+          "VertexArray": 102
+        },
+        "created": {
+          "Texture": 30,
+          "Framebuffer": 7,
+          "Buffer": 424,
+          "Program": 35,
+          "VertexArray": 102
+        },
+        "calls": 102,
+        "triangles": 456400,
+        "frame": 6961,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "photo",
+        "skin": "koi",
+        "mean": 68.31853298611111,
+        "deviation": 36.113332552380754
+      },
+      "state": {
+        "mode": "photo",
+        "lost": true,
+        "time": 0,
+        "playhead": 31.25,
+        "overlay": true,
+        "modeAfterEscape": "photo",
+        "timeDuring": 0,
+        "playheadDuring": 31.25,
+        "recoveredMs": 361.5,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 24,
+        "modeAfter": "photo",
+        "timeAfter": 0,
+        "playheadAfter": 31.25
+      },
+      "mae": 0
+    },
+    {
+      "mode": "workshop",
+      "before": {
+        "geometries": 111,
+        "textures": 27,
+        "programs": 45,
+        "alive": {
+          "Texture": 31,
+          "Framebuffer": 7,
+          "Buffer": 484,
+          "Program": 45,
+          "VertexArray": 121
+        },
+        "created": {
+          "Texture": 33,
+          "Framebuffer": 7,
+          "Buffer": 556,
+          "Program": 46,
+          "VertexArray": 139
+        },
+        "calls": 65,
+        "triangles": 221212,
+        "frame": 7004,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "workshop",
+        "skin": "classic",
+        "mean": 67.07278645833334,
+        "deviation": 37.913699052313525
+      },
+      "after": {
+        "geometries": 52,
+        "textures": 16,
+        "programs": 21,
+        "alive": {
+          "Texture": 20,
+          "Framebuffer": 5,
+          "Buffer": 227,
+          "Program": 21,
+          "VertexArray": 53
+        },
+        "created": {
+          "Texture": 20,
+          "Framebuffer": 5,
+          "Buffer": 227,
+          "Program": 21,
+          "VertexArray": 53
+        },
+        "calls": 64,
+        "triangles": 221250,
+        "frame": 7044,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "workshop",
+        "skin": "classic",
+        "mean": 67.31727430555556,
+        "deviation": 37.96375494396714
+      },
+      "state": {
+        "mode": "workshop",
+        "lost": true,
+        "time": 0,
+        "overlay": true,
+        "modeAfterEscape": "workshop",
+        "timeDuring": 0,
+        "recoveredMs": 361.79999999701977,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 26,
+        "modeAfter": "workshop",
+        "timeAfter": 0
+      },
+      "mae": 4.15943287037037
+    },
+    {
+      "mode": "ceremony",
+      "before": {
+        "geometries": 105,
+        "textures": 30,
+        "programs": 44,
+        "alive": {
+          "Texture": 34,
+          "Framebuffer": 8,
+          "Buffer": 445,
+          "Program": 44,
+          "VertexArray": 107,
+          "Renderbuffer": 1
+        },
+        "created": {
+          "Texture": 34,
+          "Framebuffer": 8,
+          "Buffer": 445,
+          "Program": 44,
+          "VertexArray": 107,
+          "Renderbuffer": 1
+        },
+        "calls": 74,
+        "triangles": 368172,
+        "frame": 7092,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "ceremony",
+        "skin": "classic",
+        "mean": 57.496440972222224,
+        "deviation": 34.55243487169158
+      },
+      "after": {
+        "geometries": 65,
+        "textures": 19,
+        "programs": 25,
+        "alive": {
+          "Texture": 23,
+          "Framebuffer": 6,
+          "Buffer": 274,
+          "Program": 25,
+          "VertexArray": 67,
+          "Renderbuffer": 1
+        },
+        "created": {
+          "Texture": 23,
+          "Framebuffer": 6,
+          "Buffer": 274,
+          "Program": 25,
+          "VertexArray": 67,
+          "Renderbuffer": 1
+        },
+        "calls": 132,
+        "triangles": 688918,
+        "frame": 7135,
+        "scale": 1,
+        "grade": "auto",
+        "size": [
+          1280,
+          800
+        ],
+        "mode": "ceremony",
+        "skin": "classic",
+        "mean": 58.004947916666666,
+        "deviation": 35.961578247717824
+      },
+      "state": {
+        "mode": "ceremony",
+        "lost": true,
+        "time": 0,
+        "overlay": true,
+        "modeAfterEscape": "ceremony",
+        "timeDuring": 0,
+        "recoveredMs": 360.1000000089407,
+        "isLostAfter": false,
+        "overlayAfter": false,
+        "framesAfter": 25,
+        "modeAfter": "ceremony",
+        "timeAfter": 0
+      },
+      "mae": 10.141840277777778
+    }
+  ],
+  "issues": [],
+  "messages": [],
+  "machine": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "chrome": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "initial": {
+      "geometries": 80,
+      "textures": 25,
+      "programs": 30,
+      "alive": {
+        "Texture": 29,
+        "Framebuffer": 11,
+        "Renderbuffer": 1,
+        "Buffer": 328,
+        "Program": 30,
+        "VertexArray": 81
+      },
+      "created": {
+        "Texture": 29,
+        "Framebuffer": 11,
+        "Renderbuffer": 1,
+        "Buffer": 328,
+        "Program": 30,
+        "VertexArray": 81
+      },
+      "calls": 140,
+      "triangles": 694154,
+      "frame": 3,
+      "scale": 1,
+      "grade": "auto",
+      "size": [
+        1280,
+        800
+      ],
+      "mode": "menu",
+      "skin": "classic"
+    }
+  },
+  "durationSeconds": 45.438,
+  "delta": {
+    "heap": {
+      "usedSize": 1312436,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 46864,
+      "backingStorageSize": 30
+    },
+    "dom": {
+      "documents": 0,
+      "nodes": 0,
+      "jsEventListeners": 0
+    },
+    "three": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "alive": {
+      "Texture": 0,
+      "Framebuffer": 0,
+      "Renderbuffer": 0,
+      "Buffer": 0,
+      "Program": 0,
+      "VertexArray": 0
+    }
+  },
+  "restoredDelta": {
+    "heap": {
+      "usedSize": 649824,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 153792,
+      "backingStorageSize": 47046
+    },
+    "dom": {
+      "documents": 0,
+      "nodes": 0,
+      "jsEventListeners": 0
+    },
+    "alive": {
+      "Texture": 0,
+      "Framebuffer": -3,
+      "Renderbuffer": 0,
+      "Buffer": 0,
+      "Program": 0,
+      "VertexArray": 0
+    }
+  },
+  "glErrors": [],
+  "passed": true
+}

@@ -1,0 +1,1746 @@
+{
+  "version": "2.0.0",
+  "htmlSHA256": "423f8376a29f45ea2e5b917893a1b3267a839f60f58e31c88896a0a5935e638c",
+  "packages": {
+    "NightFlight70-Windows.zip": "1ed8b721d8e29dc5a47af3fca63e5faa10f6b03f9455b99df47d037e9338d2f2",
+    "NightFlight70-macOS.zip": "9ce89cb3e04ca76f1159b6decf6a1f3130dfc124c14d76afe8485e60d44b80bd"
+  },
+  "wide": {
+    "versus": {
+      "size": "1440x900",
+      "real": false,
+      "checks": [
+        "Both pilots accelerate at once, isolated boost, views and reset, pause freezes both",
+        "Held Menu after mid-game hot-plug, release and press to resume",
+        "Orientation, one / two pads, unplug pause and two-controller restart",
+        "Two complete trials, round win, full-screen replay, rematch and return to single pilot"
+      ],
+      "race": {
+        "ticks": 8400,
+        "n": 0,
+        "wins": [
+          0,
+          1
+        ],
+        "winner": 1,
+        "split": false,
+        "pair": [
+          {
+            "frames": 1400,
+            "score": 101397,
+            "passes": 46,
+            "crashes": 0,
+            "misses": 0
+          },
+          {
+            "frames": 1400,
+            "score": 103457,
+            "passes": 44,
+            "crashes": 0,
+            "misses": 0
+          }
+        ],
+        "gl": 0
+      },
+      "errors": []
+    },
+    "roam-film": {
+      "size": "1440x900",
+      "errors": [],
+      "live": {
+        "length": 2400,
+        "time": 138.13333333337204,
+        "weather": "mist"
+      },
+      "span": [
+        68.13333333337204,
+        138.13333333337204
+      ],
+      "movie": {
+        "width": 1280,
+        "height": 720,
+        "duration": 7.009633,
+        "light": 61.2861328125,
+        "bytes": 6144138
+      }
+    },
+    "features": {
+      "size": "1440x900",
+      "touch": false,
+      "checks": [
+        "Tail preview, locked item, equip",
+        "Practice checkpoint 27, demonstration, rewind, time scale, takeover and PB isolation",
+        "Race against a local pilot ghost",
+        "Guest import, scrub, slow motion, shot switch, still photo and duel",
+        "Scenic travel, collect a seal and change weather",
+        "Daily challenge",
+        "Ghost export, poster and settings persistence",
+        "Anonymous challenge link"
+      ],
+      "errors": []
+    },
+    "cups": {
+      "size": "1440x900",
+      "totals": [
+        {
+          "score": 103457,
+          "skin": "opera",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 109024,
+          "skin": "loong",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 102145,
+          "skin": "stratus",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 118153,
+          "skin": "otter",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        }
+      ],
+      "errors": []
+    },
+    "championship": {
+      "size": "1440x900",
+      "errors": [],
+      "rounds": [
+        {
+          "weather": "clear",
+          "stage": "锦江夜航",
+          "passed": 44,
+          "score": 103457,
+          "rank": 1,
+          "n": 1,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 10,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "rain",
+          "stage": "锦绣灯市",
+          "passed": 45,
+          "score": 97246,
+          "rank": 1,
+          "n": 2,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 20,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "dusk",
+          "stage": "双塔云端",
+          "passed": 46,
+          "score": 102145,
+          "rank": 1,
+          "n": 3,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 30,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "mist",
+          "stage": "逆流飞渡",
+          "passed": 50,
+          "score": 129591,
+          "rank": 1,
+          "n": 4,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": true,
+            "total": 40,
+            "overall": 1,
+            "xp": 360,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        }
+      ]
+    },
+    "school": {
+      "size": "1440x900",
+      "checks": [
+        "Basic course from pro settings, earned once, recommended race does not overwrite preferred handling",
+        "Use left bank hidden route through bridge arch",
+        "Throttle, yaw, pitch and continuous body roll with custom Acro response",
+        "Progress survives restart, replaying a lesson gives no extra XP, manual and cruise braking"
+      ],
+      "errors": []
+    },
+    "workshop": {
+      "size": "1440x900",
+      "checks": [
+        "Drag a gate, undo, redo, insert, remove, zoom and switch flight conditions",
+        "Detect an illegal route, stop saving and flying, undo to a usable state",
+        "Save a route, load it from favourites and return to editing from pause",
+        "70 s simulated race, multi-lap PB, replay, score link, persistent storage isolated from official scores",
+        "Another tab opens the invitation directly without QA access and races the same score"
+      ],
+      "errors": []
+    },
+    "transfer": {
+      "size": "1440x900",
+      "check": [
+        "Two loaded pages preserve the faster pilot and both stamps",
+        "Recover from malformed slots, preview, cancel and merge profile",
+        "No XP duplication, restored PB plays a replay"
+      ],
+      "errors": []
+    },
+    "radio": {
+      "size": "1440x900",
+      "checks": [
+        "Hot-plug, safe name, automatic mapping, inverted CH7 + CH4 and asymmetric endpoints",
+        "Channel swap, cancel, reload persistence, linear throttle and disconnect pause",
+        "A different device starts with factory settings"
+      ],
+      "errors": []
+    }
+  },
+  "side": {
+    "versus": {
+      "size": "844x390",
+      "real": false,
+      "checks": [
+        "Both pilots accelerate at once, isolated boost, views and reset, pause freezes both",
+        "Held Menu after mid-game hot-plug, release and press to resume",
+        "Orientation, one / two pads, unplug pause and two-controller restart",
+        "Two complete trials, round win, full-screen replay, rematch and return to single pilot"
+      ],
+      "race": {
+        "ticks": 8400,
+        "n": 0,
+        "wins": [
+          0,
+          1
+        ],
+        "winner": 1,
+        "split": false,
+        "pair": [
+          {
+            "frames": 1400,
+            "score": 101397,
+            "passes": 46,
+            "crashes": 0,
+            "misses": 0
+          },
+          {
+            "frames": 1400,
+            "score": 103457,
+            "passes": 44,
+            "crashes": 0,
+            "misses": 0
+          }
+        ],
+        "gl": 0
+      },
+      "errors": []
+    },
+    "roam-film": {
+      "size": "844x390",
+      "errors": [],
+      "live": {
+        "length": 2400,
+        "time": 138.13333333337204,
+        "weather": "mist"
+      },
+      "span": [
+        68.13333333337204,
+        138.13333333337204
+      ],
+      "movie": {
+        "width": 1280,
+        "height": 720,
+        "duration": 7.0103,
+        "light": 61.4677734375,
+        "bytes": 6146992
+      }
+    },
+    "features": {
+      "size": "844x390",
+      "touch": true,
+      "checks": [
+        "Tail preview, locked item, equip",
+        "Practice checkpoint 27, demonstration, rewind, time scale, takeover and PB isolation",
+        "Race against a local pilot ghost",
+        "Guest import, scrub, slow motion, shot switch, still photo and duel",
+        "Scenic travel, collect a seal and change weather",
+        "Daily challenge",
+        "Ghost export, poster and settings persistence",
+        "Anonymous challenge link"
+      ],
+      "errors": []
+    },
+    "cups": {
+      "size": "844x390",
+      "totals": [
+        {
+          "score": 103457,
+          "skin": "opera",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 109024,
+          "skin": "loong",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 102145,
+          "skin": "stratus",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 118153,
+          "skin": "otter",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        }
+      ],
+      "errors": []
+    },
+    "championship": {
+      "size": "844x390",
+      "errors": [],
+      "rounds": [
+        {
+          "weather": "clear",
+          "stage": "锦江夜航",
+          "passed": 44,
+          "score": 103457,
+          "rank": 1,
+          "n": 1,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 10,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "rain",
+          "stage": "锦绣灯市",
+          "passed": 45,
+          "score": 97246,
+          "rank": 1,
+          "n": 2,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 20,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "dusk",
+          "stage": "双塔云端",
+          "passed": 46,
+          "score": 102145,
+          "rank": 1,
+          "n": 3,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 30,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "mist",
+          "stage": "逆流飞渡",
+          "passed": 50,
+          "score": 129591,
+          "rank": 1,
+          "n": 4,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": true,
+            "total": 40,
+            "overall": 1,
+            "xp": 360,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        }
+      ]
+    },
+    "school": {
+      "size": "844x390",
+      "checks": [
+        "Basic course from pro settings, earned once, recommended race does not overwrite preferred handling",
+        "Use left bank hidden route through bridge arch",
+        "Throttle, yaw, pitch and continuous body roll with custom Acro response",
+        "Progress survives restart, replaying a lesson gives no extra XP, manual and cruise braking"
+      ],
+      "errors": []
+    },
+    "workshop": {
+      "size": "844x390",
+      "checks": [
+        "Drag a gate, undo, redo, insert, remove, zoom and switch flight conditions",
+        "Detect an illegal route, stop saving and flying, undo to a usable state",
+        "Save a route, load it from favourites and return to editing from pause",
+        "70 s simulated race, multi-lap PB, replay, score link, persistent storage isolated from official scores",
+        "Another tab opens the invitation directly without QA access and races the same score"
+      ],
+      "errors": []
+    },
+    "transfer": {
+      "size": "844x390",
+      "check": [
+        "Two loaded pages preserve the faster pilot and both stamps",
+        "Recover from malformed slots, preview, cancel and merge profile",
+        "No XP duplication, restored PB plays a replay"
+      ],
+      "errors": []
+    },
+    "radio": {
+      "size": "844x390",
+      "checks": [
+        "Hot-plug, safe name, automatic mapping, inverted CH7 + CH4 and asymmetric endpoints",
+        "Channel swap, cancel, reload persistence, linear throttle and disconnect pause",
+        "A different device starts with factory settings"
+      ],
+      "errors": []
+    }
+  },
+  "tall": {
+    "versus": {
+      "size": "390x844",
+      "real": false,
+      "checks": [
+        "Both pilots accelerate at once, isolated boost, views and reset, pause freezes both",
+        "Held Menu after mid-game hot-plug, release and press to resume",
+        "Orientation, one / two pads, unplug pause and two-controller restart",
+        "Two complete trials, round win, full-screen replay, rematch and return to single pilot"
+      ],
+      "race": {
+        "ticks": 8400,
+        "n": 0,
+        "wins": [
+          0,
+          1
+        ],
+        "winner": 1,
+        "split": false,
+        "pair": [
+          {
+            "frames": 1400,
+            "score": 101397,
+            "passes": 46,
+            "crashes": 0,
+            "misses": 0
+          },
+          {
+            "frames": 1400,
+            "score": 103457,
+            "passes": 44,
+            "crashes": 0,
+            "misses": 0
+          }
+        ],
+        "gl": 0
+      },
+      "errors": []
+    },
+    "roam-film": {
+      "size": "390x844",
+      "errors": [],
+      "live": {
+        "length": 2400,
+        "time": 138.13333333337204,
+        "weather": "mist"
+      },
+      "span": [
+        68.13333333337204,
+        138.13333333337204
+      ],
+      "movie": {
+        "width": 720,
+        "height": 1280,
+        "duration": 7.0099,
+        "light": 60.9345703125,
+        "bytes": 6134277
+      }
+    },
+    "features": {
+      "size": "390x844",
+      "touch": true,
+      "checks": [
+        "Tail preview, locked item, equip",
+        "Practice checkpoint 27, demonstration, rewind, time scale, takeover and PB isolation",
+        "Race against a local pilot ghost",
+        "Guest import, scrub, slow motion, shot switch, still photo and duel",
+        "Scenic travel, collect a seal and change weather",
+        "Daily challenge",
+        "Ghost export, poster and settings persistence",
+        "Anonymous challenge link"
+      ],
+      "errors": []
+    },
+    "cups": {
+      "size": "390x844",
+      "totals": [
+        {
+          "score": 103457,
+          "skin": "opera",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 109024,
+          "skin": "loong",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 102145,
+          "skin": "stratus",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        },
+        {
+          "score": 118153,
+          "skin": "otter",
+          "medal": 4,
+          "ticks": 8400,
+          "saved": true
+        }
+      ],
+      "errors": []
+    },
+    "championship": {
+      "size": "390x844",
+      "errors": [],
+      "rounds": [
+        {
+          "weather": "clear",
+          "stage": "锦江夜航",
+          "passed": 44,
+          "score": 103457,
+          "rank": 1,
+          "n": 1,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 10,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "rain",
+          "stage": "锦绣灯市",
+          "passed": 45,
+          "score": 97246,
+          "rank": 1,
+          "n": 2,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 20,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "dusk",
+          "stage": "双塔云端",
+          "passed": 46,
+          "score": 102145,
+          "rank": 1,
+          "n": 3,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": false,
+            "total": 30,
+            "overall": 1,
+            "xp": 0,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        },
+        {
+          "weather": "mist",
+          "stage": "逆流飞渡",
+          "passed": 50,
+          "score": 129591,
+          "rank": 1,
+          "n": 4,
+          "tier": 1,
+          "standing": {
+            "rank": 1,
+            "points": 10,
+            "final": true,
+            "total": 40,
+            "overall": 1,
+            "xp": 360,
+            "saved": true
+          },
+          "stored": true,
+          "gl": 0
+        }
+      ]
+    },
+    "school": {
+      "size": "390x844",
+      "checks": [
+        "Basic course from pro settings, earned once, recommended race does not overwrite preferred handling",
+        "Use left bank hidden route through bridge arch",
+        "Throttle, yaw, pitch and continuous body roll with custom Acro response",
+        "Progress survives restart, replaying a lesson gives no extra XP, manual and cruise braking"
+      ],
+      "errors": []
+    },
+    "workshop": {
+      "size": "390x844",
+      "checks": [
+        "Drag a gate, undo, redo, insert, remove, zoom and switch flight conditions",
+        "Detect an illegal route, stop saving and flying, undo to a usable state",
+        "Save a route, load it from favourites and return to editing from pause",
+        "70 s simulated race, multi-lap PB, replay, score link, persistent storage isolated from official scores",
+        "Another tab opens the invitation directly without QA access and races the same score"
+      ],
+      "errors": []
+    },
+    "transfer": {
+      "size": "390x844",
+      "check": [
+        "Two loaded pages preserve the faster pilot and both stamps",
+        "Recover from malformed slots, preview, cancel and merge profile",
+        "No XP duplication, restored PB plays a replay"
+      ],
+      "errors": []
+    },
+    "radio": {
+      "size": "390x844",
+      "checks": [
+        "Hot-plug, safe name, automatic mapping, inverted CH7 + CH4 and asymmetric endpoints",
+        "Channel swap, cancel, reload persistence, linear throttle and disconnect pause",
+        "A different device starts with factory settings"
+      ],
+      "errors": []
+    }
+  },
+  "clearance": {
+    "laps": [
+      {
+        "id": "classic",
+        "lane": "main",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "classic",
+        "lane": "main",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "classic",
+        "lane": "main",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "classic",
+        "lane": "main",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "classic",
+        "lane": "purple",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 9
+      },
+      {
+        "id": "classic",
+        "lane": "purple",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 9
+      },
+      {
+        "id": "classic",
+        "lane": "purple",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 9
+      },
+      {
+        "id": "classic",
+        "lane": "purple",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 9
+      },
+      {
+        "id": "lantern",
+        "lane": "main",
+        "weather": "clear",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "lantern",
+        "lane": "main",
+        "weather": "rain",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "lantern",
+        "lane": "main",
+        "weather": "mist",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "lantern",
+        "lane": "main",
+        "weather": "dusk",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "lantern",
+        "lane": "purple",
+        "weather": "clear",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "lantern",
+        "lane": "purple",
+        "weather": "rain",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "lantern",
+        "lane": "purple",
+        "weather": "mist",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "lantern",
+        "lane": "purple",
+        "weather": "dusk",
+        "passed": 42,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "sky",
+        "lane": "main",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "sky",
+        "lane": "main",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "sky",
+        "lane": "main",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "sky",
+        "lane": "main",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "sky",
+        "lane": "purple",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "sky",
+        "lane": "purple",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "sky",
+        "lane": "purple",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "sky",
+        "lane": "purple",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 10
+      },
+      {
+        "id": "undertow",
+        "lane": "main",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "undertow",
+        "lane": "main",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "undertow",
+        "lane": "main",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "undertow",
+        "lane": "main",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 0
+      },
+      {
+        "id": "undertow",
+        "lane": "purple",
+        "weather": "clear",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 15
+      },
+      {
+        "id": "undertow",
+        "lane": "purple",
+        "weather": "rain",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 15
+      },
+      {
+        "id": "undertow",
+        "lane": "purple",
+        "weather": "mist",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 15
+      },
+      {
+        "id": "undertow",
+        "lane": "purple",
+        "weather": "dusk",
+        "passed": 44,
+        "crashes": 0,
+        "missed": 0,
+        "hidden": 15
+      }
+    ],
+    "templates": [
+      {
+        "name": "天府环线",
+        "passed": 12,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "江上回旋",
+        "passed": 16,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "北岸星轨",
+        "passed": 16,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "西岭追风",
+        "passed": 28,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "锦江夜航改",
+        "passed": 44,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "锦绣灯市改",
+        "passed": 42,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "双塔云端改",
+        "passed": 44,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      },
+      {
+        "name": "逆流飞渡改",
+        "passed": 44,
+        "missed": 0,
+        "crashes": 0,
+        "errors": []
+      }
+    ],
+    "checkpoints": 218,
+    "errors": [],
+    "boxes": 4127,
+    "lastEvent": {
+      "time": 69.96666666666842,
+      "last": 98022,
+      "score": 102990,
+      "replay": 102990,
+      "ui": 102990
+    }
+  },
+  "weather": {
+    "rows": [
+      {
+        "t": 1,
+        "sky": {
+          "dusk": 1,
+          "rain": 0,
+          "mist": 0,
+          "clear": 0,
+          "from": "dusk",
+          "to": "clear",
+          "blend": 0,
+          "weather": "dusk"
+        },
+        "position": [
+          0.14153045433933248,
+          8,
+          120.1866782846228
+        ],
+        "weather": "dusk",
+        "light": 1,
+        "wet": 0,
+        "fog": 0.11999999731779099,
+        "glass": 0,
+        "error": 0
+      },
+      {
+        "t": 46,
+        "sky": {
+          "dusk": 0.4995535714814012,
+          "rain": 0,
+          "mist": 0,
+          "clear": 0.5004464285185988,
+          "from": "dusk",
+          "to": "clear",
+          "blend": 0.5004464285185988,
+          "weather": "clear"
+        },
+        "position": [
+          -0.08587214162920188,
+          8,
+          119.94274862066085
+        ],
+        "weather": "clear",
+        "light": 0.4995535612106323,
+        "wet": 0,
+        "fog": 0.05994642898440361,
+        "glass": 0,
+        "error": 0
+      },
+      {
+        "t": 61,
+        "sky": {
+          "dusk": 0,
+          "rain": 0,
+          "mist": 0,
+          "clear": 1,
+          "from": "clear",
+          "to": "rain",
+          "blend": 0,
+          "weather": "clear"
+        },
+        "position": [
+          0.0027637330287310245,
+          8,
+          119.87741856268816
+        ],
+        "weather": "clear",
+        "light": 0,
+        "wet": 0,
+        "fog": 0,
+        "glass": 0,
+        "error": 0
+      },
+      {
+        "t": 106,
+        "sky": {
+          "dusk": 0,
+          "rain": 0.5000000000016298,
+          "mist": 0,
+          "clear": 0.4999999999983702,
+          "from": "clear",
+          "to": "rain",
+          "blend": 0.5000000000016298,
+          "weather": "rain"
+        },
+        "position": [
+          -0.30542924642321734,
+          8,
+          119.06344382530297
+        ],
+        "weather": "rain",
+        "light": 0,
+        "wet": 0.5,
+        "fog": 0.22499999403953552,
+        "glass": 0.5000000000016298,
+        "error": 0
+      },
+      {
+        "t": 121,
+        "sky": {
+          "dusk": 0,
+          "rain": 1,
+          "mist": 0,
+          "clear": 0,
+          "from": "rain",
+          "to": "mist",
+          "blend": 0,
+          "weather": "rain"
+        },
+        "position": [
+          -1.0152954563833074,
+          8,
+          118.14311994272478
+        ],
+        "weather": "rain",
+        "light": 0,
+        "wet": 1,
+        "fog": 0.44999998807907104,
+        "glass": 1,
+        "error": 0
+      },
+      {
+        "t": 166,
+        "sky": {
+          "dusk": 0,
+          "rain": 0.4999999999992851,
+          "mist": 0.5000000000007149,
+          "clear": 0,
+          "from": "rain",
+          "to": "mist",
+          "blend": 0.5000000000007149,
+          "weather": "mist"
+        },
+        "position": [
+          0.21573873130794652,
+          8,
+          118.95948902719535
+        ],
+        "weather": "mist",
+        "light": 0.23999999463558197,
+        "wet": 0.6000000238418579,
+        "fog": 1.100000023841858,
+        "glass": 0.4999999999992851,
+        "error": 0
+      },
+      {
+        "t": 181,
+        "sky": {
+          "dusk": 0,
+          "rain": 0,
+          "mist": 1,
+          "clear": 0,
+          "from": "mist",
+          "to": "dusk",
+          "blend": 0,
+          "weather": "mist"
+        },
+        "position": [
+          -0.30998874576511226,
+          8,
+          119.55512893790059
+        ],
+        "weather": "mist",
+        "light": 0.47999998927116394,
+        "wet": 0.20000000298023224,
+        "fog": 1.75,
+        "glass": 0,
+        "error": 0
+      },
+      {
+        "t": 226,
+        "sky": {
+          "dusk": 0.5004464285164958,
+          "rain": 0,
+          "mist": 0.4995535714835042,
+          "clear": 0,
+          "from": "mist",
+          "to": "dusk",
+          "blend": 0.5004464285164958,
+          "weather": "dusk"
+        },
+        "position": [
+          0.2868294212230319,
+          8,
+          120.04246036301673
+        ],
+        "weather": "dusk",
+        "light": 0.7402321696281433,
+        "wet": 0.09991071373224258,
+        "fog": 0.9342723488807678,
+        "glass": 0,
+        "error": 0
+      },
+      {
+        "t": 241,
+        "sky": {
+          "dusk": 1,
+          "rain": 0,
+          "mist": 0,
+          "clear": 0,
+          "from": "dusk",
+          "to": "clear",
+          "blend": 0,
+          "weather": "dusk"
+        },
+        "position": [
+          -0.0005414239730779724,
+          8,
+          120.0778386019346
+        ],
+        "weather": "dusk",
+        "light": 1,
+        "wet": 0,
+        "fog": 0.11999999731779099,
+        "glass": 0,
+        "error": 0
+      }
+    ],
+    "errors": []
+  },
+  "invites": {
+    "checks": [
+      "Accept a new invite after a running countdown and pause, without interrupting either",
+      "Deferred invite during keyboard remapping",
+      "Unfinished work survives same-tab link, cancel and reload",
+      "Explicit confirmation required to replace a draft with a template or a friend’s course",
+      "Opening a later malformed link clears an obsolete invitation"
+    ],
+    "errors": []
+  },
+  "offlineDesktop": {
+    "offline": true,
+    "external": [],
+    "errors": [],
+    "buttons": [
+      [
+        "speedControl",
+        42.1875,
+        219.390625,
+        77.515625,
+        29.03125
+      ],
+      [
+        "pov",
+        678.1875,
+        231.203125,
+        83.625,
+        34
+      ],
+      [
+        "pause",
+        767.8125,
+        231.203125,
+        34,
+        34
+      ],
+      [
+        "scenic",
+        696,
+        20.265625,
+        105.8125,
+        34
+      ],
+      [
+        "touchReset",
+        124.09375,
+        323.71875,
+        42.890625,
+        42.890625
+      ],
+      [
+        "touchFlip",
+        124.09375,
+        275.9375,
+        42.890625,
+        42.890625
+      ],
+      [
+        "roll",
+        677.015625,
+        323.71875,
+        42.890625,
+        42.890625
+      ],
+      [
+        "nitro",
+        677.015625,
+        275.9375,
+        42.890625,
+        42.890625
+      ]
+    ]
+  },
+  "roam": {
+    "flight": [
+      {
+        "at": 2.9249999999999923,
+        "n": 1,
+        "crashes": 0,
+        "resets": 0,
+        "place": "廊桥灯火",
+        "gl": 0
+      },
+      {
+        "at": 5.958333333333419,
+        "n": 2,
+        "crashes": 0,
+        "resets": 0,
+        "place": "九眼流光",
+        "gl": 0
+      },
+      {
+        "at": 8.891666666666802,
+        "n": 3,
+        "crashes": 0,
+        "resets": 0,
+        "place": "银色琴弦",
+        "gl": 0
+      },
+      {
+        "at": 11.841666666666635,
+        "n": 4,
+        "crashes": 0,
+        "resets": 0,
+        "place": "天府之门",
+        "gl": 0
+      },
+      {
+        "at": 14.091666666666507,
+        "n": 5,
+        "crashes": 0,
+        "resets": 0,
+        "place": "摘星台",
+        "gl": 0
+      },
+      {
+        "at": 16.941666666666347,
+        "n": 6,
+        "crashes": 0,
+        "resets": 0,
+        "place": "群山之上",
+        "gl": 0
+      },
+      {
+        "at": 19.958333333332842,
+        "n": 7,
+        "crashes": 0,
+        "resets": 0,
+        "place": "初入锦市",
+        "gl": 0
+      },
+      {
+        "at": 23.00833333333267,
+        "n": 8,
+        "crashes": 0,
+        "resets": 0,
+        "place": "龙游花街",
+        "gl": 0
+      },
+      {
+        "at": 25.891666666665838,
+        "n": 9,
+        "crashes": 0,
+        "resets": 0,
+        "place": "一城芙蓉",
+        "gl": 0
+      },
+      {
+        "at": 29.141666666665653,
+        "n": 10,
+        "crashes": 0,
+        "resets": 0,
+        "place": "声波回廊",
+        "gl": 0
+      },
+      {
+        "at": 32.19166666666548,
+        "n": 11,
+        "crashes": 0,
+        "resets": 0,
+        "place": "日落天际",
+        "gl": 0
+      },
+      {
+        "at": 34.50833333333202,
+        "n": 12,
+        "crashes": 0,
+        "resets": 0,
+        "place": "锦江茶舟",
+        "gl": 0
+      },
+      {
+        "at": 37.34166666666519,
+        "n": 13,
+        "crashes": 0,
+        "resets": 0,
+        "place": "浣花里站",
+        "gl": 0
+      },
+      {
+        "at": 54.574999999997544,
+        "n": 14,
+        "crashes": 0,
+        "resets": 0,
+        "place": "回望锦城",
+        "gl": 0
+      },
+      {
+        "at": 57.458333333330714,
+        "n": 15,
+        "crashes": 0,
+        "resets": 0,
+        "place": "西街天井",
+        "gl": 0
+      },
+      {
+        "at": 59.87499999999724,
+        "n": 16,
+        "crashes": 0,
+        "resets": 0,
+        "place": "沿江听雨",
+        "gl": 0
+      },
+      {
+        "at": 62.15833333333045,
+        "n": 17,
+        "crashes": 0,
+        "resets": 0,
+        "place": "人间灯火",
+        "gl": 0
+      },
+      {
+        "at": 64.49166666666406,
+        "n": 18,
+        "crashes": 0,
+        "resets": 0,
+        "place": "末班月台",
+        "gl": 0
+      },
+      {
+        "at": 67.79166666666669,
+        "n": 19,
+        "crashes": 0,
+        "resets": 0,
+        "place": "西岭纸鸢",
+        "gl": 0
+      },
+      {
+        "at": 80.50833333334347,
+        "n": 20,
+        "crashes": 0,
+        "resets": 0,
+        "place": "锦江星阵",
+        "gl": 0
+      }
+    ],
+    "errors": []
+  },
+  "sound": {
+    "race": {
+      "sampleRate": 48000,
+      "rms": 0.0627405427410174,
+      "peak": 0.3119433522224426
+    },
+    "muted": {
+      "sampleRate": 48000,
+      "rms": 0,
+      "peak": 0
+    }
+  },
+  "controller": {
+    "checks": [
+      "menu wrap, logbook tabs, daily, weather and flight control dialogs",
+      "settings dropdown, slider, checkbox, binding cancel, keyboard swap, persistence and restore",
+      "hangar category wrap, preview boost, locked trails skipped, trial, equip and cancel",
+      "tour pages, move between locations, view, radar, HUD, thrust, rendered stream, rumble, reset, pause and resume",
+      "save course, practice gate, demonstration, rewind, slow motion, stick takeover, roll and flip",
+      "single-player toggle, all opponent tiers, countdown pause, visible opponent and live reference score",
+      "history, replay controls, photography, orbit, lens, saved PNG, replay return and personal ghost challenge"
+    ],
+    "presses": 212,
+    "ghost": {
+      "pilot": "carp",
+      "score": 40362,
+      "samples": 1400
+    },
+    "rumbleEvents": 2
+  },
+  "videos": [
+    {
+      "size": "390x844",
+      "ratio": "tall",
+      "steps": [
+        "Cancel, stop all media tracks, restore previous time, lens and pause state",
+        "Real downloaded video contains moving pictures, correct resolution and requested sound",
+        "Re-edit and return. Direct entry from results sharing."
+      ],
+      "data": {
+        "type": "video/mp4;codecs=avc1.4D4028",
+        "seconds": 7,
+        "audio": 0,
+        "width": 1080,
+        "height": 1920,
+        "duration": 7.012567,
+        "decoded": 51,
+        "dropped": 0,
+        "peak": 0,
+        "light": 64,
+        "motion": 41,
+        "time": 1.5753,
+        "gl": 0,
+        "bytes": 10645127,
+        "framesAtFirstCheck": 30,
+        "decodedNote": "Counters at the end of a short playback probe, not the entire file."
+      },
+      "errors": []
+    },
+    {
+      "size": "844x390",
+      "ratio": "square",
+      "steps": [
+        "Cancel, stop all media tracks, restore previous time, lens and pause state",
+        "Real downloaded video contains moving pictures, correct resolution and requested sound",
+        "Re-edit and return. Direct entry from results sharing."
+      ],
+      "data": {
+        "type": "video/mp4;codecs=avc1.4D4028,mp4a.40.2",
+        "seconds": 15,
+        "audio": 1,
+        "width": 720,
+        "height": 720,
+        "duration": 15.012533,
+        "decoded": 50,
+        "dropped": 0,
+        "peak": 0.3278580904006958,
+        "light": 68,
+        "motion": 31,
+        "time": 1.550048,
+        "gl": 0,
+        "bytes": 13135217,
+        "framesAtFirstCheck": 30,
+        "decodedNote": "Counters at the end of a short playback probe, not the entire file."
+      },
+      "errors": []
+    },
+    {
+      "size": "1440x900",
+      "ratio": "wide",
+      "steps": [
+        "Cancel, stop all media tracks, restore previous time, lens and pause state",
+        "Real downloaded video contains moving pictures, correct resolution and requested sound",
+        "Re-edit and return. Direct entry from results sharing."
+      ],
+      "data": {
+        "type": "video/mp4;codecs=avc1.4D4028,mp4a.40.2",
+        "seconds": 70,
+        "audio": 1,
+        "width": 1920,
+        "height": 1080,
+        "duration": 70.006933,
+        "decoded": 51,
+        "dropped": 0,
+        "peak": 0.25116491317749023,
+        "light": 56,
+        "motion": 29,
+        "time": 1.561189,
+        "gl": 0,
+        "bytes": 106552060,
+        "framesAtFirstCheck": 30,
+        "decodedNote": "Counters at the end of a short playback probe, not the entire file."
+      },
+      "errors": []
+    }
+  ],
+  "webkit": {
+    "online": false,
+    "version": "27.2",
+    "errors": [],
+    "checks": [
+      "Portrait hangar, touch, landscape resize, two visible sticks, cruise, camera, genuine mouse after touch",
+      "Free replay, pause, photography, race countdown and first gate"
+    ],
+    "gl": 0
+  },
+  "offlinePages": {
+    "htmlBytes": 2715757,
+    "timingsMs": {
+      "assets": 339,
+      "file": 693,
+      "sibling": 520,
+      "firstMenu": 441,
+      "firstInstall": 452,
+      "maintenance": 443,
+      "offlineCold": 513,
+      "offlineIndex": 434,
+      "repair": 241,
+      "partialDeploy": 378,
+      "update": 1032,
+      "offlineUpdated": 389,
+      "resetInstall": 433,
+      "resetOffline": 225
+    },
+    "shellBytes": 2899750,
+    "installability": []
+  },
+  "avFoundationPlayback": [
+    {
+      "audioTracks": 1,
+      "decoded": 450,
+      "firstPTS": 0,
+      "lastPTS": 14.9766,
+      "longestStep": 0.0465,
+      "name": "movie15",
+      "seconds": 15.122,
+      "videoSamples": 450
+    },
+    {
+      "audioTracks": 0,
+      "decoded": 210,
+      "firstPTS": 0,
+      "lastPTS": 6.9789666666666665,
+      "longestStep": 0.0458,
+      "name": "movie7",
+      "seconds": 7.124,
+      "videoSamples": 210
+    },
+    {
+      "audioTracks": 1,
+      "decoded": 2100,
+      "firstPTS": 0,
+      "lastPTS": 69.95863333333334,
+      "longestStep": 0.0436,
+      "name": "movie70",
+      "seconds": 70.104,
+      "videoSamples": 2100
+    },
+    {
+      "audioTracks": 1,
+      "decoded": 210,
+      "firstPTS": 0,
+      "lastPTS": 6.9752,
+      "longestStep": 0.0434,
+      "name": "roam-film 1440x900",
+      "seconds": 7.121,
+      "videoSamples": 210
+    },
+    {
+      "audioTracks": 1,
+      "decoded": 210,
+      "firstPTS": 0,
+      "lastPTS": 6.976066666666667,
+      "longestStep": 0.044,
+      "name": "roam-film 844x390",
+      "seconds": 7.121,
+      "videoSamples": 210
+    },
+    {
+      "audioTracks": 1,
+      "decoded": 210,
+      "firstPTS": 0,
+      "lastPTS": 6.9755,
+      "longestStep": 0.0435,
+      "name": "roam-film 390x844",
+      "seconds": 7.121,
+      "videoSamples": 210
+    }
+  ],
+  "qr": {
+    "decodedURL": "https://nameyl.github.io/night-flight-70/",
+    "samples": [
+      "reports/play-qr.png",
+      "race poster",
+      "championship poster"
+    ]
+  }
+}

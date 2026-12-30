@@ -1,7 +1,10 @@
 import {launch} from './browser.mjs'
+import {mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+const dir=process.argv[2]||'.tools/hangar-inputs'
+mkdirSync(dir,{recursive:true})
 const {ctx,page}=await launch({width:390,height:844},{deviceScaleFactor:2,hasTouch:true})
 const errors=[]
 page.on('pageerror',e=>errors.push(e.message))
@@ -25,19 +28,19 @@ try{
  for(const [width,height] of [[320,568],[375,667],[390,844],[768,1024],[844,390],[1024,768]]){
    await page.setViewportSize({width,height})
    await page.waitForTimeout(260)
-   await layout('#home header button,#locker,#nav button,.place,#home footer button')
+   await layout('#home .toolbar button,#locker,#nav button,.place,#routeSwitch,#home footer button')
    await tap('#locker')
    await page.waitForTimeout(300)
    await layout('#hangar button,#bill>div:first-child')
    await tap('[data-livery="14"]')
    await tap('#showFx')
    assert.equal(await page.evaluate(()=>nf.ui.hangar.boost),true)
-   if(width===390||width===844)await page.screenshot({path:'reports/skin-touch-'+width+'.jpg',quality:93,scale:'css'})
+   if(width===390||width===844)await page.screenshot({path:dir+'/skin-touch-'+width+'.jpg',quality:93,scale:'css'})
    await tap('#leave')
    console.log('Touch PASS',width,height)
  }
  await page.evaluate(()=>{
-   window.pad={axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))}
+   window.pad={mapping:'standard',id:'Test',index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))}
    navigator.getGamepads=()=>[pad]
  })
  const press=button=>page.evaluate(async i=>{

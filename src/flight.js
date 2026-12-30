@@ -1,3 +1,5 @@
+import {stepClock} from './atmosphere.js'
+import {courseById} from './courses.js'
 import {Vector3 as V,Quaternion as Q,Euler,MathUtils} from 'three'
 const {clamp,lerp}=MathUtils
 const PI=Math.PI, TAU=PI*2, up=new V(0,1,0)
@@ -7,31 +9,9 @@ const approach=(x,y,s,dt)=>lerp(x,y,1-Math.exp(-s*dt))
 const angleOf=v=>Math.atan2(-v.x,-v.z)
 export const STEP=1/120
 export const ground=p=>Math.abs(p.x)>51.7?3:0
-export const formats={gate:'穿环',perfect:'精准穿环',low:'超低空',skim:'擦楼',bridge:'破风穿桥',roll:'横滚',flip:'筋斗',secret:'隐秘航道'}
-export const route=[
- [0,8,71,8],[0,8,-6,7.4],[0,7,-95,5.6],[7,8,-167,7.1],
- [22,11,-247,7.2],[9,9,-320,7],[-16,6,-391,5.8],[-12,6,-452,5.6],
- [0,7,-520,5.4],[13,9,-607,7.5],[28,14,-683,7.4],[13,12,-755,7.8],
- [-14,8,-822,6.8],[-21,6,-890,5.7],[0,7,-970,6.1],[8,10,-1040,7.4],
- [1,12,-1107,8],[-24,12,-1157,8],[-67,12,-1175,8],[-146,10,-1175,7],
- [-240,8,-1175,4.6],[-295,11,-1175,6],[-320,17,-1143,6],[-320,27,-1083,6.8],
- [-316,38,-990,6],[-324,31,-905,6],[-315,21,-815,5.9],[-324,13,-725,5.9],
- [-317,16,-635,6.1],[-320,26,-545,6.6],[-316,35,-455,6.2],[-323,45,-365,6.6],
- [-317,34,-275,6.5],[-324,22,-185,6.2],[-316,14,-95,6.4],[-320,11,-5,6.8],
- [-320,12,85,6.8],[-312,15,157,6.5],[-275,18,175,6.7],[-228,27,175,7],
- [-155,25,175,7.5],[-78,17,175,7],[-31,11,166,7],[-5,8,128,7]
-]
-const bypass=[[1,-23,7,-14,5.5],[2,-33,5.3,-95,4],[7,21,6,-451,5.5],[8,29,4.7,-520,3.5],[13,23,7,-888,5.5],[14,38,6,-970,5.1],[30,-324,10,-455,4],[31,-317,9,-365,3.65],[32,-324,11,-275,4]]
-export const gates=route.map(([x,y,z,r],i)=>({p:new V(x,y,z),r,i,hidden:false,bridge:[2,8,14,20].includes(i)}))
-for(const g of gates){
- const prev=gates[(g.i+gates.length-1)%gates.length],next=gates[(g.i+1)%gates.length]
- g.n=new V().subVectors(next.p,prev.p).setY(0).normalize()
- if(g.bridge)g.n.set(g.i===20?-1:0,0,g.i===20?0:-1)
- if(g.i===0)g.n.set(0,0,-1)
-}
-export const hidden=bypass.map(([i,x,y,z,r])=>({i,p:new V(x,y,z),r,n:new V(0,0,i>20?1:-1),hidden:true,bridge:gates[i].bridge}))
-export const allGates=[...gates,...hidden]
-const choices=gates.map(g=>[g,...hidden.filter(h=>h.i===g.i)])
+export const formats={gate:'穿环',perfect:'精准穿环',low:'超低空',skim:'擦楼',bridge:'破风穿桥',roll:'横滚',flip:'筋斗',secret:'隐秘航道',inverted:'倒飞穿环',thread:'三连靶心'}
+export {route,gates,hidden,allGates} from './courses.js'
+
 // Spatial hash for narrow-phase sphere vs architectural envelopes. Positions are metres.
 export class CityGrid{
   cells=new Map()
@@ -52,28 +32,40 @@ export class CityGrid{
   }
 }
 export class Flight{
-  constructor(grid,emit=()=>{}){
+  constructor(grid,emit=()=>{},courseId,custom=null){
+    this.course=custom||courseById(courseId)
     this.grid=grid
     this.emit=emit
-    this.p=new V(0,8,120)
+    this.p=this.course.start.clone()
     this.prev=this.p.clone()
     this.v=new V()
-    this.q=new Q()
+    this.q=new Q().setFromAxisAngle(up,this.course.yaw)
     this.rate=new V()
     this.time=0;this.mass=.84;this.energy=100;this.throttle=.24
-    this.boost=false;this.yaw=0;this.pitch=0;this.roll=0;this.bank=0;this.tilt=0;this.heading=0
+    this.boost=false;this.yaw=this.course.yaw;this.pitch=0;this.roll=0;this.bank=0;this.tilt=0;this.heading=0
     this.trick=0;this.spins=[0,0];this.drag=.0128;this.grace=0;this.hit=0;this.flash=0
     this.combo=0;this.maxCombo=0;this.timer=0;this.score=0;this.passed=0;this.precise=0;this.stunts=0;this.secrets=0;this.crashes=0
     this.low=0;this.skim=0;this.index=0;this.lap=0;this.missed=0;this.trail=[];this.marks=[];this.lastSample=-1;this.checkpoint=null
-    this.acro=false;this.free=false;this.tutorial=false;this.assist=true;this.weather='clear';this.sprint=false
+    this.rateScale=1;this.camTilt=10;this.acro=false;this.free=false;this.tutorial=false;this.practice=false;this.assist=true;this.weather='clear';this.sprint=false
+    this.distance=0;this.peak=0;this.altitude=this.p.y-ground(this.p);this.proximity=0;this.tunnel=0
+    this.splits=[];this.lastGate=null;this.streak=0;this.bestStreak=0;this.bridgeCount=0;this.inverted=0
+    this.cleanLap=false;this.lowTime=0;this.skimTime=0;this.resets=0;this.trickAxis='roll';this.home=null
+    // One opening trick. Each gate refreshes the scoring window, so
+    // spinning in place or resetting cannot sustain a competitive combo.
+    this.styleUntil=4.3;this.tricksLeft=1
+    this.history=[];this.lastHistory=-1;this.startIndex=0;this.assisted=false
   }
-  get target(){return gates[this.index]}
+  get unlimited(){return this.free||this.tutorial||this.practice}
+  get target(){return this.course.gates[this.index]}
+  get options(){return this.course.choices[this.index]}
+  get splitLocked(){return this.course.locked.has(this.index)&&this.checkpoint?.i===this.index-1}
   get guidance(){
-    const options=choices[this.index]
+    const options=this.options
     if(options.length===1)return this.target
     const secret=options[1]
-    if(this.checkpoint?.hidden&&[2,8,14,31,32].includes(this.index))return secret
-    if(this.index===31&&this.checkpoint?.i===30)return this.target
+    if(this.splitLocked)return this.checkpoint.hidden?secret:this.target
+    if(this.preferSecret)return secret
+    if(this.checkpoint?.hidden&&this.checkpoint.i===this.index-1)return secret
     return secret.p.distanceTo(this.p)+1.5<this.target.p.distanceTo(this.p)?secret:this.target
   }
   get speed(){return this.v.length()}
@@ -87,32 +79,78 @@ export class Flight{
     if(this.marks.length>450)this.marks.shift()
     this.emit(type,delta,pan)
   }
-  respawn(){
-    const c=this.free?null:this.checkpoint
-    this.index=c?(c.i+1)%gates.length:0
-    this.p.copy(c?c.p:new V(0,8,120));this.v.set(0,0,0)
-    this.yaw=c?angleOf(a.subVectors(this.guidance.p,this.p)):0
-    this.pitch=this.roll=this.bank=this.tilt=this.trick=0;this.rate.set(0,0,0);this.q.setFromAxisAngle(up,this.yaw)
-    this.combo=this.timer=0;this.spins=[0,0];this.grace=.6;this.prev.copy(this.p)
-    this.emit('reset')
+  // Practice uses a separate, bounded, 10 Hz rollback buffer. No state from
+  // this mode ever contributes to a competitive record.
+  remember(){
+    const state={}
+    for(const key of Object.keys(this)){
+      if(['p','v','q','rate','prev','spins','splits','assisted'].includes(key))continue
+      if(typeof this[key]!=='object'&&typeof this[key]!=='function')state[key]=this[key]
+    }
+    const {p,v,q,rate,prev,spins,splits,checkpoint,lastGate}=this
+    this.history.push({...state,p:p.clone(),v:v.clone(),q:q.clone(),rate:rate.clone(),prev:prev.clone(),
+      spins:[...spins],splits:[...splits],checkpoint,lastGate})
+    if(this.history.length>95)this.history.shift()
+    this.lastHistory=this.time
   }
-  rollTrick(dir=1){
+  rewind(seconds=3){
+    if(!this.practice||this.history.length<2)return false
+    let j=this.history.length-1
+    while(j>0&&this.history[j].time>this.time-seconds+1e-6)j--
+    Object.assign(this,this.history[j]);this.history.length=j
+    while(this.trail.length&&this.trail.at(-1)[0]>this.time+.0005)this.trail.pop()
+    while(this.marks.length&&this.marks.at(-1)[0]>this.time)this.marks.pop()
+    this.lastHistory=-1;this.emit('rewind');return true
+  }
+  practiceAt(index){
+    if(!this.practice)return
+    this.startIndex=clamp(Math.round(index)||0,0,this.course.gates.length-1)
+    this.checkpoint=this.course.gates[this.startIndex-1]||null
+    this.respawn(true)
+    this.history.length=0;this.remember()
+  }
+  relocate(home){
+    if(!this.free)return
+    this.home=home
+    this.respawn(true);this.trail.length=0
+  }
+  respawn(silent=false){
+    if(this.free)this.trail.length=0
+    const c=this.free?null:this.checkpoint
+    this.index=c?(c.i+1)%this.course.gates.length:0
+    this.p.copy(c?c.p:this.course.start);this.v.set(0,0,0)
+    this.yaw=c?angleOf(a.subVectors(this.guidance.p,this.p)):this.course.yaw
+    if(this.free&&this.home){this.p.fromArray(this.home.at);this.yaw=this.home.yaw}
+    this.pitch=this.roll=this.bank=this.tilt=this.trick=0;this.rate.set(0,0,0);this.q.setFromAxisAngle(up,this.yaw)
+    this.styleUntil=-1;this.combo=this.timer=0;this.spins=[0,0];this.grace=.6;this.prev.copy(this.p)
+    this.streak=0;this.low=this.skim=this.hit=this.flash=0;this.lastGate=null;this.boost=false
+    if(!silent){this.resets++;this.emit('reset')}
+  }
+  awardTrick(type,base){
+    if(!this.unlimited){
+      if(!this.tricksLeft||this.time>this.styleUntil)return
+      this.tricksLeft--
+    }
+    this.stunts++;this.add(type,base)
+  }
+  rollTrick(dir=1,axis='roll'){
     if(this.trick||this.acro||this.hit>.5||this.energy<12)return
-    this.trick=STEP;this.trickDir=dir;this.energy-=12
+    this.trickAxis=axis;this.trick=STEP;this.trickDir=dir;this.energy-=12
   }
   step(dt,input){
     this.time+=dt
+    if(this.clock)stepClock(this)
     const t=this.time,p=this.p,v=this.v,q=this.q,rate=this.rate,speed=v.length()
     this.prev.copy(p)
     this.grace=Math.max(0,this.grace-dt);this.hit=Math.max(0,this.hit-dt*2.4);this.flash=Math.max(0,this.flash-dt*2.7)
-    if(this.timer>0&&(this.timer-=dt)<=0)this.combo=0
-    if(!this.sprint&&t>=60-1e-8&&!this.free&&!this.tutorial){this.sprint=true;this.emit('warning')}
+    if(this.timer>0&&(this.timer-=dt)<=0)this.combo=this.streak=0
+    if(!this.sprint&&t>=60-1e-8&&!this.unlimited){this.sprint=true;this.emit('warning')}
     const {forward,turn,lift,side,boost}=input
     const burning=boost&&this.energy>(this.boost?.02:5)
     if(burning&&!this.boost)this.emit('boost')
     this.boost=burning
     this.energy=clamp(this.energy+(burning?-24:4.5)*dt,0,100)
-    const rain=this.weather==='rain',gust=rain?3.7:this.weather==='mist'?1.35:.55
+    const rain=this.sky?.rain??Number(this.weather==='rain'),mist=this.sky?.mist??Number(this.weather==='mist'),gust=.55+rain*3.15+mist*.8
     thrust.set(gust*(Math.sin(.93*t+p.z*.01)+Math.sin(2.7*t)*.23),-9.81*this.mass,gust*Math.cos(1.24*t+p.x*.01))
     if(!this.acro){
       const auto=!this.free&&this.assist&&forward>0&&!turn&&!side
@@ -131,16 +169,21 @@ export class Flight{
         this.trick+=dt
         if(u>=1){
           this.trick=0;twist=0
-          if(speed>12&&this.grace<=0){this.stunts++;this.add('roll',p.y-ground(p)<4?300:175)}
+          if(speed>12&&this.grace<=0){this.awardTrick(this.trickAxis,(p.y-ground(p)<4?300:175)+(this.trickAxis==='flip'?25:0))}
         }
       }
-      this.roll=this.bank+twist;this.pitch=this.tilt
+      this.roll=this.bank+(this.trickAxis==='roll'?twist:0);this.pitch=this.tilt+(this.trickAxis==='flip'?twist:0)
       q.setFromEuler(angles.set(this.pitch,this.yaw,this.roll,'YXZ'))
       fwd.set(-Math.sin(this.yaw),0,-Math.cos(this.yaw))
       b.set(-fwd.z,0,fwd.x)
       const lateral=v.dot(b),front=v.dot(fwd)
-      const power=forward<0&&front>0?-36:forward<0?-11:forward*22
-      thrust.addScaledVector(fwd,power+(burning?27:0)-(!forward&&!burning?front*1.2:0))
+      const power=forward*(forward<0?(front>0?36:11):22)
+      // Let a thumb leave the throttle to tap a trick. Keep aerodynamic
+      // drag and deliberate braking, ease off the automatic hover brake.
+      const brake=this.trick?.16:1.2
+      // A barely deflected brake stick must not apply full reverse thrust.
+      const coasting=!burning&&forward<=0?1+forward:0
+      thrust.addScaledVector(fwd,power+(burning?27:0)-front*brake*coasting)
       thrust.addScaledVector(b,clamp(side*33-lateral*3.4,-57,57))
       const altitudeAssist=help&&!lift?clamp((dest.y-p.y)*1.1,-3.6,3.6):0
       thrust.y+=this.mass*(9.81+clamp((lift*15+altitudeAssist-v.y)*5.5,-32,32))
@@ -148,7 +191,7 @@ export class Flight{
       // Body-frame rate controller: limited motor torque and angular inertia, no attitude lock.
       const rates=[-forward*4.95,-side*3.75,-turn*6.3],inertia=[.011,.018,.009]
       for(let j=0;j<3;j++){
-        const w=rate.getComponent(j),torque=clamp((rates[j]-w)*inertia[j]*13,-.56,.56)
+        const w=rate.getComponent(j),torque=clamp((rates[j]*this.rateScale-w)*inertia[j]*13,-.56,.56)
         rate.setComponent(j,w+torque/inertia[j]*dt)
       }
       const spinRate=rate.length()
@@ -161,26 +204,32 @@ export class Flight{
         const w=j===0?rate.z:rate.x
         this.spins[j]=Math.abs(w)<.25?this.spins[j]*Math.exp(-dt*3):this.spins[j]+w*dt
         if(Math.abs(this.spins[j])>TAU-.08){
-          if(speed>6&&!this.grace){this.add(j?'flip':'roll',j?440:350);this.stunts++}
-          this.spins[j]=0
+          if(speed>6&&!this.grace)this.awardTrick(j?'flip':'roll',j?440:350)
+          // A diagonal body rotation is a single maneuver.
+          this.spins[0]=this.spins[1]=0;break
         }
       }
     }
     if(!this.acro)this.throttle=approach(this.throttle,Math.min(1,.24+thrust.length()/68),9,dt)
-    thrust.addScaledVector(v,-speed*this.drag*(rain?1.12:1))
+    thrust.addScaledVector(v,-speed*this.drag*(1+rain*.12))
     v.addScaledVector(thrust,dt/this.mass).clampLength(0,78)
     p.addScaledVector(v,dt)
     this.collide(dt)
-    if(!this.free)this.gateStep()
+    const stepDistance=p.distanceTo(this.prev)
+    if(stepDistance<1)this.distance+=stepDistance
+    this.peak=Math.max(this.peak,speed)
+    this.altitude=Math.max(0,p.y-ground(p))
+    if(!this.free&&!this.orientationOnly)this.gateStep()
     if(t-this.lastSample>=.05-1e-6){
       this.lastSample=t
-      this.trail.push([+t.toFixed(3),...p.toArray().map(k=>+k.toFixed(3)),...q.toArray().map(k=>+k.toFixed(4)),Math.round(speed*10),this.score,this.combo,this.boost?1:0,this.index])
-      if(this.free||this.tutorial){if(this.trail.length>2400)this.trail.shift()}
+      this.trail.push([+t.toFixed(3),...p.toArray().map(k=>+k.toFixed(3)),...q.toArray().map(k=>+k.toFixed(4)),Math.round(speed*10),this.score,this.combo,this.boost?1:0,this.index,this.checkpoint?.hidden?1:0,this.checkpoint?.i??-1,Math.round(this.energy),+this.tilt.toFixed(3)])
+      if(this.unlimited&&this.trail.length>2400)this.trail.shift()
     }
+    if(this.practice&&t-this.lastHistory>=.1-1e-6)this.remember()
   }
   collide(dt){
     const p=this.p,v=this.v,floor=ground(p),r=.39
-    let impact=0,min=6
+    let impact=0,min=6,near=6
     if(p.y<floor+r){
       if(floor>0&&p.y<floor-.1&&Math.abs(this.prev.x)<=51.7){p.x=Math.sign(p.x)*51.4;impact=Math.abs(v.x);v.x*=-.32}
       else{p.y=floor+r;impact=-v.y;v.y=Math.abs(v.y)*.24;v.x*=.91;v.z*=.91}
@@ -190,6 +239,7 @@ export class Flight{
       b.set(clamp(p.x,o.x0,o.x1),clamp(p.y,o.y0,o.y1),clamp(p.z,o.z0,o.z1))
       normal.subVectors(p,b)
       let d=normal.length()
+      near=Math.min(near,d)
       if(o.kind==='building')min=Math.min(min,d)
       if(d>=r)continue
       if(d<1e-7){
@@ -203,40 +253,76 @@ export class Flight{
       impact=Math.max(impact,s)
     }
     if(impact>2&&this.grace===0){
-      this.hit=1;this.combo=this.timer=0;this.grace=.7;this.crashes++;this.trick=0;this.spins=[0,0]
+      this.styleUntil=-1;this.hit=1;this.combo=this.timer=0;this.grace=.7;this.streak=0;this.crashes++;this.trick=0;this.spins=[0,0]
       this.energy=Math.max(0,this.energy-10)
       this.emit('crash',0,clamp(normal.x,-1,1))
     }
     if(p.y>340||Math.abs(p.x)>660||p.z>465||p.z< -1550){this.respawn();return}
+    this.proximity=approach(this.proximity,clamp(1-near*.24,0,1),20,dt)
+    const under=(Math.abs(p.x-240)<10&&p.y<33&&p.y>15&&p.z< -476&&p.z> -690)||
+      (Math.abs(p.x)<50&&p.y<13&&(Math.abs(p.z+95)<12||Math.abs(p.z+520)<9||Math.abs(p.z+970)<10))||
+      (Math.abs(p.x-80)<12&&p.y<14&&(Math.abs(p.z+536)<10||Math.abs(p.z+986)<10))
+    this.tunnel=approach(this.tunnel,under?1:0,under?14:4.6,dt)
     if(this.free)return
-    const fast=this.speed>19&&!this.grace
+    const fast=this.speed>19&&!this.grace&&(this.unlimited||this.time<=this.styleUntil)
     this.low=fast&&p.y-floor<2.75&&p.y-floor>.5?this.low+dt:0
     this.skim=fast&&min<2.5&&min>.4?this.skim+dt:0
+    if(this.low>0)this.lowTime+=dt
+    if(this.skim>0)this.skimTime+=dt
     if(this.low>.44){this.add('low',30,false);this.low=0}
     if(this.skim>.36){this.add('skim',58,false);this.skim=0}
   }
   gateStep(){
-    const p=this.p,base=this.target
-    for(const g of choices[this.index]){
-      if(this.index===31&&this.checkpoint?.i===30&&g.hidden!==this.checkpoint.hidden)continue
+    const p=this.p,gates=this.course.gates
+    for(const g of this.options){
+      if(this.splitLocked&&g.hidden!==this.checkpoint.hidden)continue
       const start=a.subVectors(this.prev,g.p).dot(g.n),end=a.subVectors(p,g.p).dot(g.n)
       if(start>=0||end<0)continue
       const d=b.lerpVectors(this.prev,p,-start/(end-start)).distanceTo(g.p)
       if(d>g.r-.13)continue
       const precise=d<g.r*.32,s=this.speed
+      this.styleUntil=this.time+4.3;this.tricksLeft=2
       this.passed++;this.precise+=+precise;this.secrets+=+g.hidden
       this.add(g.hidden?'secret':precise?'perfect':'gate',Math.round((g.hidden?520:precise?300:140)*(1+Math.min(s/90,.8))),true,clamp((g.p.x-p.x)*.18,-1,1))
-      if(g.bridge&&s>23)this.add('bridge',Math.round(120+s*4))
+      this.streak=precise?this.streak+1:0
+      this.bestStreak=Math.max(this.bestStreak,this.streak)
+      this.lastGate={d,dx:b.x-g.p.x,dy:b.y-g.p.y,dz:b.z-g.p.z,precise,r:g.r,at:this.time}
+      if(g.bridge&&s>23){this.bridgeCount++;this.add('bridge',Math.round(120+s*4))}
+      if(s>12&&!this.grace&&a.copy(up).applyQuaternion(this.q).y<-.5){
+        this.inverted++;this.add('inverted',410,false)
+      }
+      if(this.streak&&!(this.streak%3))this.add('thread',155,false)
+      if(this.course.splits.includes(g.i)&&this.lap===0&&!this.splits.some(item=>item.index===g.i)){
+        this.splits.push({index:g.i,time:+this.time.toFixed(3),score:this.score})
+        this.emit('split')
+      }
       this.energy=Math.min(100,this.energy+(precise?10:6));this.flash=1
       this.checkpoint=g;this.advance();return
     }
-    if(a.subVectors(p,base.p).dot(base.n)>17||p.distanceTo(gates[(this.index+1)%gates.length].p)<14){
-      this.missed++;this.combo=this.timer=0;this.emit('miss');this.advance()
+    const guide=this.guidance
+    if(a.subVectors(p,guide.p).dot(guide.n)>17||p.distanceTo(gates[(this.index+1)%gates.length].p)<14){
+      this.styleUntil=-1;this.missed++;this.combo=this.timer=this.streak=0;this.emit('miss');this.advance()
     }
   }
   advance(){
-    if(++this.index===gates.length){this.index=0;this.lap++}
+    if(++this.index===this.course.gates.length){this.index=0;if(this.lap===0&&!this.missed)this.cleanLap=true;this.lap++}
   }
+}
+// Preserve the v1/v2 1400-row format. The last sample is at 69.958 s,
+ // but physics and score events continue all the way through tick 8400.
+export function scoreAt(rec,t,row){
+  if(!rec||rec.roam)return row?.[9]||0
+  if(t>=70-1e-7)return rec.score
+  const marks=rec.marks
+  let score=row[9],lo=0,hi=marks?.length||0
+  if(!hi)return score
+  while(lo<hi){
+    const mid=(lo+hi)>>1
+    if(marks[mid][0]<=row[0]+.0005)lo=mid+1
+    else hi=mid
+  }
+  while(lo<marks.length&&marks[lo][0]<=t+1e-7)score+=marks[lo++][1]
+  return Math.min(score,rec.score)
 }
 export function playback(samples,t,p,q){
   if(!samples?.length)return

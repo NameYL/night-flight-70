@@ -34,7 +34,7 @@ export async function run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
   await page.locator('[data-opt=quality]').selectOption('auto')
   await key('Escape');await click('menu');await click('mute');await wait(300)
   const muted=await measure();assert(muted.rms<.0001);await click('mute')
-  writeFileSync('reports/'+test+'-audio.json',JSON.stringify({race,muted},null,2))
+  writeFileSync((process.env.NF_REPORT_DIR||'reports')+'/'+test+'-audio.json',JSON.stringify({race,muted},null,2))
   await click('free');await key('v')
   await page.mouse.move(630,570);await page.mouse.down();await page.mouse.move(710,500,{steps:18});await wait(600);await page.mouse.up()
   assert(await page.evaluate(()=>nf.flight.p.y>9&&Math.abs(nf.flight.yaw)>.3))
@@ -62,7 +62,7 @@ export async function run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
   await page.setViewportSize({width:1440,height:900})
   await click('free')
   await page.evaluate(()=>{
-    window.simPad={buttons:Array.from({length:16},()=>({pressed:false})),axes:[0,0,0,0]}
+    window.simPad={index:0,id:'Test',connected:true,mapping:'standard',buttons:Array.from({length:16},()=>({pressed:false})),axes:[0,0,0,0]}
     navigator.getGamepads=()=>[window.simPad]
   })
   const padButton=async i=>{
@@ -70,7 +70,7 @@ export async function run({test,ctx,page,key,click,mode,wait,snap,bench,assert})
    await page.evaluate(i=>{simPad.buttons[i].pressed=false},i);await wait(110)
   }
   await padButton(9);await mode('pause')
-  for(let i=0;i<5;i++)await padButton(13)
+  for(let i=0,n=await page.locator('#card .stack button').count();i<n;i++)await padButton(13)
   await padButton(0);await mode('menu')
   console.log('controller pause menu confirmed')
 }

@@ -1,0 +1,2 @@
+1ed8b721d8e29dc5a47af3fca63e5faa10f6b03f9455b99df47d037e9338d2f2  NightFlight70-Windows.zip
+9ce89cb3e04ca76f1159b6decf6a1f3130dfc124c14d76afe8485e60d44b80bd  NightFlight70-macOS.zip

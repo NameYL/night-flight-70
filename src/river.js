@@ -1,6 +1,7 @@
 // The riverfront uses real metre-scale geometry. The amber light falloff is
 // baked into vertex colours so an entire bridge needs only one opaque draw.
 import * as THREE from 'three';
+import {createTraffic} from './traffic.js';
 
 const TAU = Math.PI * 2;
 const colorTable = new Map();
@@ -679,100 +680,6 @@ export function createRiver(scene,box) {
       mount(b,'城市高架');
     }
   }
-  // An approaching pair of headlights, body and rear lights share a single
-  // instance matrix. Front of each model is -Z.
-  function traffic(){
-    const body=new Batch();
-    body.box(0,.58,0,1.83,.75,4.29,0x435369);
-    body.box(0,.22,0,1.64,.28,4.06,0x131624);
-    body.box(0,1.4,.09,1.48,.11,1.84,0x8293a3);
-    for(const s of [-1,1]){
-      const x=s*.91;
-      body.quad([x,.97,-1.64],[x,.97,1.55],[s*.73,1.37,.99],[s*.73,1.37,-.81],0x111f32,0x35405c);
-      body.box(s*.61,.71,-2.17,.54,.19,.081,[2.85,3.72,4.28]);
-      body.box(s*.62,.73,2.17,.55,.21,.081,[4.31,.046,.002]);
-      body.box(s*.89,.31,-1.35,.18,.52,.61,0x0c101d);
-      body.box(s*.89,.31,1.39,.18,.52,.61,0x0c101d);
-    }
-    body.quad([-.91,.96,-1.64],[.91,.96,-1.64],[.73,1.38,-.81],[-.73,1.38,-.81],0x243445,0x627589);
-    body.quad([.91,.96,1.55],[-.91,.96,1.55],[-.73,1.38,.99],[.73,1.38,.99],0x273448,0x485975);
-    const lanes=[];
-    function lane(x,z,y,len,count,v,bridge=false) {
-      const seed=len*random();
-      for(let j=0;j<count;j++)lanes.push({x,z,y,len,v,bridge,shift:seed+(j+random()*.65)*len/count});
-    }
-    for(const s of [-1,1]){
-      for(const d of [-1,1]){
-        lane(s*80+d*2,-575,3.02,2480,35,d*14);
-        lane(s*80+d*5.8,-575,3.02,2480,27,d*10);
-        lane(s*240+d*2.41,-575,15.5,2480,38,d*28);
-        lane(s*240+d*6.45,-575,15.5,2480,34,d*23);
-        for(const x of [160,320,400,480])lane(s*x+d*2.22,-575,3.02,2480,15,d*13);
-      }
-      for(const z of [-520,-970])for(const d of [1.85,5.47])lane(0,z,d*s,1270,17,s*(d>3?11:15),true);
-    }
-    const cars=new THREE.InstancedMesh(body.geometry(),opaque,lanes.length);
-    cars.name='车流 · 川流不息'; cars.frustumCulled=false;
-    cars.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    group.add(cars);
-    const paint=[new THREE.Color(.77,.84,1),new THREE.Color(1.62,1.74,1.68),new THREE.Color(.35,.38,.47),new THREE.Color(1.82,.43,.31),new THREE.Color(.54,.69,1.07)];
-    // Headlight spill rides the same instance transforms as the nearby cars.
-    const headlights=canvasMap(64,96,(c,w,h)=>{
-      for(let i=0;i<2;i++){
-        const x=i===0?20:44;
-        const light=c.createRadialGradient(x,92,1,x,92,94);
-        light.addColorStop(0,'#f8fcffbe');light.addColorStop(.33,'#daedff56');
-        light.addColorStop(1,'#d5eeff00');
-        c.fillStyle=light;
-        c.beginPath();c.moveTo(x,92);c.lineTo(x-31,0);c.lineTo(x+31,0);c.fill();
-      }
-    });
-    const spillMat=new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,map:headlights,color:0x597da3,fog:false,depthWrite:false});
-    const spill=new THREE.InstancedMesh(new THREE.PlaneGeometry(4.5,8.5).rotateX(-Math.PI*.5).translate(0,.125,-6.3),spillMat,lanes.length);
-    spill.frustumCulled=false;spill.name='车灯投影';spill.instanceMatrix=cars.instanceMatrix;
-    group.add(spill);
-    const m = new THREE.Object3D();
-    const lights = new THREE.BufferGeometry();
-    const pos = new THREE.BufferAttribute(new Float32Array(lanes.length*6),3).setUsage(THREE.DynamicDrawUsage);
-    const colors = [];
-    for(let i=0;i<lanes.length;i++)colors.push(.46,.64,.82,1.17,.035,.005);
-    lights.setAttribute('position',pos);
-    lights.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-    function update(t,observer) {
-      let visible=0;
-      for(let j=0;j<lanes.length;j++){
-        const {x,z,y,len,v,bridge,shift}=lanes[j];
-        const p=(shift+t*v+len*256)%len-len*.5, d=Math.sign(v);
-        if(bridge){
-          const a=profile(p,z), b=profile(p+d,z);
-          m.position.set(a[0],a[1]+.04,a[2]+y);
-          m.rotation.set(0,Math.atan2(-d,a[2]-b[2]),0,'YXZ');
-          m.rotateX(Math.atan2(b[1]-a[1],Math.hypot(1,b[2]-a[2])));
-        } else {
-          m.position.set(x,y,z-p);
-          m.rotation.set(0,d===1?0:Math.PI,0);
-        }
-        m.updateMatrix();
-        // Beyond 215 m the projected body is smaller than the light scatter.
-        // Preserve its two animated lights but drop the 140 body triangles.
-        if(m.position.distanceToSquared(observer)<215*215) {
-          cars.setColorAt(visible,paint[j%paint.length]);
-          cars.setMatrixAt(visible++,m.matrix);
-        }
-        const e=m.matrix.elements;
-        for(let k=0;k<2;k++) {
-          const r=k===0?-2.56:2.59;
-          pos.setXYZ(j*2+k,e[12]+e[8]*r,e[13]+e[9]*r+.69,e[14]+e[10]*r);
-        }
-      }
-      cars.count=spill.count=visible;
-      cars.instanceMatrix.needsUpdate=true;
-      if(cars.instanceColor)cars.instanceColor.needsUpdate=true;
-      pos.needsUpdate=true;
-    }
-    update(0,new THREE.Vector3(0,8,120));
-    return {lights,update,spillMat};
-  }
   // Tianfu pedestrian galleries. A pair of independent lift cores keeps
   // each deck supported even at the recessed facades of the taller towers.
   function skywalks(){
@@ -847,7 +754,7 @@ export function createRiver(scene,box) {
   anshun();
   otherBridges();
   viaduct();
-  const cars=traffic();
+  const cars=createTraffic(group,profile,random);
   const halo=canvasMap(96,96,(c,w,h)=>{
     const gradient=c.createRadialGradient(48,48,0,48,48,48);
     for(const [r,a] of [[0,1],[.08,.79],[.18,.39],[.42,.102],[.78,.024],[1,0]])gradient.addColorStop(r,'rgba(255,255,255,'+a+')');
@@ -863,26 +770,20 @@ export function createRiver(scene,box) {
   const glows=new THREE.BufferGeometry();
   glows.setAttribute('position',new THREE.Float32BufferAttribute(glowP,3));
   glows.setAttribute('color',new THREE.Float32BufferAttribute(glowC,3));
-  const lamps=sparks(glows,10.7), headlights=sparks(cars.lights,7.1);
-  let tick=-1, lastWeather;
+  const lamps=sparks(glows,10.7);
   return {
-    update(t,dt,camera,weather) {
+    update(t,dt,camera,weather,sky) {
       stone.clock.value=t;
       updateWalks(t,camera);
       for(const {geometry,lod} of detail) {
         const d=geometry.boundingBox.distanceToPoint(camera.position);
         geometry.setDrawRange(0,lod[d>405?0:d>165?1:2]);
       }
-      if(t!==tick) {
-        cars.update(t,camera.position);
-        tick=t;
-      }
-      if(weather!==lastWeather) {
-        lamps.opacity=weather==='mist'?.58:weather==='rain'?.95:.79;
-        headlights.size=weather==='rain'?10:7.1;
-        cars.spillMat.opacity=weather==='rain'?.93:.52;
-        lastWeather=weather;
-      }
+      cars.update(t,camera.position,weather,sky);
+      const rain=sky?.rain??+(weather==='rain');
+      const mist=sky?.mist??+(weather==='mist');
+      const dusk=sky?.dusk??+(weather==='dusk');
+      lamps.opacity=.79+.16*rain-.21*mist-.09*dusk;
     }
   };
 }

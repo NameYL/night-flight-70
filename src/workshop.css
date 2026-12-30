@@ -1,0 +1,193 @@
+/* Course library and challenge desk */
+#card:is([data-kind=worklist],[data-kind=league]){width:min(46em,92vw)}
+.clubTabs{margin:.15em 0 1em}
+#card :is(.samples,.routeShelf){display:grid;grid-template-columns:repeat(2,1fr);gap:.5em}
+.makerKicker{color:#a6bdda;font-size:.86em;font-weight:700;margin:1.42em 0 .65em;letter-spacing:.09em}
+.samples button,.routeShelf>div{background:linear-gradient(125deg,#b2d9ff17,#8cc9ff08);border:1px solid #c2e1ff23;display:flex;align-items:center;text-align:left;gap:1em;justify-content:flex-start}
+.samples button,.routeShelf>div button{padding:1em}
+.samples button:hover,.routeShelf>div:hover{color:var(--y);border-color:#ffda26}
+.samples button strong{font:900 italic 1.35em Arial;color:var(--cyan)}
+#card :is(.samples,.routeShelf) span{flex:1;min-width:0;overflow-wrap:anywhere}
+#card :is(.samples,.routeShelf) small{display:block;margin-top:.4em;color:#acbddc;font-size:.78em}
+.routeShelf button{flex:1;justify-content:flex-start;gap:1em;text-align:left}
+#card .routeShelf{grid-template-columns:1fr}
+.routeShelf>div{gap:0}
+.routeShelf .erase{flex:none;color:#b9c9e3;align-self:stretch;background:#07102459}
+.routeShelf .erase:hover{color:#ff8f98}
+.routeShelf em{color:var(--y);font:900 italic 1.28em Arial}
+#card[data-kind=routeShare] textarea{max-height:7.7em}
+#maker{
+ --x0:max(env(safe-area-inset-left),3.75vw);--x1:max(env(safe-area-inset-right),3.75vw);
+ --y0:max(env(safe-area-inset-top),4.3vh);--y1:max(env(safe-area-inset-bottom),4.2vh);
+ --head:3.8em;--chart:42vw;
+ position:absolute;inset:0;background:linear-gradient(90deg,#060d1cef,#0b1423a8 38%,transparent 63%),linear-gradient(180deg,#061022c2,transparent 29%,transparent 47%,#060c1cf7);
+ animation:reveal .21s both;user-select:none
+}
+#maker button{gap:.52em;min-height:2.5em;font-weight:750}
+#maker button:not(.cta):hover{color:var(--y)}
+#maker :disabled{pointer-events:none;opacity:.32}
+#maker header{display:flex;gap:1.42em;align-items:center;position:absolute;left:var(--x0);right:var(--x1);top:var(--y0)}
+#maker header>button{font-size:1em}
+#maker header>button i{color:var(--y)}
+#maker header>div{display:flex;margin-left:auto;gap:.4em}
+#maker header>div button,.chartTools button{padding:0;background:#0d172fca;border:1px solid #c8e6ff45;width:2.25em;min-height:2.1em;font:600 1.24em system-ui}
+#draftName{max-width:min(24vw,17em);background:transparent;border:0;border-bottom:1px solid #cdeaff5c;padding:.2em 0;color:white;font:900 italic 1.44em system-ui;user-select:text}
+#draftName:focus{outline:none;border-bottom-color:var(--y)}
+#routeLength{font:italic 800 1.13em Arial;color:var(--cyan);white-space:nowrap}
+#routePanel{position:absolute;top:calc(var(--y0) + var(--head));left:var(--x0);width:var(--chart);bottom:var(--y1);border:1px solid #bceaff73;box-shadow:0 1em 4em #0005}
+#editorMap{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+#editorMap:active{cursor:grabbing}
+#maker .chartTools{display:flex;flex-direction:column;gap:.3em;position:absolute;right:.8em;top:.8em}
+#gateView,#buildConsole{position:absolute;right:var(--x1)}
+#gateView{top:calc(var(--y0) + var(--head));display:flex;gap:.6em}
+#gateView button,#gateIndex button,#composeActions button:not(.cta){padding:.65em 1.1em;background:#081126b3;border:1px solid #e3f4ff52}
+#gateView button i{color:var(--y)}
+#buildConsole{bottom:var(--y1);left:calc(var(--x0) + var(--chart) + 3vw);background:linear-gradient(140deg,#060e21d6,#0d182bdb);padding:1.15em 1.4em 1.45em;border:1px solid #bdd7ff2b;backdrop-filter:blur(8px)}
+#gateIndex,#gateIndex>div,.slideLine,#composeActions{display:flex;align-items:center;gap:.67em}
+#gateIndex{margin-bottom:.8em}
+#gateIndex>div{margin-left:auto}
+#gateIndex>button{padding:.44em .72em}
+#gateLabel{font:900 italic 1.65em Arial;color:var(--y)}
+#gateLabel small{font-size:.6em;color:#dceeff}
+.slideLine{font-size:.92em;font-weight:700;min-height:2.65em;gap:1em}
+.slideLine input{flex:1;min-width:0;width:auto;accent-color:var(--y);cursor:pointer}
+.slideLine output{width:4.5em;text-align:right;color:var(--cyan);font:800 italic 1.12em Arial}
+#gateIssue{font-size:.86em;color:var(--cyan);text-align:left}
+#gateIssue.caution{color:#ffbb78}
+#gateIssue.bad{color:#ff92a6}
+#composeActions{margin-top:.85em}
+#composeActions button{flex:1}
+#composeActions button.cta{flex:1.6;padding:.86em .33em;background:var(--y);color:var(--ink);font-weight:900}
+#composeActions button.cta:hover{background:#fff079}
+@media(min-aspect-ratio:112/100){
+ #maker .swapMap{display:none}
+}
+@media(max-aspect-ratio:112/100){
+ #maker{--y0:max(env(safe-area-inset-top),2.7vh);--y1:max(env(safe-area-inset-bottom),2.6vh);--head:3.1em;--chart:calc(100vw - var(--x0) - var(--x1));background:linear-gradient(180deg,#061022c2,transparent 34%,transparent 50%,#060c1cf7)}
+ #maker header{gap:.85em}
+ #draftName{max-width:34vw;font-size:1.21em}
+ #maker header>div button,#maker .chartTools button{min-height:30px;min-width:30px}
+ #maker header>div{gap:.28em}
+ #routePanel{bottom:calc(var(--y1) + 17.45em);top:calc(var(--y0) + var(--head) + 3.45em)}
+ #maker.fullPreview #routePanel{opacity:0;pointer-events:none}
+ #gateView{left:var(--x0)}
+ #gateView button:first-child{margin-right:auto;color:var(--y)}
+ #buildConsole{left:var(--x0);padding:1em 1em 1.2em}
+ #gateIndex{margin-bottom:.38em}
+ #composeActions{margin-top:.36em}
+}
+@media(max-width:600px){
+ #routeLength{display:none}
+ #maker{font-size:clamp(11px,min(3.35vw,1.68vh),15px)}
+ #maker header>div button{font-size:1.1em}
+ #card .samples{grid-template-columns:1fr}
+ #maker header{gap:.62em}
+ #gateView button,#gateIndex button,#composeActions button:not(.cta){padding:.44em .8em;min-height:32px}
+ .slideLine{min-height:2.8em}
+}
+@media(min-aspect-ratio:112/100) and (max-height:620px){
+ #maker{--head:3.6em;--y1:max(env(safe-area-inset-bottom),2.8vh);--y0:max(env(safe-area-inset-top),2.8vh);font-size:clamp(10.2px,2.42vh,14px)}
+ #maker header>div button,#maker .chartTools button{min-width:30px;min-height:30px}
+ #gateView{left:calc(var(--x0) + var(--chart) + 3vw);top:var(--y0);right:auto}
+ #buildConsole{padding:.67em 1em .9em}
+ #gateIndex{margin:0}
+ #gateIndex button,#composeActions button:not(.cta),#gateView button{padding:.4em .8em;min-height:29px}
+ #composeActions{margin-top:.2em}
+ .slideLine{min-height:2.5em}
+ #gateIssue{min-height:1.84em}
+ #routeLength{display:none}
+}
+/* Four rounds with the standings saved between starts. */
+.pickTier,.cupLead,.cupRoute,.seasonTable>div,.upNext,.cupLead span{display:flex;align-items:center;gap:.65em}
+#card .pickTier button{flex:1;min-width:0;white-space:nowrap;padding:.75em 0}
+#card .pickTier button.selected{color:var(--y);border:1px solid var(--y);background:#ffcf2217}
+.cupRoute{margin:1.1em 0;gap:.45em}
+.roundCard{flex:1;isolation:isolate;position:relative;aspect-ratio:1.7;display:flex;flex-direction:column;justify-content:flex-end;gap:.2em;padding:.61em;overflow:hidden;border:1px solid #d8ebff26}
+.roundCard .sceneTile{height:100%;width:128%;transform:translateX(-11%)}
+.roundCard:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#050b180a,#040a18ec)}
+.roundCard b{letter-spacing:.055em}
+.roundCard small{font-weight:650;color:#d0dff7}
+.roundCard.up{border-color:var(--y);color:var(--y)}
+.cupLead{font-weight:800;justify-content:space-between;font-size:1.08em}
+.cupLead i,.cupLead b,.upNext i{color:var(--y)}
+.upNext{font-size:.9em;font-weight:600;margin:1.2em 0 .7em}
+#card .divisionNote{padding:.82em 1em;background:#9fd7ff0d;border-left:2px solid var(--cyan);color:#b6d2eb}
+.seasonTable{margin:.6em 0 1em}
+.seasonTable>div{font-weight:700;padding:.46em .68em;border-bottom:1px solid #bad8ff23}
+.seasonTable>div>*{text-align:right;flex:1;white-space:nowrap}
+.seasonTable>div>:first-child{flex:.82;text-align:left}
+.seasonTable>div>:nth-child(2){text-align:left}
+.seasonTable>div>:nth-child(3){flex:1.48}
+.seasonTable>div small{font-size:.88em;color:#a6bad6}
+.seasonTable>div.ours{color:var(--y);background:#ffda2011}
+.seasonTable>div strong{font:900 italic 1.35em Arial}
+@media(max-width:580px){
+ .cupRoute{flex-wrap:wrap}
+ .roundCard{flex-basis:42%;aspect-ratio:2.32}
+ .roundCard .sceneTile{width:100%;height:auto;aspect-ratio:2;transform:translateY(-10%)}
+}
+@media(min-aspect-ratio:15/10) and (max-height:510px){
+ .roundCard{aspect-ratio:2.4}
+ .cupRoute{margin:.55em 0}
+}
+
+@media(min-aspect-ratio:14/10) and (max-height:620px){
+ #card:is([data-kind=league],[data-kind=daily]){display:grid;grid-template-columns:.96fr 1.26fr;align-items:center;grid-template-rows:auto auto auto 1fr;width:min(90vw,63em);padding:1.25em 2em;column-gap:2em}
+ #card:is([data-kind=league],[data-kind=daily]) h1{margin:0 0 .38em;font-size:1.6em;grid-area:2/1}
+ #card:is([data-kind=league],[data-kind=daily]) .eyebrow{grid-area:1/1}
+ #card:is([data-kind=league],[data-kind=daily]) .tabs{grid-area:3/1;gap:0;justify-content:space-between}
+ #card[data-kind=league] .cupSetup{grid-area:4/1}
+ #card[data-kind=league] .cupBoard{grid-area:1/2/5/3;padding-right:1.3em}
+ #card[data-kind=league] .cupRoute{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}
+ #card[data-kind=league] .roundCard{aspect-ratio:2.45;min-height:4.55em;padding:.5em .72em}
+ #card[data-kind=league] .roundCard .sceneTile{height:auto;aspect-ratio:2;top:50%;transform:translate(-11%,-50%)}
+ #card .pickTier button{min-height:2.6em;padding:.32em .58em}
+ .cupBoard .seasonTable{margin:0 0 .4em}
+ .cupBoard .seasonTable>div{padding:.4em}
+ .cupBoard .upNext{margin:.5em 0}
+ .cupBoard .btns{margin:.75em 0 0}
+ #card .cupBoard .divisionNote{padding:.34em .66em}
+ #card[data-kind=daily] .banner{grid-area:4/1;margin-top:.45em}
+ #card[data-kind=daily] .dailyGoal{grid-area:1/2;margin:.9em 1.8em .3em 0}
+ #card[data-kind=daily] .thinBar{grid-area:2/2;margin:0}
+ #card[data-kind=daily] p{grid-area:3/2;margin:.2em 0}
+ #card[data-kind=daily] .btns{grid-area:4/2;margin:.45em 0 0}
+ #card[data-kind=streams]{width:min(90vw,60em);padding:1.1em 1.85em}
+ #card[data-kind=streams] .stack{grid-template-columns:repeat(3,1fr)}
+ #card[data-kind=streams] h1{font-size:1.6em;margin-bottom:.35em}
+ #card[data-kind=streams] p{margin-bottom:0}
+ #card[data-kind=worklist]{padding:1em 2em;width:min(89vw,58em)}
+ #card[data-kind=worklist] h1{font-size:1.52em;margin-bottom:.38em}
+ #card .samples button{padding:.56em .82em}
+}
+/* Championship ceremony with a live studio-lit cup. */
+#ceremony{position:absolute;inset:0;background:linear-gradient(90deg,#050915eb,#040d1e75 36%,transparent 63%),linear-gradient(0deg,#0308198f,transparent 24%);display:flex;align-items:center}
+#ceremony article{width:min(37vw,61vh);margin-left:8.1vw;animation:reveal .45s both}
+#ceremony .awardTag{display:flex;gap:.86em;align-items:center;font-weight:800;color:var(--trophy);letter-spacing:.13em}
+.awardTag i{font-size:1.6em}
+#ceremony h2{font:900 min(8.55vw,13.1vh)/1.24 system-ui;margin:.22em 0 .13em;transform:skew(-9deg);white-space:nowrap;text-shadow:0 .07em .23em #040a2091}
+.awardSubtitle{display:block;font:900 italic .96em Arial;letter-spacing:.21em;color:var(--trophy);white-space:nowrap}
+#ceremony .prize{display:flex;gap:3em;border-top:1px solid var(--thin);margin-top:2.1em;padding:1.5em 0 .7em;color:#c5d9f8}
+.prize strong{display:block;font:900 italic 2.58em Arial;color:white;letter-spacing:.05em}
+#ceremony .btns{margin-top:2em}
+#ceremony .btns button{min-height:3.35em;transform:skew(-7deg)}
+#ceremony .cta{background:var(--trophy)}
+#ceremony .secondary{background:#0d1837ba}
+body.gentle #ceremony article{animation:none}
+@media(max-aspect-ratio:112/100){
+ #ceremony{align-items:end;background:linear-gradient(0deg,#040a17ef,#051026c4 29%,transparent 58%)}
+ #ceremony article{margin:0 auto max(5vh,env(safe-area-inset-bottom));width:min(84vw,65vh)}
+ #ceremony h2{font-size:min(14.75vw,10vh)}
+ #ceremony .prize{padding:.67em 0 .15em;margin-top:1.12em}
+ #ceremony .prize strong{font-size:2em}
+ #ceremony .btns{margin-top:1.12em}
+ #ceremony .awardSubtitle{font-size:.83em}
+}
+@media(min-aspect-ratio:112/100) and (max-height:600px){
+ #ceremony article{width:39.6vw;margin-left:6vw}
+ #ceremony .prize{margin-top:1em;padding:.65em 0 0;gap:2em}
+ #ceremony .prize strong{font-size:2em}
+ #ceremony .btns{margin-top:1em}
+ #ceremony .btns button{padding:0 1em}
+ #ceremony .awardSubtitle{font-size:.82em}
+}

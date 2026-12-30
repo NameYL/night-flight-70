@@ -3,11 +3,13 @@ import {chromium} from 'playwright-core'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {mkdirSync} from 'node:fs'
+import {mkdirSync,readFileSync} from 'node:fs'
 const online=process.argv.includes('--pages')
 const touch=process.argv.includes('--touch')
 const win=process.platform==='win32'
-const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve('.tools/夜航 70/NightFlight70/game/NightFlight70.html')).href
+const mac=process.argv.includes('--mac')
+const folder=mac?'夜航70':'NightFlight70'
+const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve('.tools/夜航 70',folder,'game/NightFlight70.html')).href
 const tmp=resolve('.tools/tmp')
 mkdirSync(tmp,{recursive:true})
 process.env.TMPDIR=tmp
@@ -24,12 +26,20 @@ try{
   page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,450))})
   page.setDefaultTimeout(40000)
   const response=await page.goto(target,{waitUntil:'load'})
-  if(online)assert.equal(response.status(),200)
+  if(online){
+    assert.equal(response.status(),200)
+    assert.ok((await response.body()).equals(readFileSync('docs/index.html')),'Production HTML differs from the tested build')
+  }
   await page.waitForSelector('#home:visible')
   console.log('Menu loaded',await page.title(),browser.version())
   const hit=sel=>page.locator(sel)[touch?'tap':'click']()
+  await page.waitForSelector('#routeSwitch:visible')
+  assert.equal(await page.locator('#nav [data-action=daily]').textContent().then(s=>s.trim()),'挑战中心')
   await hit('#locker')
   assert.equal(await page.locator('#airframes button').count(),16)
+  await hit('[data-series="4"]')
+  assert.equal(await page.locator('#airframes button').count(),4)
+  await hit('[data-series="0"]')
   await hit('[data-livery="6"]')
   await hit('#mount')
   await hit('[data-action="free"]')
@@ -59,6 +69,22 @@ try{
   await hit('#card [data-action="menu"]')
   await hit('[data-action="race"]')
   await page.waitForSelector('body[data-screen="play"] #hud:visible')
+  if(online){
+    await page.waitForFunction(()=>!!navigator.serviceWorker?.controller)
+    const keys=await page.evaluate(async()=>{
+      const id=(await caches.keys()).find(k=>k.startsWith('nf70:'))
+      return (await (await caches.open(id)).keys()).map(request=>new URL(request.url).pathname.split('/').pop()).sort()
+    })
+    assert.deepEqual(keys,['apple-touch-icon.png','index.html','manifest.webmanifest','nf70-192.png','nf70-512.png','nf70-maskable.png'])
+    await ctx.setOffline(true)
+    const cached=await page.reload({waitUntil:'load'})
+    assert.ok(cached.fromServiceWorker())
+    assert.ok((await cached.body()).equals(readFileSync('docs/index.html')))
+    await page.waitForSelector('#home:visible')
+    await hit('[data-action="free"]')
+    await page.waitForSelector('body[data-screen="play"] #hud:visible')
+    console.log('PASS offline relaunch from live Pages service worker with all six cached assets')
+  }
   assert.deepEqual(errors,[])
-  console.log('PASS',touch?'touch + simultaneous boost':'keyboard',online?'GitHub Pages':'offline ZIP', 'hangar, free flight, pause, race')
+  console.log('PASS',touch?'touch + simultaneous boost':'keyboard',online?'GitHub Pages':mac?'macOS ZIP':'Windows ZIP', 'hangar, free flight, pause, race')
 }finally{await browser.close()}

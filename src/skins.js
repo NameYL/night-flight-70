@@ -1,10 +1,11 @@
 // A livery only changes rendering. Physics, collision and scoring share one airframe.
+import {buildChampions,championRows} from './champions.js'
 import {buildComic} from './comic.js'
 import {buildElegance} from './elegance.js'
 import {buildFuture} from './future.js'
 
-export const series=['原厂','蜀韵','整活','幻光']
-const builders=[null,buildElegance,buildComic,buildFuture]
+export const series=['原厂','蜀韵','整活','幻光','典藏']
+const builders=[null,buildElegance,buildComic,buildFuture,buildChampions]
 const rows=[
   ['classic',0,'锦江原型','ORIGINAL','碳纤维机架，琥珀黄竞速涂装。',0xffc410,0x283442,0xffda26,0xff9700],
   ['crane',1,'云间纸鹤','PAPER WINGS','素纸折成双翼，衔一线朱砂掠过江面。',0xfff4dc,0xcb2036,0xffb599,0xf42a36],
@@ -21,7 +22,8 @@ const rows=[
   ['ice',3,'极地冰棱','FROSTBITE','冰蓝晶簇折射冷光，拖出两道霜痕。',0x95f6ff,0x226db7,0x57e8ff,0xdefaff],
   ['volt',3,'高压禁区','OVERDRIVE','黄绿电弧跳过线圈，超频时放电加剧。',0xddff16,0x34401a,0xcfff22,0x96e425],
   ['medusa',3,'霓虹水母','MOON JELLY','流光触须随气流摆动，游过楼群间的深海。',0xed80ff,0x408bfa,0x67edff,0xffa2e6],
-  ['nova',3,'赤刃战机','REDLINE','可变后掠翼与双喷口，超频进入突击姿态。',0xe5243d,0x222a3c,0xff334a,0xeae5de]
+  ['nova',3,'赤刃战机','REDLINE','可变后掠翼与双喷口，超频进入突击姿态。',0xe5243d,0x222a3c,0xff334a,0xeae5de],
+  ...championRows
 ]
 export const skins=rows.map(([id,group,name,en,desc,primary,secondary,glow,trim],index)=>
   ({id,group,name,en,desc,primary,secondary,glow,trim,index,build:builders[group]}))

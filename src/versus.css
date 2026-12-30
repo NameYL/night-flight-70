@@ -1,0 +1,113 @@
+/* Local split-screen. One WebGL surface and one HUD per pilot. */
+#card .clubTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48em}
+#card .clubTabs button{font-size:.9em;padding:.86em .2em}
+#card:is([data-kind=vsLobby],[data-kind=vsResult]){width:min(93vw,45em)}
+.duoList,.duoRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.63em}
+.duoPick{position:relative;isolation:isolate;overflow:hidden;background:#06101c7a;border:1px solid #b9e1ff3d;min-height:5.5em}
+.duoPick .sceneTile{left:50%;height:100%;width:auto;aspect-ratio:2;transform:translateX(-50%)}
+.duoPick:after{content:'';inset:0;position:absolute;background:linear-gradient(transparent,#040a1ee3);z-index:-1}
+.duoPick b{align-self:end;padding-bottom:.52em;font-size:.87em}
+.duoPick[aria-pressed=true]{border:2px solid var(--y);color:var(--y)}
+.duoRow{grid-template-columns:1fr 1fr;gap:1em;margin-top:1.07em}
+.player0{--team:#ffda20;--fog:#ffc62012}
+.player1{--team:#7cf2ff;--fog:#27cdff13}
+.duoSlot{position:relative;background:linear-gradient(155deg,var(--fog),#1c2d4364);border-top:3px solid var(--team);padding:1.05em 1.23em}
+.duoSlot>b{display:flex;align-items:center;gap:.46em;color:var(--team);font-weight:850;font-size:1.06em}
+.duoSlot>b span{font-size:.76em;margin-left:.36em;color:#e3efff}
+.duoLens{color:var(--team);font-size:.87em;font-weight:670;position:absolute;right:1.35em;top:1.01em;padding:.25em}
+.duoBindings{font-variant-numeric:tabular-nums;font-size:.85em;line-height:1.84;color:#d2e3f9;margin-top:.8em}
+.duoSlot strong{display:block;font:900 italic 2.25em "Avenir Next",Arial;color:white;letter-spacing:.015em}
+.duoSlot.vict strong{color:var(--team)}
+.duoSlot button.secondary{margin-top:1em;font-size:.86em;width:100%}
+.duoStreak{margin:1em 0;text-align:center;letter-spacing:.08em;color:#c9e1ff}
+.duoStreak b{color:white;font-size:1.15em}
+body.dual #hud{display:none!important}
+#versus{pointer-events:none;position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;font-size:clamp(11px,min(1.15vw,1.8vh),24px);text-shadow:0 2px 9px #061025e0}
+#versus button,#versus .localStick{pointer-events:auto;touch-action:none}
+.subView{position:relative;background:linear-gradient(#020a1cab,transparent 27%,transparent 74%,#030914b3);overflow:hidden}
+.subView.player0{border-right:2px solid #040b1aaa}
+.subView>div{position:absolute}
+.duoLeft,.duoRight{top:max(4.9%,env(safe-area-inset-top,0px));font-weight:740}
+.duoLeft,.duoSpeed{left:max(6%,env(safe-area-inset-left,0px) + 4px)}
+.duoRight,.duoCharge{right:max(6%,env(safe-area-inset-right,0px) + 4px);text-align:right}
+.duoLeft strong{font:900 italic 2.1em Arial;color:var(--team);line-height:1.2}
+.duoLeft canvas{display:block;width:min(13.5vw,22vh);transform:translateX(-12%)}
+.duoRight span,.duoSpeed b,.dualCount,#bothPause b{font:900 italic 2.2em "Avenir Next Condensed","Arial Narrow",Arial;line-height:1.15;font-variant-numeric:tabular-nums}
+.duoRight span{display:block}
+.duoRight b{display:block;color:var(--team);font-size:1.2em;margin-top:.16em}
+.duoMid,.dualCount,.duoAward{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.duoMid{display:grid;place-items:center;width:4.2em;height:1em;background:linear-gradient(90deg,#fff9 30%,transparent 30% 70%,#fff9 70%) 0 center/100% 2px no-repeat}
+.duoMid i{width:.38em;height:.38em;border-radius:50%;background:#fff}
+.duoAward{top:28%;font-size:1.16em;font-weight:790;color:var(--team);white-space:nowrap}
+.duoAward.error{color:#ff8a70}
+.duoSpeed,.duoCharge{bottom:5.5%}
+.duoSpeed{font-size:.92em;font-weight:700}
+.duoSpeed b{font-size:2.7em}
+.duoSpeed span{display:block}
+.duoCharge{font-weight:740}
+.duoCharge>div{height:.43em;margin-top:.48em;background:#bdd9ff38;width:8em}
+.duoCharge i{display:block;background:var(--team);width:100%;height:100%;transform-origin:left}
+.duoPointer{color:var(--team);font-size:1.5em}
+.dualCount{font-size:7em;color:var(--team)}
+#bothPause{position:absolute;left:50%;top:max(4.9%,env(safe-area-inset-top,0px) + 4px);transform:translateX(-50%);background:#03091cd9;letter-spacing:.018em;padding:.42em 1em;border:1px solid #d8f0ff36}
+#bothPause b{font-size:1.7em}
+#versus.sprint #bothPause b{color:#ff794d}
+.localPad{display:none}
+@media (any-pointer:coarse){
+ .subView{--edge:max(3vmin,env(safe-area-inset-bottom,0px) + 4px);--stick:clamp(48px,15.6vmin,140px)}
+ .localPad{display:flex;align-items:center;justify-content:space-between;bottom:var(--edge);left:6%;right:6%;gap:.5em}
+ .localStick{width:var(--stick);height:var(--stick);border-radius:50%;background:#0610298c;border:1px solid #edfbffaa;display:grid;place-items:center}
+ .localStick b{width:38%;aspect-ratio:1;border-radius:50%;background:#e9f9ff88}
+ .localPad button{font-size:1em;color:white;min-width:32px;min-height:32px;background:#03091cb5;border:1px solid #dcf3ff63;border-radius:50%;width:9.6vmin;height:9.6vmin}
+ .localPad [data-press=boost],.localPad button.held{background:var(--team);border:0;color:var(--ink);font-weight:750}
+ .localPad .held b{background:var(--team)}
+ .duoSpeed,.duoCharge{bottom:calc(var(--edge) + var(--stick) + 1.5vmin);font-size:.86em}
+ .duoLeft,.duoRight{font-size:.87em}
+ .duoAward{top:31%;font-size:1.06em}
+ .duoLeft canvas{width:min(14vw,21vh)}
+ .duoCharge>div{width:7em}
+ .duoSpeed b{font-size:2.15em}
+ .duoSpeed span{display:inline;padding-left:.48em}
+ #bothPause{padding:.5em .8em;min-height:34px}
+}
+@media (max-aspect-ratio:1/1){
+ #versus{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .subView.player0{border-bottom:2px solid #07102a;border-right:none;--edge:5.5vmin}
+ .subView.player1 .duoLeft,.subView.player1 .duoRight{top:6%}
+ #bothPause{top:50%;transform:translate(-50%,-50%);min-width:8em}
+ .duoLeft canvas{width:24vw}
+ .duoLeft,.duoRight{font-size:.93em}
+ .duoList,.duoRow{gap:.56em}
+ .duoPick{min-height:4.55em}
+ .duoSlot{padding:.88em .68em}
+ .duoBindings{font-size:.87em;line-height:1.74}
+ .duoLens{font-size:.76em;right:.7em}
+ .duoSlot>b{font-size:.95em}
+ .duoSlot strong{font-size:2em}
+}
+@media(max-height:560px) and (min-aspect-ratio:113/100){
+ #card:is([data-kind=vsLobby],[data-kind=vsResult]){width:min(91vw,58em);padding:1em 1.5em;max-height:95vh}
+ #card:is([data-kind=vsLobby],[data-kind=vsResult]) .eyebrow{display:none}
+ #card:is([data-kind=vsLobby],[data-kind=vsResult]) h1{font-size:1.28em;margin:0 0 .32em}
+ #card[data-kind=vsLobby] .clubTabs{margin-bottom:.56em}
+ #card[data-kind=vsLobby] .clubTabs button{font-size:.93em;padding:.32em}
+ #card[data-kind=vsLobby] .duoPick{min-height:3.72em}
+ #card[data-kind=vsLobby] .duoPick .sceneTile{width:100%;height:auto;top:50%;transform:translate(-50%,-50%)}
+ #card[data-kind=vsLobby] .duoSlot{padding:.62em .95em}
+ #card[data-kind=vsLobby] .duoLens{top:.52em}
+ #card[data-kind=vsLobby] .duoBindings{font-size:.92em;line-height:1.43;margin-top:.42em}
+ #card[data-kind=vsLobby] p{font-size:.91em;line-height:1.38;margin:.65em 0}
+ #card:is([data-kind=vsLobby],[data-kind=vsResult]) .btns{margin-top:.68em}
+ .duoRow{margin-top:.68em}
+ .duoLeft canvas{width:19vmin}
+ #bothPause b{font-size:1.42em}
+}
+@media(max-width:680px) and (orientation:landscape),(max-width:360px) and (orientation:portrait){
+ .localPad{left:4%;right:4%;gap:.28em}
+ .localPad button{min-height:28px;min-width:28px;font-size:10px}
+}
+@media(min-aspect-ratio:1001/1000){
+ #versus .player0 .duoRight{right:max(6%,5.65em)}
+ #versus .player1 .duoLeft{left:max(6%,5.65em)}
+}
+#versus.isAcro .localPad [data-press=roll]{display:none}

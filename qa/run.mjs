@@ -1,9 +1,11 @@
 import {launch} from './browser.mjs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const test=process.argv[2]||'02-check',size=process.argv[3]?.split('x').map(Number)||[1440,900]
+const dir=process.env.NF_REPORT_DIR||'reports'
+mkdirSync(dir,{recursive:true})
 const {ctx,page}=await launch({width:size[0],height:size[1]},(test.startsWith('05')||test.includes('retina'))?{deviceScaleFactor:2}:{})
 const errors=[],stats=[]
 page.on('pageerror',e=>errors.push(e.message))
@@ -13,7 +15,7 @@ const key=k=>page.keyboard.press(k),mode=m=>page.waitForFunction(mode=>nf.mode==
 const snap=async tag=>{
  const state=await page.evaluate(()=>{let f=nf.flight;return [nf.mode,Math.round(f.time*100)/100,f.score,f.passed,f.crashes,f.p.toArray().map(n=>n.toFixed(1)),nf.fps,nf.world.cine.r.info.render.triangles]})
  console.log(tag,JSON.stringify(state))
- await page.screenshot({path:'reports/'+test+'-'+tag+'.jpg',quality:94})
+ await page.screenshot({path:dir+'/'+test+'-'+tag+'.jpg',quality:94})
 }
 const bench=async (label,n=140)=>{
  const report=await page.evaluate(async n=>{
@@ -63,6 +65,6 @@ try{
  if(errors.length)throw Error(errors.join('\n'))
  console.log('PASS',test)
 }finally{
- writeFileSync('reports/'+test+'.json',JSON.stringify({test,viewport:size,stats,errors},null,2))
+ writeFileSync(dir+'/'+test+'.json',JSON.stringify({test,viewport:size,stats,errors},null,2))
  await ctx.close()
 }

@@ -3,7 +3,7 @@ import {writeFileSync} from 'node:fs'
 export async function run({test,page,key,click,mode,wait,snap,bench,assert}){
  await page.addScriptTag({content:pilot.toString()})
  await page.evaluate(()=>{
-   window.pad={axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))}
+   window.pad={index:0,id:'Test',connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))}
    window.meter={intervals:[],draws:[],positions:[],next:0}
    let prev,rollTime=4
    const map=x=>x===0?0:Math.sign(x)*(.14+Math.abs(x)*.86)
@@ -45,7 +45,7 @@ export async function run({test,page,key,click,mode,wait,snap,bench,assert}){
    return {summary,resolution:[nf.world.cine.r.domElement.width,nf.world.cine.r.domElement.height],n:d.length,ticks:nf.tickCount,samples:f.trail.length,fps:+(1000/avg(d)).toFixed(2),p50:pct(.5),p95:pct(.95),p99:pct(.99),max:pct(.99999),over25:d.filter(x=>x>25).length,triangles:Math.round(avg(meter.draws)),seconds:meter.positions}
  })
  result.realSeconds=+duration.toFixed(2)
- writeFileSync('reports/'+test+'-full.json',JSON.stringify(result,null,2))
+ writeFileSync((process.env.NF_REPORT_DIR||'reports')+'/'+test+'-full.json',JSON.stringify(result,null,2))
  console.log(JSON.stringify({...result,seconds:[],summary:{...result.summary,marks:[]}}))
  assert.equal(result.ticks,8400)
  assert.equal(result.samples,1400)

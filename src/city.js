@@ -471,13 +471,15 @@ export function createCity(scene,box) {
     }
   }
   haloes(scene,lamps,material.uniforms.t);
+  const blend=C(0)
   const skies={clear:C(0x4c6192),dusk:C(0xf88978),mist:C(0xa3c6d7),rain:C(0x395689)};
   return {
-    update(t,dt,camera,weather) {
+    update(t,dt,camera,weather,sky) {
       const uniforms=material.uniforms;
       uniforms.t.value=t;
-      uniforms.sky.value.lerp(skies[weather]||skies.clear,1-Math.exp(-dt*3));
-      uniforms.haze.value=weather==='rain'?.46:weather==='mist'?.25:0;
+      if(sky)uniforms.sky.value.copy(blend.lerpColors(skies[sky.from],skies[sky.to],sky.blend));
+      else uniforms.sky.value.lerp(skies[weather]||skies.clear,1-Math.exp(-dt*3));
+      uniforms.haze.value=sky?.46*sky.rain+.25*sky.mist:weather==='rain'?.46:weather==='mist'?.25:0;
     }
   };
 }

@@ -5,7 +5,7 @@ const tmp=resolve('.tools/tmp')
 mkdirSync(tmp,{recursive:true})
 process.env.TMPDIR=tmp
 export async function launch(viewport={width:1440,height:900},options={}){
-const ctx=await chromium.launchPersistentContext(resolve('.tools/chrome'),{
+const ctx=await chromium.launchPersistentContext(resolve('.tools',/^[-\w]+$/.test(process.env.NF_PROFILE||'')?process.env.NF_PROFILE:'chrome'),{
   executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless:true,viewport,acceptDownloads:true,downloadsPath:tmp,
   env:{...process.env,TMPDIR:tmp,HOME:resolve('.tools')},

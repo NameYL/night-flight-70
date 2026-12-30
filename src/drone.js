@@ -230,9 +230,9 @@ function parts(group) {
 function ghostDrone(){
   const root=new THREE.Group(),mat=new THREE.MeshBasicMaterial({transparent:true,opacity:.55,depthWrite:false});
   const {block,hub,part,finish}=parts(root);
-  const ice=new THREE.Color(.07,1.66,2.55);
+  const ice=new THREE.Color(2.38,2.38,2.38);
   block(mat,ice,0,.04,0,.23,.14,.58,.04);
-  block(mat,0xbafcff,0,.15,0,.16,.09,.38,.02);
+  block(mat,0xeeeeee,0,.15,0,.16,.09,.38,.02);
   for(const [sx,sz] of corners){
     const x=sx*MX,z=sz*MZ;
     block(mat,ice,x*.5,0,z*.5,.065,.04,.47,0,Math.atan2(x,z));
@@ -240,7 +240,7 @@ function ghostDrone(){
     part(mat,ice,new THREE.TorusGeometry(R,.009,4,32),x,.135,z,PI/2);
   }
   finish();root.name='Ghost 70';
-  return {root,update(t){mat.opacity=.47+.08*Math.sin(t*5)}};
+  return {root,tint(hex){mat.color.setHex(hex)},update(t,fade=1){mat.opacity=(.4+.06*Math.sin(t*5))*fade}};
 }
 
 export function createDrone(ghost=false,studioLight=true){
@@ -429,6 +429,7 @@ export function createDrone(ghost=false,studioLight=true){
     root.add(rotor,trail);return rotor
   });
   const exhaust=ribbons(root)
+  exhaust.set(skinById('classic'))
   let rpm=0,accessory,animate,active=skinById('classic')
   function equip(id){
     const next=skinById(id)
@@ -475,5 +476,5 @@ export function createDrone(ghost=false,studioLight=true){
     blur.opacity=smear*.9;
     tail.color.setScalar(boost?1.48:.83+Math.sin(t*5)*.12)
   }
-  return {root,update,equip,get skin(){return active}};
+  return {root,update,equip,accent:exhaust.accent,get skin(){return active}};
 }

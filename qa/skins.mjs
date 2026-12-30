@@ -2,7 +2,9 @@ import {launch} from './browser.mjs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync} from 'node:fs'
+const dir=process.argv[2]||'.tools/skins'
+mkdirSync(dir,{recursive:true})
 const {ctx,page}=await launch({width:1512,height:982},{deviceScaleFactor:1.5})
 const errors=[],external=[],stats={}
 page.on('pageerror',e=>errors.push(e.message))
@@ -14,7 +16,7 @@ const choose=i=>page.locator('[data-livery="'+i+'"]').click()
 const key=k=>page.keyboard.press(k)
 const shot=async name=>{
   await wait(350)
-  await page.screenshot({path:'reports/skin-'+name+'.jpg',quality:93,scale:'css'})
+  await page.screenshot({path:dir+'/skin-'+name+'.jpg',quality:93,scale:'css'})
 }
 const mode=m=>page.waitForFunction(m=>window.nf?.mode===m,m,{timeout:10000})
 const equipped=()=>page.evaluate(()=>nf.world.ship.skin.id)
@@ -103,11 +105,11 @@ try{
  await mode('replay');assert.equal(await equipped(),'nova')
  await key('Enter');await mode('result');await click('menu')
  await key('g');await choose(0);await click('equip')
- await page.evaluate(()=>{nf.watch(nf.summary,true)})
+ await page.evaluate(()=>{nf.studio.watch(nf.summary,'record',true)})
  assert.equal(await equipped(),'nova')
  await key('Escape')
  assert.equal(await equipped(),'classic')
  assert.equal(errors.length+external.length,0,JSON.stringify({errors,external}))
- writeFileSync('reports/skin-bench.json',JSON.stringify({viewport:[1512,982],deviceScaleFactor:1.5,offline:true,errors,external,stats},null,2)+'\n')
+ writeFileSync(dir+'/skin-bench.json',JSON.stringify({viewport:[1512,982],deviceScaleFactor:1.5,offline:true,errors,external,stats},null,2)+'\n')
  console.log('Hangar PASS',stats.cycle1)
 }finally{await ctx.close()}

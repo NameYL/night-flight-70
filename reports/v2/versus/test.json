@@ -1,0 +1,48 @@
+{
+  "size": "1440x900",
+  "real": true,
+  "checks": [
+    "Both pilots accelerate at once, isolated boost, views and reset, pause freezes both",
+    "Held Menu after mid-game hot-plug, release and press to resume",
+    "Orientation, one / two pads, unplug pause and two-controller restart",
+    "Two complete trials, round win, full-screen replay, rematch and return to single pilot"
+  ],
+  "measure": {
+    "samples": 4199,
+    "avgFPS": 60.00285795941698,
+    "p95": 17.5,
+    "max": 19.099999994039536,
+    "size": [
+      922,
+      1152
+    ]
+  },
+  "race": {
+    "ticks": 8400,
+    "n": 0,
+    "wins": [
+      0,
+      1
+    ],
+    "winner": 1,
+    "split": false,
+    "pair": [
+      {
+        "frames": 1400,
+        "score": 101450,
+        "passes": 46,
+        "crashes": 0,
+        "misses": 0
+      },
+      {
+        "frames": 1400,
+        "score": 105341,
+        "passes": 44,
+        "crashes": 0,
+        "misses": 0
+      }
+    ],
+    "gl": 0
+  },
+  "errors": []
+}

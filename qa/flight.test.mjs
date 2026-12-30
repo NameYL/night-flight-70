@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Quaternion, Vector3 } from 'three'
-import { CityGrid, Flight, STEP, gates, hidden, playback } from '../src/flight.js'
+import { CityGrid, Flight, STEP, gates, hidden, playback, scoreAt } from '../src/flight.js'
 
 const neutral=Object.freeze({forward:0,turn:0,lift:0,side:0,boost:false})
 function simulate(f,seconds,input={}){
@@ -270,4 +270,47 @@ test('Respawn after multiple misses reacquires the gate immediately following th
  f.respawn()
  assert.equal(f.index,5);assert.equal(f.score,before)
  close(f.p.distanceTo(gates[4].p),0);assert.ok(f.target.p.distanceTo(f.p)<90)
+})
+
+test('Timed Acro cannot farm gold by spinning off course or repeatedly respawning',()=>{
+ for(const scale of [1,1.6]){
+   const f=new Flight(new CityGrid(),undefined,'sky')
+   Object.assign(f,{acro:true,rateScale:scale,weather:'dusk'})
+   for(let i=0;i<7;i++){
+     simulate(f,10,{forward:1,turn:1,side:1,lift:1,boost:true})
+     f.respawn()
+   }
+   assert.equal(f.passed,0);assert.ok(f.stunts<=1);assert.ok(f.score<6000)
+ }
+})
+test('Trick credit refreshes on a gate only, expires and cancels after an impact or miss',()=>{
+ const f=fresh(),trick=()=>f.awardTrick('roll',350)
+ trick();trick();assert.equal(f.stunts,1)
+ cross(f,gates[0]);trick();trick();trick();assert.equal(f.stunts,3)
+ f.time+=4.31;trick();assert.equal(f.stunts,3)
+ cross(f,gates[1]);f.respawn();trick();assert.equal(f.stunts,3)
+ cross(f,gates[2]);f.p.copy(f.target.p).addScaledVector(f.target.n,24)
+ f.prev.copy(f.p);f.gateStep();trick();assert.equal(f.stunts,3)
+ cross(f,gates[4]);f.grace=0;f.p.set(0,.12,0);f.v.y=-6
+ f.collide(STEP);trick();assert.equal(f.stunts,3)
+ cross(f,gates[5]);trick();assert.equal(f.stunts,4)
+})
+
+test('Partial analogue reverse is progressive and a light brake does not disable drag',()=>{
+ const reverse=amount=>simulate(fresh(),2,{forward:-amount}).speed
+ assert.ok(reverse(.02)<1&&reverse(.5)>reverse(.02)&&reverse(.5)<reverse(1))
+ const stop=amount=>{
+   const f=fresh();f.v.z=-20
+   return simulate(f,.25,{forward:-amount}).speed
+ }
+ assert.ok(stop(.02)<stop(0)&&stop(1)<stop(.02))
+})
+test('Late events after the last sample appear in playback without changing old ghost data',()=>{
+ const row=[69.958,0,0,0,0,0,0,1,50,100,1]
+ const rec={score:420,marks:[[69.958333,100],[69.966667,120],[69.99999,200]]}
+ assert.equal(scoreAt(rec,69.96,row),100)
+ assert.equal(scoreAt(rec,69.98,row),220)
+ assert.equal(scoreAt(rec,70,row),420)
+ assert.equal(scoreAt({...rec,marks:[]},70,row),420)
+ assert.equal(row[9],100)
 })

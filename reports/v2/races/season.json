@@ -1,0 +1,912 @@
+{
+  "size": "1440x900",
+  "dpr": 2,
+  "lane": "purple",
+  "quality": "auto",
+  "game": "game/NightFlight70.html",
+  "runs": [
+    {
+      "race": {
+        "skin": "classic",
+        "camTilt": 10,
+        "course": "classic",
+        "date": "2026-12-30",
+        "medal": 4,
+        "score": 106919,
+        "passed": 43,
+        "precise": 42,
+        "secrets": 9,
+        "stunts": 6,
+        "crashes": 0,
+        "maxCombo": 53,
+        "weather": "clear",
+        "acro": false,
+        "peak": 61.93018010818398,
+        "distance": 3280.6467022239444,
+        "bestStreak": 39,
+        "missed": 0,
+        "bridgeCount": 4,
+        "resets": 0,
+        "lap": 0,
+        "lowTime": 0,
+        "skimTime": 0,
+        "inverted": 0,
+        "splits": [
+          {
+            "index": 9,
+            "time": 16.05,
+            "score": 16054
+          },
+          {
+            "index": 18,
+            "time": 29.958,
+            "score": 39223
+          },
+          {
+            "index": 28,
+            "time": 46.2,
+            "score": 61075
+          },
+          {
+            "index": 38,
+            "time": 64.2,
+            "score": 93311
+          }
+        ],
+        "cleanLap": false,
+        "stream": "stock"
+      },
+      "ticks": 8400,
+      "samples": 1400,
+      "events": 67,
+      "realSeconds": 69.996,
+      "fps": 59.989,
+      "frames": 4199,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.7,
+      "max": 33.8,
+      "over25": 1,
+      "over50": 0,
+      "draws": 97,
+      "triangles": 340430,
+      "sections": [
+        {
+          "time": 0,
+          "gate": 1,
+          "passed": 0,
+          "kmh": 0,
+          "score": 0,
+          "combo": 0,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 5.01,
+          "gate": 4,
+          "passed": 3,
+          "kmh": 191,
+          "score": 3459,
+          "combo": 4,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 10.01,
+          "gate": 7,
+          "passed": 6,
+          "kmh": 125,
+          "score": 7113,
+          "combo": 8,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 15.01,
+          "gate": 10,
+          "passed": 9,
+          "kmh": 192,
+          "score": 14521,
+          "combo": 12,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 20.01,
+          "gate": 13,
+          "passed": 12,
+          "kmh": 121,
+          "score": 20771,
+          "combo": 16,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 25.01,
+          "gate": 16,
+          "passed": 15,
+          "kmh": 174,
+          "score": 30699,
+          "combo": 20,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 30.01,
+          "gate": 20,
+          "passed": 19,
+          "kmh": 177,
+          "score": 39223,
+          "combo": 25,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 35.01,
+          "gate": 23,
+          "passed": 22,
+          "kmh": 107,
+          "score": 46327,
+          "combo": 29,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 40.01,
+          "gate": 26,
+          "passed": 25,
+          "kmh": 161,
+          "score": 53243,
+          "combo": 33,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 45.01,
+          "gate": 29,
+          "passed": 28,
+          "kmh": 187,
+          "score": 59263,
+          "combo": 36,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 50.01,
+          "gate": 32,
+          "passed": 31,
+          "kmh": 179,
+          "score": 66671,
+          "combo": 39,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 55.01,
+          "gate": 34,
+          "passed": 33,
+          "kmh": 172,
+          "score": 74199,
+          "combo": 42,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 60.01,
+          "gate": 37,
+          "passed": 36,
+          "kmh": 181,
+          "score": 80271,
+          "combo": 45,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 65.01,
+          "gate": 40,
+          "passed": 39,
+          "kmh": 202,
+          "score": 93311,
+          "combo": 49,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        }
+      ],
+      "gl": 0,
+      "audio": "running",
+      "track": "classic"
+    },
+    {
+      "race": {
+        "skin": "phoenix",
+        "camTilt": 10,
+        "course": "lantern",
+        "date": "2026-12-30",
+        "medal": 4,
+        "score": 112433,
+        "passed": 47,
+        "precise": 42,
+        "secrets": 11,
+        "stunts": 6,
+        "crashes": 0,
+        "maxCombo": 53,
+        "weather": "clear",
+        "acro": false,
+        "peak": 61.80291542012184,
+        "distance": 3367.9833341835892,
+        "bestStreak": 17,
+        "missed": 0,
+        "bridgeCount": 0,
+        "resets": 0,
+        "lap": 1,
+        "lowTime": 0,
+        "skimTime": 0,
+        "inverted": 2,
+        "splits": [
+          {
+            "index": 8,
+            "time": 13.125,
+            "score": 11551
+          },
+          {
+            "index": 17,
+            "time": 26.175,
+            "score": 32429
+          },
+          {
+            "index": 26,
+            "time": 38.542,
+            "score": 51333
+          },
+          {
+            "index": 36,
+            "time": 53.792,
+            "score": 77457
+          }
+        ],
+        "cleanLap": true,
+        "stream": "stock"
+      },
+      "ticks": 8400,
+      "samples": 1400,
+      "events": 67,
+      "realSeconds": 69.997,
+      "fps": 60.003,
+      "frames": 4200,
+      "p50": 16.7,
+      "p95": 17.4,
+      "p99": 17.6,
+      "max": 19.6,
+      "over25": 0,
+      "over50": 0,
+      "draws": 88,
+      "triangles": 301932,
+      "sections": [
+        {
+          "time": 0,
+          "gate": 1,
+          "passed": 0,
+          "kmh": 0,
+          "score": 0,
+          "combo": 0,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 5.01,
+          "gate": 4,
+          "passed": 3,
+          "kmh": 185,
+          "score": 2015,
+          "combo": 3,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 10.01,
+          "gate": 7,
+          "passed": 6,
+          "kmh": 172,
+          "score": 6712,
+          "combo": 7,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 15.01,
+          "gate": 11,
+          "passed": 10,
+          "kmh": 202,
+          "score": 12925,
+          "combo": 11,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 20.01,
+          "gate": 14,
+          "passed": 13,
+          "kmh": 180,
+          "score": 23753,
+          "combo": 15,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 25.01,
+          "gate": 18,
+          "passed": 17,
+          "kmh": 155,
+          "score": 31697,
+          "combo": 19,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 30.01,
+          "gate": 22,
+          "passed": 21,
+          "kmh": 115,
+          "score": 39101,
+          "combo": 24,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 35.01,
+          "gate": 25,
+          "passed": 24,
+          "kmh": 182,
+          "score": 45225,
+          "combo": 27,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 40.01,
+          "gate": 29,
+          "passed": 28,
+          "kmh": 161,
+          "score": 55149,
+          "combo": 32,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 45.01,
+          "gate": 32,
+          "passed": 31,
+          "kmh": 179,
+          "score": 62285,
+          "combo": 35,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 50.01,
+          "gate": 35,
+          "passed": 34,
+          "kmh": 182,
+          "score": 68369,
+          "combo": 38,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 55.01,
+          "gate": 38,
+          "passed": 37,
+          "kmh": 174,
+          "score": 77457,
+          "combo": 42,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 60.01,
+          "gate": 42,
+          "passed": 41,
+          "kmh": 160,
+          "score": 84401,
+          "combo": 46,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 65.01,
+          "gate": 3,
+          "passed": 44,
+          "kmh": 191,
+          "score": 97553,
+          "combo": 50,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        }
+      ],
+      "gl": 0,
+      "audio": "running",
+      "track": "lantern"
+    },
+    {
+      "race": {
+        "skin": "crane",
+        "camTilt": 10,
+        "course": "sky",
+        "date": "2026-12-30",
+        "medal": 4,
+        "score": 105077,
+        "passed": 45,
+        "precise": 40,
+        "secrets": 10,
+        "stunts": 6,
+        "crashes": 0,
+        "maxCombo": 51,
+        "weather": "dusk",
+        "acro": false,
+        "peak": 62.53594890000761,
+        "distance": 3347.2950552591637,
+        "bestStreak": 24,
+        "missed": 0,
+        "bridgeCount": 0,
+        "resets": 0,
+        "lap": 1,
+        "lowTime": 0,
+        "skimTime": 0,
+        "inverted": 0,
+        "splits": [
+          {
+            "index": 8,
+            "time": 12.217,
+            "score": 10284
+          },
+          {
+            "index": 17,
+            "time": 27.808,
+            "score": 30169
+          },
+          {
+            "index": 26,
+            "time": 40.825,
+            "score": 49653
+          },
+          {
+            "index": 36,
+            "time": 56.367,
+            "score": 75753
+          }
+        ],
+        "cleanLap": true,
+        "stream": "stock"
+      },
+      "ticks": 8400,
+      "samples": 1400,
+      "events": 63,
+      "realSeconds": 69.996,
+      "fps": 60.003,
+      "frames": 4200,
+      "p50": 16.7,
+      "p95": 17.3,
+      "p99": 17.6,
+      "max": 17.9,
+      "over25": 0,
+      "over50": 0,
+      "draws": 122,
+      "triangles": 442960,
+      "sections": [
+        {
+          "time": 0,
+          "gate": 1,
+          "passed": 0,
+          "kmh": 0,
+          "score": 0,
+          "combo": 0,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 5.01,
+          "gate": 5,
+          "passed": 4,
+          "kmh": 196,
+          "score": 3602,
+          "combo": 4,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 10.01,
+          "gate": 8,
+          "passed": 7,
+          "kmh": 184,
+          "score": 7834,
+          "combo": 8,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 15.01,
+          "gate": 11,
+          "passed": 10,
+          "kmh": 173,
+          "score": 12157,
+          "combo": 11,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 20.01,
+          "gate": 14,
+          "passed": 13,
+          "kmh": 112,
+          "score": 18101,
+          "combo": 15,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 25.01,
+          "gate": 16,
+          "passed": 15,
+          "kmh": 215,
+          "score": 23773,
+          "combo": 17,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 30.01,
+          "gate": 20,
+          "passed": 19,
+          "kmh": 188,
+          "score": 33285,
+          "combo": 22,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 35.01,
+          "gate": 24,
+          "passed": 23,
+          "kmh": 191,
+          "score": 41245,
+          "combo": 26,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 40.01,
+          "gate": 27,
+          "passed": 26,
+          "kmh": 111,
+          "score": 48057,
+          "combo": 30,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 45.01,
+          "gate": 30,
+          "passed": 29,
+          "kmh": 112,
+          "score": 56669,
+          "combo": 33,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 50.01,
+          "gate": 33,
+          "passed": 32,
+          "kmh": 179,
+          "score": 63053,
+          "combo": 36,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 55.01,
+          "gate": 36,
+          "passed": 35,
+          "kmh": 180,
+          "score": 71133,
+          "combo": 40,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 60.01,
+          "gate": 40,
+          "passed": 39,
+          "kmh": 191,
+          "score": 79413,
+          "combo": 44,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 65.01,
+          "gate": 43,
+          "passed": 42,
+          "kmh": 176,
+          "score": 92893,
+          "combo": 48,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        }
+      ],
+      "gl": 0,
+      "audio": "running",
+      "track": "sky"
+    },
+    {
+      "race": {
+        "skin": "volt",
+        "camTilt": 10,
+        "course": "undertow",
+        "date": "2026-12-30",
+        "medal": 4,
+        "score": 125570,
+        "passed": 47,
+        "precise": 45,
+        "secrets": 17,
+        "stunts": 6,
+        "crashes": 0,
+        "maxCombo": 57,
+        "weather": "rain",
+        "acro": false,
+        "peak": 57.736166579550726,
+        "distance": 3142.9048880654777,
+        "bestStreak": 22,
+        "missed": 0,
+        "bridgeCount": 4,
+        "resets": 0,
+        "lap": 1,
+        "lowTime": 0,
+        "skimTime": 0,
+        "inverted": 0,
+        "splits": [
+          {
+            "index": 9,
+            "time": 14.6,
+            "score": 16417
+          },
+          {
+            "index": 18,
+            "time": 26.567,
+            "score": 41166
+          },
+          {
+            "index": 27,
+            "time": 39.8,
+            "score": 58042
+          },
+          {
+            "index": 36,
+            "time": 54.942,
+            "score": 81286
+          }
+        ],
+        "cleanLap": true,
+        "stream": "stock"
+      },
+      "ticks": 8400,
+      "samples": 1400,
+      "events": 71,
+      "realSeconds": 69.997,
+      "fps": 60.003,
+      "frames": 4200,
+      "p50": 16.7,
+      "p95": 17.4,
+      "p99": 17.7,
+      "max": 18.1,
+      "over25": 0,
+      "over50": 0,
+      "draws": 127,
+      "triangles": 479544,
+      "sections": [
+        {
+          "time": 0,
+          "gate": 1,
+          "passed": 0,
+          "kmh": 0,
+          "score": 0,
+          "combo": 0,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 5.01,
+          "gate": 4,
+          "passed": 3,
+          "kmh": 204,
+          "score": 3400,
+          "combo": 4,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 10.01,
+          "gate": 7,
+          "passed": 6,
+          "kmh": 190,
+          "score": 7599,
+          "combo": 8,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 15.01,
+          "gate": 11,
+          "passed": 10,
+          "kmh": 195,
+          "score": 16417,
+          "combo": 13,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 20.01,
+          "gate": 14,
+          "passed": 13,
+          "kmh": 167,
+          "score": 23990,
+          "combo": 17,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 25.01,
+          "gate": 18,
+          "passed": 17,
+          "kmh": 168,
+          "score": 35626,
+          "combo": 22,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 30.01,
+          "gate": 22,
+          "passed": 21,
+          "kmh": 120,
+          "score": 45966,
+          "combo": 27,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 35.01,
+          "gate": 25,
+          "passed": 24,
+          "kmh": 197,
+          "score": 50070,
+          "combo": 30,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 40.01,
+          "gate": 29,
+          "passed": 28,
+          "kmh": 149,
+          "score": 58742,
+          "combo": 35,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 45.01,
+          "gate": 32,
+          "passed": 31,
+          "kmh": 154,
+          "score": 64698,
+          "combo": 38,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 50.01,
+          "gate": 35,
+          "passed": 34,
+          "kmh": 158,
+          "score": 74626,
+          "combo": 41,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 55.01,
+          "gate": 38,
+          "passed": 37,
+          "kmh": 160,
+          "score": 81286,
+          "combo": 45,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 60.01,
+          "gate": 41,
+          "passed": 40,
+          "kmh": 178,
+          "score": 91250,
+          "combo": 48,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        },
+        {
+          "time": 65.01,
+          "gate": 44,
+          "passed": 43,
+          "kmh": 108,
+          "score": 102042,
+          "combo": 52,
+          "hits": 0,
+          "width": 1843,
+          "height": 1152
+        }
+      ],
+      "gl": 0,
+      "audio": "running",
+      "track": "undertow"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+}

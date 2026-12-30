@@ -1,0 +1,5577 @@
+{
+  "timestamp": "2026-12-30T04:47:23.963Z",
+  "syncOnly": false,
+  "gameSHA256": "423f8376a29f45ea2e5b917893a1b3267a839f60f58e31c88896a0a5935e638c",
+  "device": {
+    "os": "darwin",
+    "version": "27.3.1",
+    "chip": "Apple M5 Pro",
+    "arch": "arm64",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+    "vendor": "Google Inc. (Apple)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "timerQuery": true,
+    "threads": 18,
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timing": {
+    "warmup": 48,
+    "batches": 24,
+    "frames": 6,
+    "step": 0.008333333333333333
+  },
+  "notes": [
+    "At the start of each segment a virtual pilot flies the real race to the specified gate. No pose or score overrides.",
+    "Each simulation step executes the game physics, draw and HUD at fixed 1/120 s dt. Auto scale is held fixed.",
+    "GPU elapsed time spans the batch when the timer extension is usable. Disjoint, timed-out or zero results are excluded.",
+    "The fallback wall time includes simulation, JS, HUD updates, GL submission, GPU work and one 1×1 RGBA readPixels per batch.",
+    "GPU elapsed and fallback readback are independent tests. Their clocks differ. Never add or subtract these metrics.",
+    "Numbers are ms per draw within a batch. No per-frame presentation, compositor, audio or input latency test. Not FPS."
+  ],
+  "profiles": [
+    {
+      "id": "retina",
+      "dpr": 2,
+      "grade": "auto",
+      "scale": 1,
+      "method": "GPU timer",
+      "rows": [
+        {
+          "id": "river",
+          "name": "锦江廊桥",
+          "course": "classic",
+          "weather": "clear",
+          "gate": 1,
+          "start": {
+            "time": 1.8666666666666625,
+            "gate": 1,
+            "p": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ],
+            "speed": 58.39767223765509,
+            "tunnel": 0,
+            "altitude": 8,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 482,
+            "camera": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ]
+          },
+          "end": {
+            "time": 3.0666666666666584,
+            "gate": 2,
+            "p": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ],
+            "speed": 61.80363146084003,
+            "tunnel": 0,
+            "altitude": 7.7151440476968425,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 1088,
+            "camera": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1843,
+              1152
+            ],
+            "mirror": [
+              921,
+              576
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 2.921868,
+              "calls": 153,
+              "triangles": 663954
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 2.1836875,
+              "calls": 153,
+              "triangles": 663302
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 2.2117985,
+              "calls": 153,
+              "triangles": 663761.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.46666666865348816,
+              "gpuMs": 2.462236,
+              "calls": 153,
+              "triangles": 665612
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5166666656732559,
+              "gpuMs": 2.141861,
+              "calls": 153.66666666666666,
+              "triangles": 674976
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 2.1115068333333333,
+              "calls": 157,
+              "triangles": 682298
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 1.4566735,
+              "calls": 157,
+              "triangles": 682218
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5166666656732559,
+              "gpuMs": 1.7435415,
+              "calls": 157,
+              "triangles": 681286
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 1.3690625,
+              "calls": 157,
+              "triangles": 676546
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 1.8391875000000002,
+              "calls": 155.66666666666666,
+              "triangles": 677112
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.6304930000000002,
+              "calls": 155,
+              "triangles": 679662
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.1139930000000002,
+              "calls": 153.66666666666666,
+              "triangles": 677366
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.7873333333333334,
+              "calls": 152.5,
+              "triangles": 666312
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.3059791666666667,
+              "calls": 151,
+              "triangles": 637319.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.7489235,
+              "calls": 150,
+              "triangles": 636412
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.0526943333333336,
+              "calls": 149,
+              "triangles": 631996
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.3786666666666667,
+              "calls": 148.33333333333334,
+              "triangles": 629923.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 1.2797846666666668,
+              "calls": 146.33333333333334,
+              "triangles": 627326
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.4568263333333331,
+              "calls": 143,
+              "triangles": 624538.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.7315485,
+              "calls": 143,
+              "triangles": 625242
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.8184583333333333,
+              "calls": 143,
+              "triangles": 621726
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.5610623333333333,
+              "calls": 143,
+              "triangles": 618483.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 2.170493,
+              "calls": 143,
+              "triangles": 618736.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.5534443333333332,
+              "calls": 143,
+              "triangles": 615428
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            225,
+            189,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.28,
+              "mean": 1.835,
+              "median": 1.768,
+              "p95": 2.462,
+              "max": 2.922,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.333,
+              "mean": 0.435,
+              "median": 0.442,
+              "p95": 0.517,
+              "max": 0.517,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 150.549,
+            "meanTriangles": 651730.694,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "street",
+          "name": "锦绣灯市",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 5,
+          "start": {
+            "time": 7.375000000000156,
+            "gate": 5,
+            "p": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ],
+            "speed": 54.20396723123534,
+            "tunnel": 0,
+            "altitude": 9.739273526441943,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 3570,
+            "camera": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ]
+          },
+          "end": {
+            "time": 8.575000000000154,
+            "gate": 6,
+            "p": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ],
+            "speed": 50.00617850152862,
+            "tunnel": 0,
+            "altitude": 9.29368971281166,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 4825,
+            "camera": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1843,
+              1152
+            ],
+            "mirror": [
+              921,
+              576
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 3.2104443333333332,
+              "calls": 79.16666666666667,
+              "triangles": 349118.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.8562499999999997,
+              "calls": 79.66666666666667,
+              "triangles": 344652
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 3.216118,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 3.0483055,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.666236,
+              "calls": 79,
+              "triangles": 335476.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.8111665,
+              "calls": 79,
+              "triangles": 335491.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.1112984999999997,
+              "calls": 79,
+              "triangles": 335518
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.2887013333333335,
+              "calls": 79,
+              "triangles": 335620
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.9312916666666666,
+              "calls": 79,
+              "triangles": 335634.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.705645666666667,
+              "calls": 79.33333333333333,
+              "triangles": 350831
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5166666681567827,
+              "gpuMs": 1.5514721666666667,
+              "calls": 79.5,
+              "triangles": 352419.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.5642776666666667,
+              "calls": 80,
+              "triangles": 354028
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.6323748333333334,
+              "calls": 80,
+              "triangles": 353954.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 0.9654165,
+              "calls": 80,
+              "triangles": 353948
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 1.0489513333333333,
+              "calls": 79.66666666666667,
+              "triangles": 353001.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.1873609999999999,
+              "calls": 78.33333333333333,
+              "triangles": 354041
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.1407706666666666,
+              "calls": 78.83333333333333,
+              "triangles": 358675
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.0085068333333334,
+              "calls": 79,
+              "triangles": 361592.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.2801943333333334,
+              "calls": 79,
+              "triangles": 361686
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.9993471666666666,
+              "calls": 78.83333333333333,
+              "triangles": 363512.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.1387916666666666,
+              "calls": 78,
+              "triangles": 363816
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.2441875,
+              "calls": 77.33333333333333,
+              "triangles": 362324
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 1.1155693333333334,
+              "calls": 77,
+              "triangles": 361714.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 1.0275833333333333,
+              "calls": 77,
+              "triangles": 361741.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            252,
+            205,
+            117,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.965,
+              "mean": 1.865,
+              "median": 1.558,
+              "p95": 3.21,
+              "max": 3.216,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.283,
+              "mean": 0.331,
+              "median": 0.317,
+              "p95": 0.417,
+              "max": 0.517,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 78.903,
+            "meanTriangles": 350406.194,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "tunnel",
+          "name": "声波隧道",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 28,
+          "start": {
+            "time": 39.74999999999839,
+            "gate": 28,
+            "p": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ],
+            "speed": 54.936967760652315,
+            "tunnel": 0.9999999643672258,
+            "altitude": 21.441908218991678,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 44575,
+            "camera": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ]
+          },
+          "end": {
+            "time": 40.94999999999832,
+            "gate": 29,
+            "p": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ],
+            "speed": 52.30033011660203,
+            "tunnel": 0.9999999999999982,
+            "altitude": 21.733589192534453,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 47647,
+            "camera": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1843,
+              1152
+            ],
+            "mirror": [
+              921,
+              576
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.23333333184321722,
+              "gpuMs": 0.9896250000000001,
+              "calls": 71,
+              "triangles": 351788.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.958993,
+              "calls": 71,
+              "triangles": 352022
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 1.0262708333333335,
+              "calls": 71,
+              "triangles": 351975.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.0532638333333333,
+              "calls": 71,
+              "triangles": 352048.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 0.935861,
+              "calls": 71,
+              "triangles": 352162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.0540971666666665,
+              "calls": 71,
+              "triangles": 352095.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.2668125000000001,
+              "calls": 71,
+              "triangles": 348724
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.43333333482344943,
+              "gpuMs": 0.9955833333333333,
+              "calls": 71,
+              "triangles": 348844
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.1813263333333335,
+              "calls": 71.5,
+              "triangles": 351828.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 1.010479,
+              "calls": 71.33333333333333,
+              "triangles": 354245
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.1457013333333335,
+              "calls": 71,
+              "triangles": 351456.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 1.5532846666666666,
+              "calls": 71.83333333333333,
+              "triangles": 354285
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.634854,
+              "calls": 72,
+              "triangles": 354179.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.1833888333333333,
+              "calls": 72,
+              "triangles": 353650
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.8259721666666664,
+              "calls": 72.5,
+              "triangles": 360632
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 2.2161943333333336,
+              "calls": 72.83333333333333,
+              "triangles": 366554.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.7761735,
+              "calls": 72.16666666666667,
+              "triangles": 365667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.3165625,
+              "calls": 72,
+              "triangles": 365396
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.9653541666666663,
+              "calls": 71.5,
+              "triangles": 364382
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.169729166666667,
+              "calls": 70.5,
+              "triangles": 364412.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.6857151666666668,
+              "calls": 71,
+              "triangles": 371979.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 1.763736,
+              "calls": 71,
+              "triangles": 378094
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.7116735,
+              "calls": 71,
+              "triangles": 381992.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.7177360000000002,
+              "calls": 71,
+              "triangles": 382082.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            133,
+            113,
+            124,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.936,
+              "mean": 1.631,
+              "median": 1.41,
+              "p95": 2.826,
+              "max": 2.965,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.233,
+              "mean": 0.328,
+              "median": 0.317,
+              "p95": 0.417,
+              "max": 0.433,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 71.382,
+            "meanTriangles": 359604.069,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "rain",
+          "name": "逆流雨夜",
+          "course": "undertow",
+          "weather": "rain",
+          "gate": 2,
+          "start": {
+            "time": 3.0416666666666585,
+            "gate": 2,
+            "p": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ],
+            "speed": 49.794012139120326,
+            "tunnel": 0,
+            "altitude": 6.249275234846245,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 1035,
+            "camera": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ]
+          },
+          "end": {
+            "time": 4.241666666666667,
+            "gate": 3,
+            "p": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ],
+            "speed": 48.82025326953815,
+            "tunnel": 0.6052957780682025,
+            "altitude": 6.327678269948314,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 2480,
+            "camera": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1843,
+              1152
+            ],
+            "mirror": [
+              921,
+              576
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.4330068333333332,
+              "calls": 145.5,
+              "triangles": 543921.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.7892776666666668,
+              "calls": 146,
+              "triangles": 545603.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 2.4453193333333334,
+              "calls": 144.33333333333334,
+              "triangles": 552740
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.3358263333333333,
+              "calls": 144,
+              "triangles": 560192
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.8935831666666667,
+              "calls": 144,
+              "triangles": 559952
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.3770971666666667,
+              "calls": 144,
+              "triangles": 560152
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.0125276666666667,
+              "calls": 144,
+              "triangles": 560352
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.805854,
+              "calls": 144,
+              "triangles": 558380
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.203222166666667,
+              "calls": 144.66666666666666,
+              "triangles": 559312
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.6810138333333333,
+              "calls": 145.33333333333334,
+              "triangles": 564760
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 2.1804373333333333,
+              "calls": 146,
+              "triangles": 571048
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4499999980131785,
+              "gpuMs": 1.9479513333333334,
+              "calls": 146,
+              "triangles": 572020
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.283444333333333,
+              "calls": 146.66666666666666,
+              "triangles": 578514
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.7901943333333332,
+              "calls": 147,
+              "triangles": 581898
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.8947638333333332,
+              "calls": 147,
+              "triangles": 581938
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.0238888333333334,
+              "calls": 144.66666666666666,
+              "triangles": 581204.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.6197706666666667,
+              "calls": 143.5,
+              "triangles": 579714
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 2.239749833333333,
+              "calls": 144.33333333333334,
+              "triangles": 579854
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.43333333482344943,
+              "gpuMs": 2.691118,
+              "calls": 147,
+              "triangles": 578998.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.3629026666666664,
+              "calls": 147,
+              "triangles": 578538
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 3.3332081666666666,
+              "calls": 147,
+              "triangles": 577241.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.6743401666666666,
+              "calls": 147,
+              "triangles": 571278
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 2.479527666666667,
+              "calls": 147,
+              "triangles": 582635.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 3.2830623333333335,
+              "calls": 146,
+              "triangles": 584162.6666666666
+            }
+          ],
+          "lastReadPixel": [
+            111,
+            91,
+            94,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.681,
+              "mean": 2.283,
+              "median": 2.262,
+              "p95": 3.283,
+              "max": 3.333,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.3,
+              "mean": 0.393,
+              "median": 0.4,
+              "p95": 0.467,
+              "max": 0.5,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 145.5,
+            "meanTriangles": 569350.403,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "sky",
+          "name": "双塔云端",
+          "course": "sky",
+          "weather": "dusk",
+          "gate": 14,
+          "start": {
+            "time": 19.841666666666182,
+            "gate": 14,
+            "p": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ],
+            "speed": 53.317325547018505,
+            "tunnel": 0,
+            "altitude": 186.0006871016573,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 16391,
+            "camera": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ]
+          },
+          "end": {
+            "time": 21.041666666666114,
+            "gate": 15,
+            "p": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ],
+            "speed": 45.57838871204941,
+            "tunnel": 0,
+            "altitude": 191.2591555048299,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 18740,
+            "camera": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1843,
+              1152
+            ],
+            "mirror": [
+              921,
+              576
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666656732559,
+              "gpuMs": 2.2483958333333334,
+              "calls": 89,
+              "triangles": 342950
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 3.6785208333333332,
+              "calls": 89,
+              "triangles": 343030
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 3.6434721666666667,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.4059235,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 3.6951734999999997,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 3.2364859999999998,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.2806458333333333,
+              "calls": 88.66666666666667,
+              "triangles": 338091.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.072458166666667,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.6744304999999997,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.7977151666666664,
+              "calls": 84.83333333333333,
+              "triangles": 310864.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 3.9960763333333333,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.170875,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 3.0509513333333333,
+              "calls": 82.5,
+              "triangles": 309236
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 3.2959859999999996,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.3791526666666667,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.1491248333333335,
+              "calls": 81.33333333333333,
+              "triangles": 306570
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.3570138333333333,
+              "calls": 81,
+              "triangles": 305814
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.0213748333333332,
+              "calls": 82.66666666666667,
+              "triangles": 340500.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 3.1640276666666662,
+              "calls": 83,
+              "triangles": 347398
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.194861,
+              "calls": 84.16666666666667,
+              "triangles": 365243.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 3.0629721666666665,
+              "calls": 85,
+              "triangles": 377990
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.7730346666666663,
+              "calls": 86.83333333333333,
+              "triangles": 391544.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.3820346666666667,
+              "calls": 89,
+              "triangles": 401226
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.9427221666666665,
+              "calls": 89,
+              "triangles": 401226
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            207,
+            156,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 2.171,
+              "mean": 2.945,
+              "median": 3.036,
+              "p95": 3.798,
+              "max": 3.996,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.267,
+              "mean": 0.333,
+              "median": 0.333,
+              "p95": 0.4,
+              "max": 0.433,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 85.667,
+            "meanTriangles": 338191.014,
+            "validGPUFraction": 1
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "count": 120,
+          "min": 0.936,
+          "mean": 2.111,
+          "median": 2.156,
+          "p95": 3.296,
+          "max": 3.996,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "wall": null,
+        "submission": {
+          "count": 120,
+          "min": 0.233,
+          "mean": 0.364,
+          "median": 0.35,
+          "p95": 0.483,
+          "max": 0.517,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "meanCalls": 106.4,
+        "meanTriangles": 453856.475,
+        "validGPUFraction": 1
+      }
+    },
+    {
+      "id": "native",
+      "dpr": 1,
+      "grade": "auto",
+      "scale": 1,
+      "method": "GPU timer",
+      "rows": [
+        {
+          "id": "river",
+          "name": "锦江廊桥",
+          "course": "classic",
+          "weather": "clear",
+          "gate": 1,
+          "start": {
+            "time": 1.8666666666666625,
+            "gate": 1,
+            "p": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ],
+            "speed": 58.39767223765509,
+            "tunnel": 0,
+            "altitude": 8,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 482,
+            "camera": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ]
+          },
+          "end": {
+            "time": 3.0666666666666584,
+            "gate": 2,
+            "p": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ],
+            "speed": 61.80363146084003,
+            "tunnel": 0,
+            "altitude": 7.7151440476968425,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 1088,
+            "camera": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ]
+          },
+          "dimensions": {
+            "dpr": 1,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1440,
+              900
+            ],
+            "mirror": [
+              720,
+              450
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.775736,
+              "calls": 153,
+              "triangles": 663967.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 2.1238333333333332,
+              "calls": 153,
+              "triangles": 663302
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 1.6265625000000001,
+              "calls": 153,
+              "triangles": 663774.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 1.1359513333333333,
+              "calls": 153,
+              "triangles": 665612
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 1.6572500000000001,
+              "calls": 153.66666666666666,
+              "triangles": 674976
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.4081943333333333,
+              "calls": 157,
+              "triangles": 682298
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.3815,
+              "calls": 157,
+              "triangles": 682218
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.2109513333333333,
+              "calls": 157,
+              "triangles": 681286
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 1.2812013333333334,
+              "calls": 157,
+              "triangles": 676612.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 1.3295485,
+              "calls": 155.66666666666666,
+              "triangles": 677112
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.220979,
+              "calls": 155,
+              "triangles": 679662
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.1715693333333335,
+              "calls": 153.66666666666666,
+              "triangles": 677366
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.1012081666666667,
+              "calls": 152.5,
+              "triangles": 666298.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.2821388333333334,
+              "calls": 151,
+              "triangles": 637306
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.1153331666666666,
+              "calls": 150,
+              "triangles": 636412
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.1349235,
+              "calls": 149,
+              "triangles": 631956
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 1.6733193333333334,
+              "calls": 148.33333333333334,
+              "triangles": 629923.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 1.196236,
+              "calls": 146.33333333333334,
+              "triangles": 627326
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.5606039999999999,
+              "calls": 143,
+              "triangles": 624538.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.393374833333333,
+              "calls": 143,
+              "triangles": 625242
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.1447708333333333,
+              "calls": 143,
+              "triangles": 621712.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.8443471666666669,
+              "calls": 143,
+              "triangles": 618483.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 1.6500068333333333,
+              "calls": 143,
+              "triangles": 618736.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 1.9969583333333334,
+              "calls": 143,
+              "triangles": 615428
+            }
+          ],
+          "lastReadPixel": [
+            244,
+            205,
+            195,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.101,
+              "mean": 1.559,
+              "median": 1.395,
+              "p95": 2.393,
+              "max": 2.776,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.333,
+              "mean": 0.416,
+              "median": 0.408,
+              "p95": 0.5,
+              "max": 0.5,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 150.549,
+            "meanTriangles": 651731.25,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "street",
+          "name": "锦绣灯市",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 5,
+          "start": {
+            "time": 7.375000000000156,
+            "gate": 5,
+            "p": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ],
+            "speed": 54.20396723123534,
+            "tunnel": 0,
+            "altitude": 9.739273526441943,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 3570,
+            "camera": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ]
+          },
+          "end": {
+            "time": 8.575000000000154,
+            "gate": 6,
+            "p": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ],
+            "speed": 50.00617850152862,
+            "tunnel": 0,
+            "altitude": 9.29368971281166,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 4825,
+            "camera": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ]
+          },
+          "dimensions": {
+            "dpr": 1,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1440,
+              900
+            ],
+            "mirror": [
+              720,
+              450
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.6683123333333334,
+              "calls": 79.16666666666667,
+              "triangles": 349118.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.9446875,
+              "calls": 79.66666666666667,
+              "triangles": 344632
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 1.7611388333333335,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.1594443333333335,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.8802846666666666,
+              "calls": 79,
+              "triangles": 335476.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.205604,
+              "calls": 79,
+              "triangles": 335484.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 2.3340485,
+              "calls": 79,
+              "triangles": 335518
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.2829373333333334,
+              "calls": 79,
+              "triangles": 335620
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.635381833333333,
+              "calls": 79,
+              "triangles": 335654.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.0991665,
+              "calls": 79.33333333333333,
+              "triangles": 350837.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.4750693333333333,
+              "calls": 79.5,
+              "triangles": 352446.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666656732559,
+              "gpuMs": 2.1987985,
+              "calls": 80,
+              "triangles": 354048
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 1.5811526666666669,
+              "calls": 80,
+              "triangles": 353961.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.020743,
+              "calls": 80,
+              "triangles": 353948
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.154736,
+              "calls": 79.66666666666667,
+              "triangles": 353098
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.4892846666666666,
+              "calls": 78.33333333333333,
+              "triangles": 354041
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.9325485,
+              "calls": 78.66666666666667,
+              "triangles": 358077.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.6964305,
+              "calls": 79,
+              "triangles": 361586
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.2258958333333334,
+              "calls": 79,
+              "triangles": 361686
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.7699651666666665,
+              "calls": 78.83333333333333,
+              "triangles": 363572.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.7837081666666668,
+              "calls": 78,
+              "triangles": 363816
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.4930208333333335,
+              "calls": 77.33333333333333,
+              "triangles": 362297.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 2.0992013333333333,
+              "calls": 77,
+              "triangles": 361708
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 3.2143610000000002,
+              "calls": 77,
+              "triangles": 361754.6666666667
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            213,
+            120,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.489,
+              "mean": 2.088,
+              "median": 2.099,
+              "p95": 2.635,
+              "max": 3.214,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.267,
+              "mean": 0.337,
+              "median": 0.333,
+              "p95": 0.433,
+              "max": 0.45,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 78.896,
+            "meanTriangles": 350388.931,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "tunnel",
+          "name": "声波隧道",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 28,
+          "start": {
+            "time": 39.74999999999839,
+            "gate": 28,
+            "p": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ],
+            "speed": 54.936967760652315,
+            "tunnel": 0.9999999643672258,
+            "altitude": 21.441908218991678,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 44575,
+            "camera": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ]
+          },
+          "end": {
+            "time": 40.94999999999832,
+            "gate": 29,
+            "p": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ],
+            "speed": 52.30033011660203,
+            "tunnel": 0.9999999999999982,
+            "altitude": 21.733589192534453,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 47647,
+            "camera": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ]
+          },
+          "dimensions": {
+            "dpr": 1,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1440,
+              900
+            ],
+            "mirror": [
+              720,
+              450
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 0.6220346666666666,
+              "calls": 71,
+              "triangles": 351788.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 0.5963541666666666,
+              "calls": 71,
+              "triangles": 352062
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 0.6223055000000001,
+              "calls": 71,
+              "triangles": 351975.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4499999980131785,
+              "gpuMs": 0.6913471666666666,
+              "calls": 71,
+              "triangles": 352022
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 0.6192916666666667,
+              "calls": 71,
+              "triangles": 352162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.6164305,
+              "calls": 71,
+              "triangles": 352048.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 0.5939234999999999,
+              "calls": 71,
+              "triangles": 348724
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 0.5976666666666667,
+              "calls": 71,
+              "triangles": 348824
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.6026596666666667,
+              "calls": 71.5,
+              "triangles": 351828.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 0.7673333333333333,
+              "calls": 71.33333333333333,
+              "triangles": 354251.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 0.8511041666666667,
+              "calls": 71,
+              "triangles": 351463.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.9672499999999999,
+              "calls": 71.66666666666667,
+              "triangles": 353707.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.6906456666666667,
+              "calls": 72,
+              "triangles": 354380.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 0.9284165,
+              "calls": 72,
+              "triangles": 353650
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 1.0381875,
+              "calls": 72.5,
+              "triangles": 360632
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4499999980131785,
+              "gpuMs": 1.3380416666666666,
+              "calls": 72.83333333333333,
+              "triangles": 366541.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.1453401666666667,
+              "calls": 72.16666666666667,
+              "triangles": 365633.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.5337291666666666,
+              "calls": 72,
+              "triangles": 365389.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 1.8112013333333332,
+              "calls": 71.5,
+              "triangles": 364375.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.5861388333333335,
+              "calls": 70.5,
+              "triangles": 364580
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.25,
+              "gpuMs": 1.7047846666666666,
+              "calls": 71,
+              "triangles": 373117
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 1.4965346666666666,
+              "calls": 71,
+              "triangles": 378114
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.4014165,
+              "calls": 71,
+              "triangles": 381437.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.903861,
+              "calls": 71,
+              "triangles": 382595.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            144,
+            113,
+            119,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.594,
+              "mean": 1.072,
+              "median": 0.89,
+              "p95": 1.904,
+              "max": 2.586,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.25,
+              "mean": 0.373,
+              "median": 0.375,
+              "p95": 0.45,
+              "max": 0.483,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 71.375,
+            "meanTriangles": 359637.653,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "rain",
+          "name": "逆流雨夜",
+          "course": "undertow",
+          "weather": "rain",
+          "gate": 2,
+          "start": {
+            "time": 3.0416666666666585,
+            "gate": 2,
+            "p": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ],
+            "speed": 49.794012139120326,
+            "tunnel": 0,
+            "altitude": 6.249275234846245,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 1035,
+            "camera": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ]
+          },
+          "end": {
+            "time": 4.241666666666667,
+            "gate": 3,
+            "p": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ],
+            "speed": 48.82025326953815,
+            "tunnel": 0.6052957780682025,
+            "altitude": 6.327678269948314,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 2480,
+            "camera": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ]
+          },
+          "dimensions": {
+            "dpr": 1,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1440,
+              900
+            ],
+            "mirror": [
+              720,
+              450
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.5605693333333335,
+              "calls": 145.5,
+              "triangles": 543935
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 1.4500624999999998,
+              "calls": 146,
+              "triangles": 545603.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.3042013333333333,
+              "calls": 144.33333333333334,
+              "triangles": 552713.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.569229,
+              "calls": 144,
+              "triangles": 560192
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.5020901666666668,
+              "calls": 144,
+              "triangles": 559952
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.24325,
+              "calls": 144,
+              "triangles": 560152
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.4406735,
+              "calls": 144,
+              "triangles": 560352
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.2951249999999999,
+              "calls": 144,
+              "triangles": 558782
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.6959235000000001,
+              "calls": 144.66666666666666,
+              "triangles": 559312
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.133743,
+              "calls": 145.33333333333334,
+              "triangles": 564786.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.396111,
+              "calls": 146,
+              "triangles": 571048
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.2017985,
+              "calls": 146,
+              "triangles": 572033.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 1.3610693333333332,
+              "calls": 146.66666666666666,
+              "triangles": 578554
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.2041596666666667,
+              "calls": 147,
+              "triangles": 581898
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4499999980131785,
+              "gpuMs": 1.4603748333333335,
+              "calls": 147,
+              "triangles": 581924.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.4566805,
+              "calls": 144.66666666666666,
+              "triangles": 581204.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.3757083333333335,
+              "calls": 143.5,
+              "triangles": 579714
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5666666676600774,
+              "gpuMs": 1.7165346666666668,
+              "calls": 144.33333333333334,
+              "triangles": 580372.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.0305763333333333,
+              "calls": 147,
+              "triangles": 579219.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.3355415,
+              "calls": 147,
+              "triangles": 578538
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.8717706666666667,
+              "calls": 147,
+              "triangles": 578444.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.8816179999999998,
+              "calls": 147,
+              "triangles": 571238
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.3285763333333334,
+              "calls": 147,
+              "triangles": 582635.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.5136248333333335,
+              "calls": 146,
+              "triangles": 584149.3333333334
+            }
+          ],
+          "lastReadPixel": [
+            146,
+            111,
+            100,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.134,
+              "mean": 1.597,
+              "median": 1.459,
+              "p95": 2.336,
+              "max": 2.514,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.367,
+              "mean": 0.419,
+              "median": 0.417,
+              "p95": 0.5,
+              "max": 0.567,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 145.5,
+            "meanTriangles": 569448.097,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "sky",
+          "name": "双塔云端",
+          "course": "sky",
+          "weather": "dusk",
+          "gate": 14,
+          "start": {
+            "time": 19.841666666666182,
+            "gate": 14,
+            "p": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ],
+            "speed": 53.317325547018505,
+            "tunnel": 0,
+            "altitude": 186.0006871016573,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 16391,
+            "camera": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ]
+          },
+          "end": {
+            "time": 21.041666666666114,
+            "gate": 15,
+            "p": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ],
+            "speed": 45.57838871204941,
+            "tunnel": 0,
+            "altitude": 191.2591555048299,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 18740,
+            "camera": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ]
+          },
+          "dimensions": {
+            "dpr": 1,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 1,
+            "buffer": [
+              1440,
+              900
+            ],
+            "mirror": [
+              720,
+              450
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666656732559,
+              "gpuMs": 2.2097776666666666,
+              "calls": 89,
+              "triangles": 342950
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.25,
+              "gpuMs": 3.1335693333333334,
+              "calls": 89,
+              "triangles": 343030
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 2.2976318333333334,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.9243888333333334,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 3.461222166666667,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.094125,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.917972166666667,
+              "calls": 88.66666666666667,
+              "triangles": 338091.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.199986,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.1047708333333333,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.5734165,
+              "calls": 84.83333333333333,
+              "triangles": 310864.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.9750971666666668,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 3.041763833333333,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.5117013333333333,
+              "calls": 82.5,
+              "triangles": 309236
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 2.1244373333333333,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.4991805,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.1498263333333334,
+              "calls": 81.33333333333333,
+              "triangles": 306610
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.9311665,
+              "calls": 81,
+              "triangles": 305774
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.8519860000000001,
+              "calls": 82.66666666666667,
+              "triangles": 340500.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.9037013333333332,
+              "calls": 83,
+              "triangles": 347398
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.9181179999999998,
+              "calls": 84.16666666666667,
+              "triangles": 365243.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.5325555,
+              "calls": 85,
+              "triangles": 377990
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 2.206368,
+              "calls": 86.83333333333333,
+              "triangles": 391544.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.635625,
+              "calls": 89,
+              "triangles": 401226
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.338083333333333,
+              "calls": 89,
+              "triangles": 401226
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            204,
+            155,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.852,
+              "mean": 2.439,
+              "median": 2.318,
+              "p95": 3.134,
+              "max": 3.461,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.25,
+              "mean": 0.341,
+              "median": 0.333,
+              "p95": 0.4,
+              "max": 0.45,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 85.667,
+            "meanTriangles": 338191.014,
+            "validGPUFraction": 1
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "count": 120,
+          "min": 0.594,
+          "mean": 1.751,
+          "median": 1.711,
+          "p95": 2.918,
+          "max": 3.461,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "wall": null,
+        "submission": {
+          "count": 120,
+          "min": 0.25,
+          "mean": 0.377,
+          "median": 0.383,
+          "p95": 0.483,
+          "max": 0.567,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "meanCalls": 106.397,
+        "meanTriangles": 453879.389,
+        "validGPUFraction": 1
+      }
+    },
+    {
+      "id": "scaled",
+      "dpr": 2,
+      "grade": "auto",
+      "scale": 0.62,
+      "method": "GPU timer",
+      "rows": [
+        {
+          "id": "river",
+          "name": "锦江廊桥",
+          "course": "classic",
+          "weather": "clear",
+          "gate": 1,
+          "start": {
+            "time": 1.8666666666666625,
+            "gate": 1,
+            "p": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ],
+            "speed": 58.39767223765509,
+            "tunnel": 0,
+            "altitude": 8,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 482,
+            "camera": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ]
+          },
+          "end": {
+            "time": 3.0666666666666584,
+            "gate": 2,
+            "p": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ],
+            "speed": 61.80363146084003,
+            "tunnel": 0,
+            "altitude": 7.7151440476968425,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 1088,
+            "camera": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 0.62,
+            "buffer": [
+              1143,
+              714
+            ],
+            "mirror": [
+              571,
+              357
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.6533193333333334,
+              "calls": 153,
+              "triangles": 663967.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.294111,
+              "calls": 153,
+              "triangles": 663302
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.0265068333333334,
+              "calls": 153,
+              "triangles": 663774.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.2110206666666665,
+              "calls": 153,
+              "triangles": 665612
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.7096180000000003,
+              "calls": 153.66666666666666,
+              "triangles": 674976
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.46666666865348816,
+              "gpuMs": 1.0132638333333335,
+              "calls": 157,
+              "triangles": 682298
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.8054513333333334,
+              "calls": 157,
+              "triangles": 682218
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 0.7123331666666667,
+              "calls": 157,
+              "triangles": 681286
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 0.7435206666666666,
+              "calls": 157,
+              "triangles": 676612.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 0.7881526666666666,
+              "calls": 155.66666666666666,
+              "triangles": 677112
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.8181735,
+              "calls": 155,
+              "triangles": 679662
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 0.6956943333333333,
+              "calls": 153.66666666666666,
+              "triangles": 677366
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 0.7583123333333334,
+              "calls": 152.5,
+              "triangles": 666298.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.7683055,
+              "calls": 151,
+              "triangles": 637306
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.7173193333333333,
+              "calls": 150,
+              "triangles": 636412
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.8080833333333333,
+              "calls": 149,
+              "triangles": 631956
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 0.9043471666666667,
+              "calls": 148.33333333333334,
+              "triangles": 629923.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5166666656732559,
+              "gpuMs": 1.1165833333333333,
+              "calls": 146.33333333333334,
+              "triangles": 627326
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.2304443333333335,
+              "calls": 143,
+              "triangles": 624538.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.9430763333333334,
+              "calls": 143,
+              "triangles": 625242
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 1.0125901666666668,
+              "calls": 143,
+              "triangles": 621712.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.3079373333333333,
+              "calls": 143,
+              "triangles": 618483.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.2026665,
+              "calls": 143,
+              "triangles": 618736.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.43333333482344943,
+              "gpuMs": 2.2895415,
+              "calls": 143,
+              "triangles": 615428
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            218,
+            189,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.696,
+              "mean": 1.189,
+              "median": 0.978,
+              "p95": 2.29,
+              "max": 2.71,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.333,
+              "mean": 0.41,
+              "median": 0.417,
+              "p95": 0.467,
+              "max": 0.517,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 150.549,
+            "meanTriangles": 651731.25,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "street",
+          "name": "锦绣灯市",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 5,
+          "start": {
+            "time": 7.375000000000156,
+            "gate": 5,
+            "p": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ],
+            "speed": 54.20396723123534,
+            "tunnel": 0,
+            "altitude": 9.739273526441943,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 3570,
+            "camera": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ]
+          },
+          "end": {
+            "time": 8.575000000000154,
+            "gate": 6,
+            "p": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ],
+            "speed": 50.00617850152862,
+            "tunnel": 0,
+            "altitude": 9.29368971281166,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 4825,
+            "camera": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 0.62,
+            "buffer": [
+              1143,
+              714
+            ],
+            "mirror": [
+              571,
+              357
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.6471458333333335,
+              "calls": 79.16666666666667,
+              "triangles": 349118.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.5948263333333335,
+              "calls": 79.66666666666667,
+              "triangles": 344632
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.421993,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.7206875000000001,
+              "calls": 79,
+              "triangles": 335476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.7969860000000002,
+              "calls": 79,
+              "triangles": 335476.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.0913123333333334,
+              "calls": 79,
+              "triangles": 335484.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.344486,
+              "calls": 79,
+              "triangles": 335518
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.3023123333333335,
+              "calls": 79,
+              "triangles": 335620
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.9823888333333333,
+              "calls": 79,
+              "triangles": 335654.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.1545763333333334,
+              "calls": 79.33333333333333,
+              "triangles": 350837.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.8362013333333334,
+              "calls": 79.5,
+              "triangles": 352446.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.25,
+              "gpuMs": 0.7072221666666666,
+              "calls": 80,
+              "triangles": 354048
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.7893401666666667,
+              "calls": 80,
+              "triangles": 353961.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 0.8486456666666666,
+              "calls": 80,
+              "triangles": 353948
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.015986,
+              "calls": 79.66666666666667,
+              "triangles": 353098
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.1493401666666667,
+              "calls": 78.33333333333333,
+              "triangles": 354041
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.1603818333333336,
+              "calls": 78.66666666666667,
+              "triangles": 358077.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.7239373333333333,
+              "calls": 79,
+              "triangles": 361586
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.7825138333333334,
+              "calls": 79,
+              "triangles": 361686
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.7859166666666666,
+              "calls": 78.83333333333333,
+              "triangles": 363572.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.823354,
+              "calls": 78,
+              "triangles": 363816
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 0.9882706666666666,
+              "calls": 77.33333333333333,
+              "triangles": 362297.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 1.2797221666666667,
+              "calls": 77,
+              "triangles": 361708
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.1811943333333335,
+              "calls": 77,
+              "triangles": 361754.6666666667
+            }
+          ],
+          "lastReadPixel": [
+            255,
+            230,
+            126,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.707,
+              "mean": 1.422,
+              "median": 1.215,
+              "p95": 2.422,
+              "max": 2.647,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.25,
+              "mean": 0.346,
+              "median": 0.325,
+              "p95": 0.417,
+              "max": 0.433,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 78.896,
+            "meanTriangles": 350388.931,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "tunnel",
+          "name": "声波隧道",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 28,
+          "start": {
+            "time": 39.74999999999839,
+            "gate": 28,
+            "p": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ],
+            "speed": 54.936967760652315,
+            "tunnel": 0.9999999643672258,
+            "altitude": 21.441908218991678,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 44575,
+            "camera": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ]
+          },
+          "end": {
+            "time": 40.94999999999832,
+            "gate": 29,
+            "p": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ],
+            "speed": 52.30033011660203,
+            "tunnel": 0.9999999999999982,
+            "altitude": 21.733589192534453,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 47647,
+            "camera": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 0.62,
+            "buffer": [
+              1143,
+              714
+            ],
+            "mirror": [
+              571,
+              357
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.0149651666666666,
+              "calls": 71,
+              "triangles": 351788.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.5356596666666666,
+              "calls": 71,
+              "triangles": 352062
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.6899513333333332,
+              "calls": 71,
+              "triangles": 351975.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 0.6850833333333334,
+              "calls": 71,
+              "triangles": 352022
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 0.5075276666666667,
+              "calls": 71,
+              "triangles": 352162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.9528123333333333,
+              "calls": 71,
+              "triangles": 352048.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 0.8278125,
+              "calls": 71,
+              "triangles": 348724
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.2315415,
+              "calls": 71,
+              "triangles": 348824
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 1.1985693333333334,
+              "calls": 71.5,
+              "triangles": 351828.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.5178193333333334,
+              "calls": 71.33333333333333,
+              "triangles": 354251.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.1810763333333334,
+              "calls": 71,
+              "triangles": 351463.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.1100901666666667,
+              "calls": 71.66666666666667,
+              "triangles": 353707.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 0.520354,
+              "calls": 72,
+              "triangles": 354380.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.5207776666666667,
+              "calls": 72,
+              "triangles": 353650
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 0.6793958333333333,
+              "calls": 72.5,
+              "triangles": 360632
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 0.6031248333333333,
+              "calls": 72.83333333333333,
+              "triangles": 366541.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 0.6548331666666667,
+              "calls": 72.16666666666667,
+              "triangles": 365633.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 0.6599860000000001,
+              "calls": 72,
+              "triangles": 365389.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.2103818333333334,
+              "calls": 71.5,
+              "triangles": 364375.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.2591596666666667,
+              "calls": 70.5,
+              "triangles": 364580
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.7304443333333335,
+              "calls": 71,
+              "triangles": 373117
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.8171249999999999,
+              "calls": 71,
+              "triangles": 378114
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.9929304999999999,
+              "calls": 71,
+              "triangles": 381437.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.0867498333333334,
+              "calls": 71,
+              "triangles": 382595.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            158,
+            125,
+            123,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.508,
+              "mean": 1.008,
+              "median": 1.004,
+              "p95": 1.73,
+              "max": 1.817,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.283,
+              "mean": 0.34,
+              "median": 0.333,
+              "p95": 0.4,
+              "max": 0.417,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 71.375,
+            "meanTriangles": 359637.653,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "rain",
+          "name": "逆流雨夜",
+          "course": "undertow",
+          "weather": "rain",
+          "gate": 2,
+          "start": {
+            "time": 3.0416666666666585,
+            "gate": 2,
+            "p": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ],
+            "speed": 49.794012139120326,
+            "tunnel": 0,
+            "altitude": 6.249275234846245,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 1035,
+            "camera": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ]
+          },
+          "end": {
+            "time": 4.241666666666667,
+            "gate": 3,
+            "p": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ],
+            "speed": 48.82025326953815,
+            "tunnel": 0.6052957780682025,
+            "altitude": 6.327678269948314,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 2480,
+            "camera": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 0.62,
+            "buffer": [
+              1143,
+              714
+            ],
+            "mirror": [
+              571,
+              357
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 1.2734165,
+              "calls": 145.5,
+              "triangles": 543935
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5333333338300387,
+              "gpuMs": 1.2401248333333335,
+              "calls": 146,
+              "triangles": 545603.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 1.3378193333333332,
+              "calls": 144.33333333333334,
+              "triangles": 552713.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.1513263333333332,
+              "calls": 144,
+              "triangles": 560192
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 1.2297568333333333,
+              "calls": 144,
+              "triangles": 559952
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 0.9904443333333334,
+              "calls": 144,
+              "triangles": 560152
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.4077151666666667,
+              "calls": 144,
+              "triangles": 560352
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 1.4655485,
+              "calls": 144,
+              "triangles": 558782
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.1959583333333332,
+              "calls": 144.66666666666666,
+              "triangles": 559312
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 0.9813471666666667,
+              "calls": 145.33333333333334,
+              "triangles": 564786.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 1.0899026666666667,
+              "calls": 146,
+              "triangles": 571048
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 0.9900206666666667,
+              "calls": 146,
+              "triangles": 572033.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333343267441,
+              "gpuMs": 1.1042291666666666,
+              "calls": 146.66666666666666,
+              "triangles": 578554
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 1.4838471666666668,
+              "calls": 147,
+              "triangles": 581898
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 0.9725623333333333,
+              "calls": 147,
+              "triangles": 581924.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4833333318432172,
+              "gpuMs": 1.5125831666666667,
+              "calls": 144.66666666666666,
+              "triangles": 581204.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.483993,
+              "calls": 143.5,
+              "triangles": 579714
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5333333338300387,
+              "gpuMs": 1.1130555,
+              "calls": 144.33333333333334,
+              "triangles": 580372.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.43333333482344943,
+              "gpuMs": 1.2463055,
+              "calls": 147,
+              "triangles": 579219.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.4852915,
+              "calls": 147,
+              "triangles": 578538
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.9770971666666668,
+              "calls": 147,
+              "triangles": 578444.6666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.3517638333333333,
+              "calls": 147,
+              "triangles": 571238
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 2.2724166666666665,
+              "calls": 147,
+              "triangles": 582635.3333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.7734096666666668,
+              "calls": 146,
+              "triangles": 584149.3333333334
+            }
+          ],
+          "lastReadPixel": [
+            135,
+            105,
+            97,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.973,
+              "mean": 1.339,
+              "median": 1.26,
+              "p95": 1.977,
+              "max": 2.272,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.367,
+              "mean": 0.447,
+              "median": 0.442,
+              "p95": 0.533,
+              "max": 0.533,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 145.5,
+            "meanTriangles": 569448.097,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "sky",
+          "name": "双塔云端",
+          "course": "sky",
+          "weather": "dusk",
+          "gate": 14,
+          "start": {
+            "time": 19.841666666666182,
+            "gate": 14,
+            "p": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ],
+            "speed": 53.317325547018505,
+            "tunnel": 0,
+            "altitude": 186.0006871016573,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 16391,
+            "camera": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ]
+          },
+          "end": {
+            "time": 21.041666666666114,
+            "gate": 15,
+            "p": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ],
+            "speed": 45.57838871204941,
+            "tunnel": 0,
+            "altitude": 191.2591555048299,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 18740,
+            "camera": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "auto",
+            "scale": 0.62,
+            "buffer": [
+              1143,
+              714
+            ],
+            "mirror": [
+              571,
+              357
+            ],
+            "bloom": true,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 2.8900693333333334,
+              "calls": 89,
+              "triangles": 342950
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.823590166666667,
+              "calls": 89,
+              "triangles": 343030
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 2.023527666666667,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.437631833333333,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.4821526666666665,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.9630901666666667,
+              "calls": 89,
+              "triangles": 343190
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.462875,
+              "calls": 88.66666666666667,
+              "triangles": 338091.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.8996318333333333,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.4410068333333332,
+              "calls": 87,
+              "triangles": 312598
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.4188818333333333,
+              "calls": 84.83333333333333,
+              "triangles": 310864.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.1260415,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.7305485,
+              "calls": 83,
+              "triangles": 310310
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.45000000049670535,
+              "gpuMs": 2.5519166666666666,
+              "calls": 82.5,
+              "triangles": 309236
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.1966805,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.9023055,
+              "calls": 82,
+              "triangles": 308162
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.1573471666666664,
+              "calls": 81.33333333333333,
+              "triangles": 306610
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.7306388333333333,
+              "calls": 81,
+              "triangles": 305774
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 3.364611,
+              "calls": 82.66666666666667,
+              "triangles": 340500.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 3.0381596666666666,
+              "calls": 83,
+              "triangles": 347398
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 1.8344721666666668,
+              "calls": 84.16666666666667,
+              "triangles": 365243.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.3609513333333334,
+              "calls": 85,
+              "triangles": 377990
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5,
+              "gpuMs": 1.9869998333333332,
+              "calls": 86.83333333333333,
+              "triangles": 391544.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.6461180000000002,
+              "calls": 89,
+              "triangles": 401226
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.9750485,
+              "calls": 89,
+              "triangles": 401226
+            }
+          ],
+          "lastReadPixel": [
+            254,
+            206,
+            152,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.646,
+              "mean": 2.435,
+              "median": 2.428,
+              "p95": 3.365,
+              "max": 3.731,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.267,
+              "mean": 0.369,
+              "median": 0.367,
+              "p95": 0.45,
+              "max": 0.5,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 85.667,
+            "meanTriangles": 338191.014,
+            "validGPUFraction": 1
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "count": 120,
+          "min": 0.508,
+          "mean": 1.479,
+          "median": 1.253,
+          "p95": 2.731,
+          "max": 3.731,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "wall": null,
+        "submission": {
+          "count": 120,
+          "min": 0.25,
+          "mean": 0.382,
+          "median": 0.383,
+          "p95": 0.483,
+          "max": 0.533,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "meanCalls": 106.397,
+        "meanTriangles": 453879.389,
+        "validGPUFraction": 1
+      }
+    },
+    {
+      "id": "low",
+      "dpr": 2,
+      "grade": "low",
+      "scale": 1,
+      "method": "GPU timer",
+      "rows": [
+        {
+          "id": "river",
+          "name": "锦江廊桥",
+          "course": "classic",
+          "weather": "clear",
+          "gate": 1,
+          "start": {
+            "time": 1.8666666666666625,
+            "gate": 1,
+            "p": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ],
+            "speed": 58.39767223765509,
+            "tunnel": 0,
+            "altitude": 8,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 482,
+            "camera": [
+              0.0492870183835631,
+              8,
+              48.07565707611019
+            ]
+          },
+          "end": {
+            "time": 3.0666666666666584,
+            "gate": 2,
+            "p": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ],
+            "speed": 61.80363146084003,
+            "tunnel": 0,
+            "altitude": 7.7151440476968425,
+            "crashes": 0,
+            "course": "classic",
+            "weather": "clear",
+            "score": 1088,
+            "camera": [
+              0.04287469254328552,
+              7.7151440476968425,
+              -24.75230737350388
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "low",
+            "scale": 1,
+            "buffer": [
+              1267,
+              792
+            ],
+            "mirror": [
+              633,
+              396
+            ],
+            "bloom": false,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.1369026666666666,
+              "calls": 98,
+              "triangles": 430318.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 1.6889651666666667,
+              "calls": 98,
+              "triangles": 430532
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 3.1815485,
+              "calls": 98,
+              "triangles": 430518.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.5516388333333333,
+              "calls": 98,
+              "triangles": 430458.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.0913401666666667,
+              "calls": 98.33333333333333,
+              "triangles": 430726.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.6967916666666667,
+              "calls": 100.66666666666667,
+              "triangles": 433476
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.6517914999999999,
+              "calls": 100.66666666666667,
+              "triangles": 433422.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4666666661699613,
+              "gpuMs": 1.397861,
+              "calls": 100.66666666666667,
+              "triangles": 433462.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.312986,
+              "calls": 100.66666666666667,
+              "triangles": 433509.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.5934581666666665,
+              "calls": 99.83333333333333,
+              "triangles": 433582.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.6520068333333333,
+              "calls": 99.33333333333333,
+              "triangles": 433662.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.2015763333333334,
+              "calls": 98.5,
+              "triangles": 432222.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 1.2207083333333333,
+              "calls": 97.66666666666667,
+              "triangles": 424438.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.5316596666666669,
+              "calls": 96.66666666666667,
+              "triangles": 403488
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 1.6575276666666667,
+              "calls": 96,
+              "triangles": 403526.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.5131526666666666,
+              "calls": 95.33333333333333,
+              "triangles": 403518.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.6553401666666667,
+              "calls": 95.16666666666667,
+              "triangles": 403038.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.6548471666666666,
+              "calls": 94.16666666666667,
+              "triangles": 401374.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.9519583333333335,
+              "calls": 91.33333333333333,
+              "triangles": 399170.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 1.7491248333333334,
+              "calls": 91.33333333333333,
+              "triangles": 401270.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.6013888333333333,
+              "calls": 91.33333333333333,
+              "triangles": 400895.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.1584165,
+              "calls": 91.33333333333333,
+              "triangles": 400657.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 2.366722166666667,
+              "calls": 91.33333333333333,
+              "triangles": 400817.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.8706943333333335,
+              "calls": 91.33333333333333,
+              "triangles": 400884
+            }
+          ],
+          "lastReadPixel": [
+            233,
+            190,
+            148,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.091,
+              "mean": 1.67,
+              "median": 1.652,
+              "p95": 2.367,
+              "max": 3.182,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.283,
+              "mean": 0.362,
+              "median": 0.35,
+              "p95": 0.433,
+              "max": 0.467,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 96.403,
+            "meanTriangles": 417873.931,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "street",
+          "name": "锦绣灯市",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 5,
+          "start": {
+            "time": 7.375000000000156,
+            "gate": 5,
+            "p": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ],
+            "speed": 54.20396723123534,
+            "tunnel": 0,
+            "altitude": 9.739273526441943,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 3570,
+            "camera": [
+              399.37577492678435,
+              12.739273526441943,
+              -261.4469788630455
+            ]
+          },
+          "end": {
+            "time": 8.575000000000154,
+            "gate": 6,
+            "p": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ],
+            "speed": 50.00617850152862,
+            "tunnel": 0,
+            "altitude": 9.29368971281166,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 4825,
+            "camera": [
+              398.11139017220154,
+              12.29368971281166,
+              -321.14129321232616
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "low",
+            "scale": 1,
+            "buffer": [
+              1267,
+              792
+            ],
+            "mirror": [
+              633,
+              396
+            ],
+            "bloom": false,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 1.1040068333333333,
+              "calls": 74.16666666666667,
+              "triangles": 343276.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 1.505236,
+              "calls": 74.66666666666667,
+              "triangles": 338810
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666467984516,
+              "gpuMs": 1.2866250000000001,
+              "calls": 74,
+              "triangles": 331092
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.8500415,
+              "calls": 74,
+              "triangles": 331092
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.5939581666666667,
+              "calls": 74,
+              "triangles": 332064.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.6067985,
+              "calls": 74,
+              "triangles": 333294.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 0.623486,
+              "calls": 74,
+              "triangles": 335265
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 0.6170971666666667,
+              "calls": 74,
+              "triangles": 335610
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.6322916666666667,
+              "calls": 74,
+              "triangles": 335624.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 0.9407915,
+              "calls": 74.33333333333333,
+              "triangles": 350821
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.8794375,
+              "calls": 74,
+              "triangles": 350674.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.5830485,
+              "calls": 74,
+              "triangles": 350548
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 1.3420693333333331,
+              "calls": 74,
+              "triangles": 350474.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.5974789999999999,
+              "calls": 74,
+              "triangles": 350468
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.9829235000000001,
+              "calls": 73.66666666666667,
+              "triangles": 349521.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.43333333482344943,
+              "gpuMs": 0.6343331666666666,
+              "calls": 72.33333333333333,
+              "triangles": 347669.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 0.6886526666666667,
+              "calls": 72.83333333333333,
+              "triangles": 350568.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.7040485,
+              "calls": 74,
+              "triangles": 354642.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 0.668736,
+              "calls": 74,
+              "triangles": 354736
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.8393471666666666,
+              "calls": 73.33333333333333,
+              "triangles": 351936
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.8301388333333333,
+              "calls": 73,
+              "triangles": 349926
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333532015484,
+              "gpuMs": 1.4002638333333335,
+              "calls": 72.33333333333333,
+              "triangles": 348434
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.6568193333333332,
+              "calls": 72.83333333333333,
+              "triangles": 350716.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 0.9815068333333333,
+              "calls": 73,
+              "triangles": 351321.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            236,
+            190,
+            102,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.594,
+              "mean": 1.023,
+              "median": 0.91,
+              "p95": 1.657,
+              "max": 1.85,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.283,
+              "mean": 0.342,
+              "median": 0.342,
+              "p95": 0.4,
+              "max": 0.433,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 73.687,
+            "meanTriangles": 344941.097,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "tunnel",
+          "name": "声波隧道",
+          "course": "lantern",
+          "weather": "clear",
+          "gate": 28,
+          "start": {
+            "time": 39.74999999999839,
+            "gate": 28,
+            "p": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ],
+            "speed": 54.936967760652315,
+            "tunnel": 0.9999999643672258,
+            "altitude": 21.441908218991678,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 44575,
+            "camera": [
+              241.79074528683742,
+              24.441908218991678,
+              -628.2167247599582
+            ]
+          },
+          "end": {
+            "time": 40.94999999999832,
+            "gate": 29,
+            "p": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ],
+            "speed": 52.30033011660203,
+            "tunnel": 0.9999999999999982,
+            "altitude": 21.733589192534453,
+            "crashes": 0,
+            "course": "lantern",
+            "weather": "clear",
+            "score": 47647,
+            "camera": [
+              238.0742808174049,
+              24.733589192534453,
+              -567.7339774288034
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "low",
+            "scale": 1,
+            "buffer": [
+              1267,
+              792
+            ],
+            "mirror": [
+              633,
+              396
+            ],
+            "bloom": false,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 1.1180485,
+              "calls": 66,
+              "triangles": 351778.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 1.1842013333333334,
+              "calls": 66,
+              "triangles": 352012
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 0.9647081666666667,
+              "calls": 66,
+              "triangles": 351965.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 1.1027151666666668,
+              "calls": 66,
+              "triangles": 352038.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2833333338300387,
+              "gpuMs": 1.1014375,
+              "calls": 66,
+              "triangles": 352152
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 0.926875,
+              "calls": 66,
+              "triangles": 352085.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 0.9389791666666666,
+              "calls": 66,
+              "triangles": 348714
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.3417498333333333,
+              "calls": 66,
+              "triangles": 348834
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.5596805,
+              "calls": 66.5,
+              "triangles": 351818.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.435,
+              "calls": 66.33333333333333,
+              "triangles": 354235
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.430375,
+              "calls": 66,
+              "triangles": 351446.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.39909716666666667,
+              "calls": 66.83333333333333,
+              "triangles": 354275
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.40934716666666665,
+              "calls": 67,
+              "triangles": 354169.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 0.6587708333333333,
+              "calls": 67,
+              "triangles": 353640
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.5210763333333334,
+              "calls": 67.5,
+              "triangles": 360622
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 0.721729,
+              "calls": 67.83333333333333,
+              "triangles": 366544.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.3972706666666665,
+              "calls": 67.16666666666667,
+              "triangles": 365657
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 0.4123748333333333,
+              "calls": 67,
+              "triangles": 365386
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 0.45058316666666665,
+              "calls": 66.5,
+              "triangles": 364372
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.8166666676600774,
+              "gpuMs": 0.6140276666666666,
+              "calls": 65.5,
+              "triangles": 364402.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.7085414999999999,
+              "calls": 66,
+              "triangles": 371969.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.068993,
+              "calls": 66,
+              "triangles": 378084
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 0.6230346666666667,
+              "calls": 66,
+              "triangles": 381982.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 1.0211873333333334,
+              "calls": 66,
+              "triangles": 382072.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            88,
+            58,
+            62,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 0.399,
+              "mean": 0.796,
+              "median": 0.715,
+              "p95": 1.342,
+              "max": 1.397,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.267,
+              "mean": 0.344,
+              "median": 0.325,
+              "p95": 0.383,
+              "max": 0.817,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 66.382,
+            "meanTriangles": 359594.069,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "rain",
+          "name": "逆流雨夜",
+          "course": "undertow",
+          "weather": "rain",
+          "gate": 2,
+          "start": {
+            "time": 3.0416666666666585,
+            "gate": 2,
+            "p": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ],
+            "speed": 49.794012139120326,
+            "tunnel": 0,
+            "altitude": 6.249275234846245,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 1035,
+            "camera": [
+              -10.933443637957211,
+              6.249275234846245,
+              -1015.6799962957539
+            ]
+          },
+          "end": {
+            "time": 4.241666666666667,
+            "gate": 3,
+            "p": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ],
+            "speed": 48.82025326953815,
+            "tunnel": 0.6052957780682025,
+            "altitude": 6.327678269948314,
+            "crashes": 0,
+            "course": "undertow",
+            "weather": "rain",
+            "score": 2480,
+            "camera": [
+              -0.09830733512668915,
+              6.327678269948314,
+              -954.9696078041819
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "low",
+            "scale": 1,
+            "buffer": [
+              1267,
+              792
+            ],
+            "mirror": [
+              633,
+              396
+            ],
+            "bloom": false,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.4333333323399226,
+              "gpuMs": 1.8011456666666668,
+              "calls": 92.66666666666667,
+              "triangles": 357293.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 1.9475208333333331,
+              "calls": 93,
+              "triangles": 358817
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.9733055000000002,
+              "calls": 93,
+              "triangles": 366297.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.9357360000000001,
+              "calls": 93,
+              "triangles": 371970
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.1862221666666666,
+              "calls": 93,
+              "triangles": 371810
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.1233125,
+              "calls": 93,
+              "triangles": 371930
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 2.2010763333333334,
+              "calls": 93,
+              "triangles": 372070
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.292562333333333,
+              "calls": 93,
+              "triangles": 370768.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.148861,
+              "calls": 93,
+              "triangles": 370735.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 2.137479,
+              "calls": 92.5,
+              "triangles": 372041.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5666666651765505,
+              "gpuMs": 1.997111,
+              "calls": 93,
+              "triangles": 375319.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.8835485,
+              "calls": 93,
+              "triangles": 375319.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5333333313465118,
+              "gpuMs": 1.9064791666666665,
+              "calls": 93.66666666666667,
+              "triangles": 378364.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.7328679999999999,
+              "calls": 94,
+              "triangles": 380150.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 1.5707498333333334,
+              "calls": 94,
+              "triangles": 380177.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.5499999995032946,
+              "gpuMs": 1.6572638333333334,
+              "calls": 92.66666666666667,
+              "triangles": 380150.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.6429443333333333,
+              "calls": 92.16666666666667,
+              "triangles": 379422.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.7000000004967054,
+              "gpuMs": 1.8508054999999999,
+              "calls": 92.33333333333333,
+              "triangles": 379128.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 1.9584998333333334,
+              "calls": 94,
+              "triangles": 378311.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 1.6483125,
+              "calls": 94,
+              "triangles": 377910.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.6902359999999998,
+              "calls": 94,
+              "triangles": 377235.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 1.8855415000000002,
+              "calls": 94,
+              "triangles": 373084
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3999999985098839,
+              "gpuMs": 2.0466805,
+              "calls": 94,
+              "triangles": 380159
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 2.0626873333333333,
+              "calls": 93,
+              "triangles": 380223.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            122,
+            99,
+            102,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.571,
+              "mean": 1.928,
+              "median": 1.942,
+              "p95": 2.201,
+              "max": 2.293,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.333,
+              "mean": 0.397,
+              "median": 0.35,
+              "p95": 0.567,
+              "max": 0.7,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 93.208,
+            "meanTriangles": 374112.097,
+            "validGPUFraction": 1
+          }
+        },
+        {
+          "id": "sky",
+          "name": "双塔云端",
+          "course": "sky",
+          "weather": "dusk",
+          "gate": 14,
+          "start": {
+            "time": 19.841666666666182,
+            "gate": 14,
+            "p": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ],
+            "speed": 53.317325547018505,
+            "tunnel": 0,
+            "altitude": 186.0006871016573,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 16391,
+            "camera": [
+              51.701011998592875,
+              189.0006871016573,
+              -1166.2398299968693
+            ]
+          },
+          "end": {
+            "time": 21.041666666666114,
+            "gate": 15,
+            "p": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ],
+            "speed": 45.57838871204941,
+            "tunnel": 0,
+            "altitude": 191.2591555048299,
+            "crashes": 0,
+            "course": "sky",
+            "weather": "dusk",
+            "score": 18740,
+            "camera": [
+              110.90062832773651,
+              194.2591555048299,
+              -1155.069174637447
+            ]
+          },
+          "dimensions": {
+            "dpr": 2,
+            "viewport": [
+              1440,
+              900
+            ],
+            "grade": "low",
+            "scale": 1,
+            "buffer": [
+              1267,
+              792
+            ],
+            "mirror": [
+              633,
+              396
+            ],
+            "bloom": false,
+            "camera": "fpv"
+          },
+          "samples": [
+            {
+              "syncMs": null,
+              "submitMs": 0.28333333134651184,
+              "gpuMs": 2.0727498333333334,
+              "calls": 58,
+              "triangles": 228305.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.23333333184321722,
+              "gpuMs": 2.1198193333333335,
+              "calls": 58,
+              "triangles": 228345.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.25,
+              "gpuMs": 2.574451333333333,
+              "calls": 58,
+              "triangles": 228465.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.34999999900658924,
+              "gpuMs": 2.2454443333333334,
+              "calls": 58,
+              "triangles": 228465.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.6311248333333332,
+              "calls": 58,
+              "triangles": 228465.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3000000019868215,
+              "gpuMs": 2.3107151666666668,
+              "calls": 58,
+              "triangles": 228465.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.5963055,
+              "calls": 57.833333333333336,
+              "triangles": 225916
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.3045206666666664,
+              "calls": 56.666666666666664,
+              "triangles": 208070.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.2245,
+              "calls": 56.666666666666664,
+              "triangles": 208070.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.40000000099341076,
+              "gpuMs": 2.299979,
+              "calls": 55,
+              "triangles": 206337.33333333334
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.6202985,
+              "calls": 53.333333333333336,
+              "triangles": 205782.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3500000014901161,
+              "gpuMs": 2.3045625,
+              "calls": 53.333333333333336,
+              "triangles": 205782.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.664618,
+              "calls": 53.166666666666664,
+              "triangles": 205424.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.2788125,
+              "calls": 53,
+              "triangles": 205066.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.5369235,
+              "calls": 53,
+              "triangles": 205066.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.36666666716337204,
+              "gpuMs": 2.5943193333333334,
+              "calls": 52.333333333333336,
+              "triangles": 203534.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.29999999950329465,
+              "gpuMs": 2.1520763333333335,
+              "calls": 52,
+              "triangles": 202778.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 1.5585000000000002,
+              "calls": 53,
+              "triangles": 223610.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3166666676600774,
+              "gpuMs": 2.0869166666666668,
+              "calls": 53.333333333333336,
+              "triangles": 230508
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.3333333333333333,
+              "gpuMs": 2.2327291666666667,
+              "calls": 54.166666666666664,
+              "triangles": 243414.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.2666666681567828,
+              "gpuMs": 2.213694333333333,
+              "calls": 54.666666666666664,
+              "triangles": 251222.66666666666
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.4166666666666667,
+              "gpuMs": 2.240083333333333,
+              "calls": 56,
+              "triangles": 262840.6666666667
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.31666666517655057,
+              "gpuMs": 2.175027666666667,
+              "calls": 57.333333333333336,
+              "triangles": 266713.3333333333
+            },
+            {
+              "syncMs": null,
+              "submitMs": 0.38333333283662796,
+              "gpuMs": 2.1858193333333333,
+              "calls": 57.333333333333336,
+              "triangles": 266713.3333333333
+            }
+          ],
+          "lastReadPixel": [
+            200,
+            141,
+            129,
+            255
+          ],
+          "summary": {
+            "gpu": {
+              "count": 24,
+              "min": 1.559,
+              "mean": 2.301,
+              "median": 2.262,
+              "p95": 2.631,
+              "max": 2.665,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "wall": null,
+            "submission": {
+              "count": 24,
+              "min": 0.233,
+              "mean": 0.327,
+              "median": 0.325,
+              "p95": 0.4,
+              "max": 0.417,
+              "under8ms33": 24,
+              "under16ms67": 24
+            },
+            "meanCalls": 55.424,
+            "meanTriangles": 224890.278,
+            "validGPUFraction": 1
+          }
+        }
+      ],
+      "summary": {
+        "gpu": {
+          "count": 120,
+          "min": 0.399,
+          "mean": 1.544,
+          "median": 1.646,
+          "p95": 2.574,
+          "max": 3.182,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "wall": null,
+        "submission": {
+          "count": 120,
+          "min": 0.233,
+          "mean": 0.354,
+          "median": 0.333,
+          "p95": 0.433,
+          "max": 0.817,
+          "under8ms33": 120,
+          "under16ms67": 120
+        },
+        "meanCalls": 77.021,
+        "meanTriangles": 344282.294,
+        "validGPUFraction": 1
+      }
+    }
+  ]
+}

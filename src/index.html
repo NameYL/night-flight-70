@@ -4,24 +4,29 @@
 <meta name="apple-mobile-web-app-title" content="夜航 70">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23061022' rx='13'/%3E%3Cpath d='M5 18h15l10 13L45 14h14L32 49h-6zM6 29h9l12 20h-9z' fill='%23ffdb20'/%3E%3C/svg%3E"><title>夜航 70 ｜ NIGHT FLIGHT 70</title><style>/*CSS*/</style></head>
 <body data-screen="loading">
-<canvas id="view" aria-label="锦江实时飞行场景"></canvas>
-<section id="boot"><div><b>夜航 <em>70</em></b><small>正在点亮锦江沿岸</small><i></i></div></section>
+<canvas id="view" aria-label="成都实时三维飞行场景"></canvas>
+<section id="boot"><div><b>夜航 <em>70</em></b><small>正在点亮成都夜空</small><i></i></div></section>
 <main id="home">
-  <header><div class="place"><svg class="wing" viewBox="0 0 54 34" fill="currentColor"><path d="M0 5h16l10 13L42 1h12L28 32h-6zM1 16h9l12 16h-9zM24 4h10l-7 8-6-8z"/></svg><b>成都</b><span>CHENGDU</span></div>
+  <header><div class="place"><svg class="wing" viewBox="0 0 54 34" fill="currentColor"><path d="M0 5h16l10 13L42 1h12L28 32h-6zM1 16h9l12 16h-9zM24 4h10l-7 8-6-8z"/></svg><b>成都</b><span>CHENGDU</span><button id="passport" data-action="career" title="飞行档案  J" aria-label="飞行档案"><i data-i="medal"></i><em id="rank"></em><small>飞行档案</small></button></div>
   <div class="toolbar"><button id="record" aria-label="个人最佳" data-action="record"><i data-i="cup"></i><span>个人最佳</span> <strong id="best">000000</strong></button><span class="rule"></span><button class="tool" data-action="mute" aria-label="切换声音" title="切换声音"><i id="soundIcon" data-i="sound"></i></button><button class="tool" data-action="settings" aria-label="设置" title="设置"><i data-i="settings"></i></button></div></header>
   <div id="brand">
     <div class="logo"><span>夜航</span><svg viewBox="0 0 212 122" aria-label="70"><path fill-rule="evenodd" d="M0 3H104V29L58 119H18L67 32H0ZM134 3H194L208 18V103L192 119H124L110 104V21ZM151 30L145 36V91H167L173 85V30Z"/></svg></div>
     <div class="english"><span>NIGHT FLIGHT 70</span><b></b></div>
   </div>
+  <button id="routeSwitch" data-action="courses" aria-label="切换赛道与分段练习"><i data-i="route"></i><b id="activeRoute"></b><span>切换赛道</span><kbd>M</kbd><i data-i="down"></i></button>
   <nav id="nav">
     <button class="chosen" data-action="race"><i data-i="flag"></i><span>70 秒竞速</span><i class="go" data-i="chevrons"></i></button>
     <button data-action="free"><i data-i="flight"></i><span>自由飞行</span><i class="go" data-i="chevrons"></i></button>
+    <button data-action="daily"><i data-i="aim"></i><span>挑战中心</span><b id="dailyDot"></b><i class="go" data-i="chevrons"></i></button>
     <button data-action="training"><i data-i="book"></i><span>飞行教学</span><i class="go" data-i="chevrons"></i></button>
   </nav>
   <button data-action="hangar" id="locker"><i data-i="hangar"></i>机库<span id="outfit"></span><kbd>G</kbd></button>
-  <footer><div class="row"><button data-action="weather" id="weather"></button><span class="rule"></span><button data-action="control" id="control"></button></div>
+  <footer><div class="row"><button data-action="weather" id="weather"></button><span class="rule"></span><button data-action="control" id="control"></button><span class="rule"></span><button data-action="travel" id="travelOpen"><i data-i="pin"></i>城市漫游<small id="countStamps"></small></button></div>
   <div class="row hints"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd> 确认</div></footer>
 </main>
+<section id="ceremony" aria-label="锦城杯颁奖" hidden></section>
+<section id="maker" hidden aria-label="航线编辑器"></section>
+<section id="desk" hidden aria-label="航线与城市漫游"></section>
 <section id="hangar" hidden>
  <div id="turntable" aria-label="拖动旋转模型，滚轮缩放，双击复位"></div>
  <div id="shelf">
@@ -31,30 +36,65 @@
    <div id="airframes"></div>
  </div>
  <div id="previewInfo"><span><i data-i="orbit"></i> 拖动旋转 <span> · 滚轮缩放</span></span>
- <button data-action="fx" id="showFx"><i data-i="bolt"></i>超频预览 <kbd>空格</kbd></button></div>
+ <div id="fxControls"><button data-action="streams" id="pickStream"></button>
+ <button data-action="fx" id="showFx"><i data-i="bolt"></i>超频预览 <kbd>空格</kbd></button></div></div>
  <div id="bill">
    <div aria-live="polite">
     <div class="lvTag"><strong id="lvKind"></strong><span id="lvEn"></span></div>
-    <div class="lvTitle"><b id="lvName"></b><span><em id="lvNo"></em> / 16</span></div>
+    <div class="lvTitle"><b id="lvName"></b><span><em id="lvNo"></em> / 20</span></div>
     <div id="lvDesc"></div>
    </div>
    <button id="mount" data-action="equip"></button>
  </div>
 </section>
+<section id="versus" aria-label="双人同屏竞速" hidden></section>
 <section id="hud">
-  <div class="tl"><div class="over"><i data-i="pin"></i><span id="sector"></span></div><div id="target"></div><span id="turnCue"></span></div>
+  <div class="tl"><div class="over"><i data-i="pin"></i><span id="sector"></span></div><div id="target"></div><span id="turnCue"></span><div id="mission"></div><canvas id="radar" width="384" height="330" hidden></canvas></div>
   <div class="tr"><span class="caption" id="scoreLabel">飞行积分</span><strong id="score"></strong><div id="combo"></div><i id="chain"></i><div id="delta"></div></div>
   <div id="clock"><b id="time"></b><div id="timeBar"></div></div>
-  <div class="bl"><div><strong id="speed">000</strong> <em>KM/H</em></div><div id="speedBar"></div><div class="over"><i data-i="height"></i>高度 <b id="height"></b> M</div></div>
+  <div class="bl"><button id="speedControl" data-action="cruise" aria-label="街机定速飞行"><strong id="speed">000</strong> <em>KM/H</em><span id="cruiseLamp">定速</span></button><div id="speedBar"></div><div class="over"><i data-i="height"></i>高度 <b id="height"></b> M</div></div>
   <div class="br"><div class="over"><i data-i="bolt"></i>超频 <b id="energy"></b>%</div><div class="battery"><i id="power"></i></div><button data-action="view" id="pov"></button><button data-action="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
   <div id="aim"><div id="level"></div><i></i></div><div id="arrow"><i data-i="up"></i></div>
   <div id="ghostLabel">◇ PB</div><div id="notice"></div><div id="lesson"></div>
+  <div id="split"></div><div id="accuracy"></div>
+  <button id="scenic" data-action="travel"></button>
+  <div id="demoHUD" hidden></div><div id="trainer" hidden><button data-action="rewind"><i data-i="rewind"></i>回溯 3 秒</button><button data-action="slower">1.0×</button><button data-action="demo">示范</button></div>
   <div id="help"></div><div id="count"></div>
-  <div id="touch"><div data-stick="left" class="stick"><b></b></div><div data-stick="right" class="stick"><b></b></div><button id="touchReset" data-action="respawn">复位</button><button data-action="roll">翻滚</button><button id="nitro">超频</button></div>
+  <div id="touch"><div data-stick="left" class="stick"><b></b></div><div data-stick="right" class="stick"><b></b></div><button id="touchReset" data-action="respawn">复位</button><button data-action="flip" id="touchFlip">筋斗</button><button data-action="roll">翻滚</button><button id="nitro">超频</button></div>
 </section>
-<div id="modal" hidden><article id="card" role="dialog" aria-modal="true"></article></div>
-<section id="photo" hidden><header><b><i data-i="camera"></i> 摄影模式</b><button data-action="exitphoto">返回飞行 <kbd>Esc</kbd></button></header>
-<footer><span>拖动环绕 · 滚轮调整距离</span><label>视角<input type="range" id="lens" min="26" max="104" value="55"></label><label>曝光<input type="range" id="ev" min="40" max="200" value="100"></label><button data-action="snap" class="cta"><i data-i="camera"></i> 保存照片</button></footer></section>
-<section id="replay" hidden><header><b><i class="dot"></i> 精彩回放</b><button data-action="skip">跳过 <kbd>↵</kbd></button></header><footer><b id="clip"></b><strong id="playbackScore"></strong><progress max="1" id="progress"></progress></footer></section>
-<small id="toast"></small><small id="perf"></small>
+<div id="modal" hidden><article id="card" role="dialog" aria-labelledby="dialogTitle" aria-modal="true"></article></div>
+<section id="photo" hidden>
+ <div id="thirds" hidden></div>
+ <header><b><i data-i="camera"></i>摄影模式</b><div class="row">
+ <button data-action="grid" aria-label="构图网格"><i data-i="grid"></i><span>网格</span></button>
+ <button data-action="hideDrone" aria-label="隐藏机体"><i data-i="flight"></i><span>机体</span></button>
+ <button data-action="exitphoto">返回 <kbd>Esc</kbd></button></div></header>
+ <div id="lensPanel">
+  <label>视角<input type="range" id="lens" min="20" max="110" value="55"></label>
+  <label>曝光<input type="range" id="ev" min="40" max="200" value="100"></label>
+  <label>倾斜<input type="range" id="tilt" min="-90" max="90" value="0"></label>
+  <label>景深<input type="range" id="aperture" min="0" max="100" value="0"></label>
+ </div>
+ <footer><button data-action="film" id="film"></button><span id="photoTip">拖动环绕 · 滚轮缩放</span><button data-action="resetLens" aria-label="恢复默认镜头"><i data-i="rewind"></i>重置</button><button data-action="snap" class="cta"><i data-i="camera"></i>保存照片</button></footer>
+</section>
+<section id="replay" hidden>
+ <header><b><i class="dot"></i><span id="clipLabel">精彩回放</span></b><div class="row"><button data-action="movie-open" aria-label="导出视频" id="exportClip" title="导出视频"><i data-i="video"></i><span>导出视频</span></button><button data-action="photo" aria-label="摄影"><i data-i="camera"></i><span>摄影</span></button><button data-action="skip"><span id="skipLabel">跳过</span> <kbd>↵</kbd></button></div></header>
+ <footer>
+   <div id="timeTrack"><b id="clip"></b><div id="track"><div id="ticks"></div><input id="progress" aria-label="回放时间" type="range" min="0" max="70" step=".02" value="0"></div><strong id="playbackScore"></strong></div>
+   <div id="replayBar">
+    <button data-action="playPause" aria-label="播放或暂停" id="playPause"></button>
+    <button data-action="speedReplay" id="speedReplay"></button>
+    <button data-action="shot" id="shot"></button>
+    <button data-action="fullReplay" id="fullReplay"></button>
+   </div>
+ </footer>
+</section>
+<section id="encoding" hidden>
+ <div id="encodeStage"></div>
+ <div class="encodingBar"><b id="encodeStatus">准备录制</b><progress id="encodeProgress" value="0" max="1" aria-label="录制进度"></progress><button class="secondary" data-action="movie-cancel">取消</button></div>
+</section>
+<input type="file" id="careerFile" hidden accept=".nfprofile,.json,application/json">
+<input type="file" id="ghostFile" hidden accept=".nf70,.json,application/json">
+<div id="reconnecting" hidden role="status">图形设备暂时中断，正在恢复画面…</div>
+<small id="toast" role="status"></small><small id="perf"></small>
 <script>/*BUNDLE*/</script></body></html>

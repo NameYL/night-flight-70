@@ -9,7 +9,7 @@ const job=await build({stdin:{resolveDir:process.cwd(),contents:`
  window.generate=()=>{
    const w=320,h=256
    const atlas=document.createElement('canvas')
-   atlas.width=w*4;atlas.height=h*4
+   atlas.width=w*4;atlas.height=h*Math.ceil(skins.length/4)
    const ctx=atlas.getContext('2d')
    const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
    r.setSize(w,h)
