@@ -6,3 +6,7 @@ qa/art.html
 .env.*
 !.env.example
 *.log
+/*.zip
+/本地试玩/*.zip*
+/本地试玩/*.mp4
+/本地试玩/SHA256SUMS.txt

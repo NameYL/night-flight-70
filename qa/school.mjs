@@ -19,11 +19,12 @@ const hit=id=>select('[data-action="'+id+'"]')
 const ready=()=>page.waitForFunction(()=>window.nf?.world?.cine?.frames>6)
 const shot=async id=>{await wait(220);await page.screenshot({path:dir+'/'+id+'.jpg',quality:93,scale:'css'})}
 const state=(fn,t=8200)=>page.waitForFunction(fn,null,{timeout:t})
+let contact
 const steer=async(stick,key,dx,dy)=>{
  if(!touch){await page.keyboard.down(key);return}
  const r=await page.locator('[data-stick="'+stick+'"]').boundingBox()
  const x=r.x+r.width*(.5+.42*dx),y=r.y+r.height*(.5-.42*dy)
- await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:8,x,y}]})
+ await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[contact={id:8,x,y}]})
 }
 const off=async key=>{
  if(!touch){await page.keyboard.up(key);return}
@@ -45,17 +46,26 @@ try{
  await steer(stick,'w',0,1)
  await shot('start')
  await state(()=>nf.flight.passed>=3,9350)
- await off('w')
+ // Keep the forward stick held. A boost request at neutral must hover.
  if(touch){
-   const b=await page.locator('#nitro').boundingBox()
-   await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:9,x:b.x+b.width*.5,y:b.y+b.height*.5}]})
-   await wait(300);await off()
-   await hit('roll')
+   const tapSecond=async selector=>{
+     const b=await page.locator(selector).boundingBox()
+     const tap={id:9,x:b.x+b.width*.5,y:b.y+b.height*.5}
+     await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[contact,tap]})
+     await wait(230)
+     // In CDP the nonempty array of a touchEnd identifies the released fingers.
+     await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[tap]})
+     if(selector==='#nitro'){
+       await state(()=>!nf.controls.nitro&&nf.controls.sample().forward>.95,1200)
+     }
+   }
+   await tapSecond('#nitro')
+   await tapSecond('[data-action=roll]')
  }else{
    await page.keyboard.down('Shift');await wait(270);await page.keyboard.up('Shift')
-   await page.keyboard.down('w');await page.keyboard.press('r')
+   await page.keyboard.press('r')
  }
- await state(()=>nf.mode==='training',3300);if(!touch)await page.keyboard.up('w')
+ await state(()=>nf.mode==='training',3300);await off('w')
  await shot('learned')
  assert.deepEqual(await page.evaluate(()=>[nf.log.book.xp,nf.log.book.races]),[60,0])
  await hit('school-graduate')

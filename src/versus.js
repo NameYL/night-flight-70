@@ -1,3 +1,4 @@
+import {cycleFlight,flightName} from './mode2.js'
 import {Vector3} from 'three'
 import {STEP,Flight,formats} from './flight.js'
 import {courses} from './courses.js'
@@ -48,25 +49,26 @@ export class Versus{
    const g=this.g
    if(g.mode!=='menu')g.action('menu')
    if(!keep||!this.pick){
-     this.pick=g.course;this.weather=g.settings.weather;this.acro=g.settings.acro
+     this.pick=g.course;this.weather=g.settings.weather;this.acro=g.settings.acro;this.stable=g.settings.stable
      this.views=[g.settings.third,g.settings.third]
    }
    const title=this.pick.name,stages=courses.map((c,i)=>btn('pick'+i,sceneTile(i)+'<b>'+c.name+'</b>','duoPick','aria-pressed="'+(this.pick===c)+'"')).join('')
-   const sticks=this.acro?'左杆　油门 / 偏航<br>右杆　俯仰 / 横滚':'左杆　升降 / 平移<br>右杆　前进 / 转向'
+   const sticks=this.stable?'左杆　升降 / 转向<br>右杆　前后 / 横移':this.acro?'左杆　油门 / 偏航<br>右杆　俯仰 / 横滚':'左杆　升降 / 平移<br>右杆　前进 / 转向'
    const mobile=matchMedia('(any-pointer:coarse)').matches
    const panels=[0,1].map(i=>
      '<div class="duoSlot player'+i+'"><b>P'+(i+1)+' <span id="port'+i+'">键盘</span></b>'+btn('view'+i,ico('eye')+(this.views[i]?'追尾':'FPV'),'duoLens')+
      '<div class="duoBindings" id="bindings'+i+'"></div></div>').join('')
+   const lateral=this.stable?'平移':'转向',heading=this.stable?'转向':'平移'
    this.bindings=[
-     [this.acro?'W S　俯仰　·　A D　横滚<br>空格 C　油门　·　Q E　偏航<br>左 Shift　超频<br>F　复位　·　V　视角':'W S　前后　·　A D　转向<br>空格 C　升降　·　Q E　平移<br>左 Shift　超频　·　R　翻滚<br>F　复位　·　V　视角　·　X　筋斗',
-      this.acro?'↑ ↓　俯仰　·　← →　横滚<br>I K　油门　·　J L　偏航<br>右 Shift　超频<br>U　复位　·　P　视角':'↑ ↓　前后　·　← →　转向<br>I K　升降　·　J L　平移<br>右 Shift　超频　·　O　翻滚<br>U　复位　·　P　视角　·　Y　筋斗'],
+     [this.acro?'W S　俯仰　·　A D　横滚<br>空格 C　油门　·　Q E　偏航<br>左 Shift　超频<br>F　复位　·　V　视角':'W S　前后　·　A D　'+lateral+'<br>空格 C　升降　·　Q E　'+heading+'<br>左 Shift　超频　·　R　翻滚<br>F　复位　·　V　视角　·　X　筋斗',
+      this.acro?'↑ ↓　俯仰　·　← →　横滚<br>I K　油门　·　J L　偏航<br>右 Shift　超频<br>U　复位　·　P　视角':'↑ ↓　前后　·　← →　'+lateral+'<br>I K　升降　·　J L　'+heading+'<br>右 Shift　超频　·　O　翻滚<br>U　复位　·　P　视角　·　Y　筋斗'],
      sticks+'<br>按住超频加速<br>点按复位回到上一环',
      sticks+'<br>RT　超频　·　A　复位<br>Y　视角　·　Menu　暂停'
    ]
    g.ui.modal('vsLobby','双人分屏','LOCAL VERSUS　/　70 S',challengeTabs('vs-lobby')+
      '<div class="duoList">'+stages+'</div><div class="duoRow">'+panels+'</div>'+
      '<p>两位飞手同时起飞，积分高者获胜。'+(mobile?'横屏左右分区，竖屏上下分区。':'可共用键盘，单只标准手柄分配给 P2，两只按连接顺序分配。')+'双人赛不影响个人档案。</p>'+
-     '<div class="btns">'+btn('weather',names[this.weather])+btn('acro',this.acro?'Acro':'街机')+btn('start',ico('flag')+'开始对战','cta','aria-label="'+title+' 开始对战"')+'</div>')
+     '<div class="btns">'+btn('weather',names[this.weather])+btn('acro',flightName(this))+btn('start',ico('flag')+'开始对战','cta','aria-label="'+title+' 开始对战"')+'</div>')
    this.scanLobby(true)
  }
  devices(){
@@ -97,7 +99,7 @@ export class Versus{
    else if(key==='weather'){
       const a=Object.keys(names)
       this.weather=a[(a.indexOf(this.weather)+1)%a.length];this.lobby(true)
-   }else if(key==='acro'){this.acro=!this.acro;this.lobby(true)}
+   }else if(key==='acro'){cycleFlight(this);this.lobby(true)}
    else if(key==='start'){this.wins=[0,0];this.start()}
    else if(key==='again')this.start()
    else if(key==='exit')g.action('menu')
@@ -113,7 +115,7 @@ export class Versus{
    this.cameras=this.views.map(third=>({third,head:0,cameraMode:null,after:0}))
    this.pair=[0,1].map(i=>{
      const f=new Flight(w.grid,(k,v)=>this.event(i,k,v),this.pick.id)
-     f.weather=this.weather;f.assist=s.assist;f.acro=this.acro
+     f.weather=this.weather;f.assist=s.assist;f.acro=this.acro;f.stable=this.stable;f.gear=s.gear
      f.camTilt=s.acroAngle;f.rateScale=s.acroRate*.01
      f.rival={accent:colors[i]}
      return f
@@ -259,6 +261,7 @@ export class Versus{
         if(v.stick===1){turn+=v.x;forward+=v.y}
         if(v.k==='boost')boost=true
      }
+     if(this.stable)[side,turn]=[turn,side]
      Object.assign(this.inputs[i],{side:clamps(side),lift:clamps(lift),turn:clamps(turn),forward:clamps(forward),boost})
    }
  }

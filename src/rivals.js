@@ -1,3 +1,4 @@
+import {gearFor} from './mode2.js'
 import {Flight,STEP} from './flight.js'
 import {report} from './pilots.js'
 
@@ -43,6 +44,16 @@ export function tutor(f,pilot=demo){
  const cos=Math.cos(yaw),sin=Math.sin(yaw)
  const lateral=clip(((dx-v.x*.22)*cos-(dz-v.z*.22)*sin)*.15+Math.sin(wrap(yaw-after))*early*.74)
  const lift=clip((dy-v.y*.161)*.164)
+ if(f.stable){
+   // Use the same velocity and yaw controller as the player. Brake before
+   // the tightest curves; aim the nose through a turn while strafing.
+   const theta=Math.atan2(dx,-dz)
+   const delta=theta+yaw
+   const gear=gearFor(f.gear)
+   const pace=Math.min(gear.speed,26,12+range*.68,Math.max(11,26-bend*9))
+   return {forward:Math.cos(delta)*pace/gear.speed,side:Math.sin(delta)*pace/gear.speed,turn:range<1?0:turn,
+     lift:clip(dy*pace/(Math.max(4,range)*gear.vertical)),boost:false}
+ }
  const hard=bend>.71||Math.abs(error)>.47
  const target=Math.min(pilot.speed,bend>1.06?23:bend>.71?31:pilot.speed)
  const boost=pilot.speed>48&&Math.abs(error)<.15&&!hard&&f.energy>33

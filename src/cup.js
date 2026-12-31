@@ -74,7 +74,7 @@ export class Cup{
    const actions=n?(over?btn('present','查看奖杯')+btn('new','新赛季','cta'):btn('go','继续第 '+(n+1)+' 站'+ico('chevrons'),'cta')+btn('new','重新选组')):btn('go','出战锦城杯'+ico('flag'),'cta')
    const cards=rounds.map((q,i)=>stage(i,q,i===n,this.state.results[i])).join('')
    let head='<div class="pickTier">'+divisions.map((name,i)=>btn('tier'+i,(cupMedals.includes(i)?ico('cup'):'')+name,i===this.tier?'selected':'')).join('')+'</div>'
-   let summary='<p>连续四站，对阵三名虚拟飞手。每站使用街机模式和固定天气，按名次获得 10、7、4、2 分。赛季积分相同时比较总得分。</p>'+
+   let summary='<p>连续四站，对阵三名虚拟飞手。每站使用美国手或街机模式，天气固定，按名次获得 10、7、4、2 分。赛季积分相同时比较总得分。</p>'+
      '<p class="divisionNote">本组对手单站得分　'+rankGuide[this.tier]+'<br>赛后保存进度。首次夺冠可解锁冠军光迹。</p>'
    if(n){
       const my=this.entry

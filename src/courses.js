@@ -1,3 +1,4 @@
+import {campusPlans} from './campusPlans.js'
 import {Vector3 as V} from 'three'
 
 // Metres, Y up, Jinjiang runs along Z. Keep v1's course coordinates stable for saved ghosts.
@@ -134,7 +135,10 @@ export const courses=[
    camera:[[-9,11,-1085],[7,27,-802],62],splits:[9,18,27,36],overfly:[32,38]},
    undertowRoute,undertowCuts,[2,9,16,32,38],[2,9,16,32,38,39],{0:south,2:south,9:south,16:south,32:north,38:north})
 ]
-export const courseById=id=>courses.find(c=>c.id===id)||courses[0]
+// Keep the four city courses, medals and historical saves in their own league.
+export const campuses=campusPlans.map(({points,forks,bridges,...info})=>
+ buildCourse({...info,campus:true,medals:[5200,15400,29000]},points,forks,bridges,[],{0:north}))
+export const courseById=id=>courses.find(c=>c.id===id)||campuses.find(c=>c.id===id)||courses[0]
 export const {gates,hidden,allGates}=courses[0]
 const areas={
    classic:[[4,'锦江 · 安顺廊桥'],[11,'锦江 · 九眼桥'],[18,'锦江 · 斜拉桥'],[23,'天府 · 城西高架'],[34,'天府 · 玻璃连廊'],[44,'天府 · 南街']],

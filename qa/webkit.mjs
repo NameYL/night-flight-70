@@ -53,6 +53,19 @@ try{
  await page.waitForFunction(()=>nf.flight.passed>0)
  await page.keyboard.up('w');await shot('gate')
  check('Free replay, pause, photography, race countdown and first gate')
+ {
+   await tap('pause');await tap('menu');await tap('atlas-open')
+   for(let i=0;i<4;i++){
+     await tap('atlas-pick'+i);await tap('atlas-point1');await shot('atlas-'+i)
+     await tap('atlas-free')
+     await page.waitForFunction(()=>nf.flight.stable&&nf.flight.holding&&nf.world.campus?.id===nf.flight.course.id)
+     await shot('spot-'+i)
+     await tap('pause');await tap('atlas-open')
+   }
+   await tap('atlas-exit')
+   assert.ok(await page.evaluate(()=>nf.world.downtown.visible&&!nf.world.campus))
+   check('Mode 2 hover at four campus sites, switching between campuses and returning downtown')
+ }
  data.gl=await page.evaluate(()=>nf.world.cine.r.getContext().getError())
  assert.equal(data.gl,0)
  assert.deepEqual(data.errors,[])

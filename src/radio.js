@@ -1,7 +1,8 @@
 import {read,save} from './pilots.js'
 
 const $=id=>document.getElementById(id)
-const axes=['平移 / 偏航','升降 / 油门','转向 / 横滚','前进 / 俯仰']
+const channelLabels=mode=>mode.stable?['机头转向','升降','左右平移','前后移动']:
+  mode.acro?['偏航','油门','横滚','俯仰']:['左右平移','升降','机头转向','前进刹车']
 const prompts=['左杆向右','左杆向上','右杆向右','右杆向上']
 const clamp=x=>Math.max(-1,Math.min(1,Number.isFinite(x)?x:0))
 const idOf=p=>p?[p.mapping||'raw',p.axes.length,String(p.id||'').slice(0,110)].join('|'):''
@@ -66,7 +67,7 @@ export class Radio {
    if(!pad||!p)return
    const options=Array.from({length:Math.min(pad.axes.length,16)},(_,i)=>'<option value="'+i+'">CH '+String(i+1).padStart(2,'0')+'</option>').join('')
    const field=(title,id,checked)=>'<label class="radioToggle">'+title+'<input type="checkbox" id="rc-'+id+'" '+(checked?'checked':'')+'></label>'
-   const rows=axes.map((name,i)=>'<div><b>'+name+'</b><select aria-label="'+name+'通道" id="rc-channel'+i+'">'+options+'</select>'+
+   const rows=channelLabels(g.mode==='pause'?g.flight:g.settings).map((name,i)=>'<div><b>'+name+'</b><select aria-label="'+name+'通道" id="rc-channel'+i+'">'+options+'</select>'+
       field('反向','flip'+i,p.map[i].flip)+'<output id="rc-value'+i+'"></output></div>').join('')
    g.ui.modal('radio','手柄与遥控器','INPUT MONITOR　/　'+pad.axes.length+' CH',
      '<div class="radioSource" id="radioSource"></div><div class="radioGrid"><div class="radioMap">'+rows+'</div>'+

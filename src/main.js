@@ -1,3 +1,6 @@
+import {Atlas} from './atlas.js'
+import {LinkRace} from './link.js'
+import {gears,gearFor} from './mode2.js'
 import {Versus} from './versus.js'
 import {releaseGraphics} from './context.js'
 import {School} from './school.js'
@@ -24,7 +27,7 @@ import {skins,skinById} from './skins.js'
 import {unpackGhost,challengeFrom,ghostLimit,packGhost,challengeLink} from './ghost.js'
 import {cupPoster,makePoster} from './poster.js'
 
-const prefs={skin:'classic',stream:'stock',course:'classic',weather:'clear',acro:false,quality:'auto',
+const prefs={skin:'classic',stream:'stock',course:'classic',weather:'clear',acro:false,stable:true,gear:'normal',quality:'auto',
   leftHand:false,acroRate:100,acroAngle:10,master:70,music:56,track:'auto',mute:false,sensitivity:1,expo:0,deadzone:.14,haptics:true,
   stats:false,assist:true,motion:true,opponent:'personal',ghost:true,third:false,fov:75,radar:true,routeLine:true,
   timelapse:false,gentle:matchMedia('(prefers-reduced-motion: reduce)').matches,autoClip:true,fpsTarget:'60'}
@@ -32,19 +35,25 @@ const menuViews=['menu','hangar','ceremony'],desks=['courses','travel']
 const flashKeys=['gate','perfect','secret','crash']
 const practiceSpeeds=[1,.65,.35]
 function initPrefs(){
- const s={...prefs,...read('prefs')}
+ const saved=read('prefs')
+ const s={...prefs,...saved}
  for(const k of Object.keys(prefs)){
    if(typeof s[k]!==typeof prefs[k])s[k]=prefs[k]
  }
  for(const [k,min,max] of [['acroRate',35,160],['acroAngle',0,50],['fov',60,100],['master',0,100],['music',0,100],['expo',0,.8],['deadzone',0,.35],['sensitivity',.4,2.4]]){
    if(!Number.isFinite(s[k])||s[k]<min||s[k]>max)s[k]=prefs[k]
  }
+ s.gear=gearFor(s.gear).id
+ // The first local launch adopts the new scheme, preserving the pilot's
+ // old Acro gains, bindings, flight history and subsequent mode selections.
+ if(saved?.stable===undefined)s.acro=false
+ if(s.acro)s.stable=false
  if(!['60','120'].includes(s.fpsTarget))s.fpsTarget='60'
  if(!byPilot(s.opponent))s.opponent='personal'
  if(!Object.hasOwn(names,s.weather))s.weather='clear'
  if(!['auto','high','low'].includes(s.quality))s.quality='auto'
  if(!Object.hasOwn(tracks,s.track))s.track='auto'
- s.course=courseById(s.course).id
+ s.course=courses.find(c=>c.id===s.course)?.id||'classic'
  return s
 }
 
@@ -59,10 +68,10 @@ class Game{
    this.world=new World($('view'));this.flight=new Flight(this.world.grid,undefined,this.course.id)
    this.rivals=new Rivals(this.world.grid)
    this.duo=new Versus(this);this.school=new School(this);this.transfer=new Transfer(this);this.workshop=new Workshop(this);this.cup=new Cup(this)
-   this.studio=new Studio(this);this.desk=new Desk(this)
+   this.atlas=new Atlas(this);this.studio=new Studio(this);this.desk=new Desk(this)
    this.ui=new UI(this);this.controls=new Controls(this);this.clipRoom=new ClipRoom(this)
    this.apply(false);this.last=0;this.fps=0;this.samples=[];this.acc=0;this.prevTime=0;this.tickCount=0
-   this.ui.screen('menu')
+   this.ui.screen('menu');this.link=new LinkRace(this)
    addEventListener('resize',()=>{if(!this.clipRoom.session)this.world.cine.resize()})
    $('view').addEventListener('webglcontextlost',e=>{
      e.preventDefault();this.gpuLost=true;this.pause()
@@ -78,6 +87,7 @@ class Game{
    const openLink=()=>{
      const hash=location.hash
      this.invitation=null
+     if(hash.startsWith('#campus/')){this.atlas.preview(hash);return}
      if(!/^#(run|fly)\//.test(hash))return
      const route=parseRouteLink(hash),rival=challengeFrom(hash)
      if(!route&&!rival){this.ui.toast('邀请链接不完整，请重新复制');return}
@@ -97,6 +107,7 @@ class Game{
  }
  openInvitation(){
    const {route,rival}=this.invitation
+   if(this.link?.active)return false
    if(this.mode!=='menu'&&!(route&&this.mode==='workshop'))return false
    if(this.ui.dialog&&!['invite','worklist'].includes(this.ui.dialog))return false
    this.invitation=null
@@ -107,9 +118,9 @@ class Game{
  get course(){return courseById(this.settings.course)}
  get record(){return this.log.records[this.course.id]}
  set record(rec){this.log.records[this.course.id]=rec}
- musicFor(id){return this.settings.track==='auto'?(id==='workshop'?'classic':id):this.settings.track}
+ musicFor(id){return this.settings.track==='auto'?(courseById(id).music||id):this.settings.track}
  get inDesk(){return desks.includes(this.mode)}
- get weather(){return this.mode==='workshop'?this.workshop.plan.weather:this.inDesk?this.desk.weather:menuViews.includes(this.mode)?this.settings.weather:this.flight.weather}
+ get weather(){return this.mode==='atlas'?this.atlas.weather:this.mode==='workshop'?this.workshop.plan.weather:this.inDesk?this.desk.weather:menuViews.includes(this.mode)?this.settings.weather:this.flight.weather}
  apply(persist=true){
   const s=this.settings,c=this.world.cine
   this.sound.setVolume(s.mute?0:s.master/100,s.music/100)
@@ -117,7 +128,7 @@ class Game{
   if(c.grade!==s.quality){c.grade=s.quality;c.scale=1;c.resize();this.prevTime=performance.now()}
   c.setWeather(this.weather);this.flight.assist=s.assist||this.flight.tutorial
   this.flight.rateScale=s.acroRate*.01
-  this.flight.camTilt=s.acroAngle
+  this.flight.camTilt=s.acroAngle;this.flight.gear=this.link?.playing?'normal':s.gear
   s.skin=skinById(s.skin).id
   this.world.ship.equip(this.flight.free&&this.params?.model||this.replay?.rec.skin||s.skin)
   document.body.classList.toggle('gentle',s.gentle)
@@ -139,7 +150,9 @@ class Game{
    const preset=this.challenge||this.daily||params
    const id=kind==='training'?'classic':this.daily?.course.id||preset.course||this.course.id
    const cpu=kind==='race'&&!params.personal&&this.settings.ghost&&byPilot(this.settings.opponent)
-   this.rival=kind==='cup'?this.cup.people[2]:kind==='custom'?this.workshop.runs.get(params.code)||null:this.challenge?(this.challenge.trail?this.challenge:null):cpu?this.rivals.run(courseById(id),params.weather||this.settings.weather,cpu.id):this.settings.ghost?this.log.records[id]:null
+   const course=courseById(id)
+   this.world.useMap(course)
+   this.rival=kind==='link'?null:this.challenge?(this.challenge.trail?this.challenge:null):course.campus?(kind==='race'&&this.settings.ghost?this.atlas.best(course):null):kind==='cup'?this.cup.people[2]:kind==='custom'?this.workshop.runs.get(params.code)||null:cpu?this.rivals.run(courseById(id),params.weather||this.settings.weather,cpu.id):this.settings.ghost?this.log.records[id]:null
    this.demoInput=null
    const f=this.flight=new Flight(this.world.grid,(k,d,pan)=>{
      this.sound.event(k,pan);this.ui.notice(k,d)
@@ -149,6 +162,8 @@ class Game{
    },id,params.route)
    f.tutorial=kind==='training';f.free=kind==='free';f.practice=kind==='practice'
    f.acro=!f.tutorial&&!this.daily&&(preset.acro??this.settings.acro)
+   f.stable=!f.acro&&(f.tutorial?params.lesson!=='acro':preset.stable??this.settings.stable)
+   f.gear=this.settings.gear
    f.weather=f.tutorial?'clear':preset.weather||this.settings.weather
    f.assist=this.settings.assist||f.tutorial
    f.rateScale=this.settings.acroRate*.01;f.camTilt=this.settings.acroAngle
@@ -162,6 +177,13 @@ class Game{
    for(const key of ['notice','count','split','accuracy'])$(key).textContent=''
    if(f.practice){f.assisted=!!params.demo&&!f.acro;f.practiceAt(params.gate)}
    if(params.place)this.visit(params.place)
+   if(params.spot&&f.free&&course.campus){
+     const [name,at,target]=params.spot
+     f.station=course.scenes[4]===params.spot
+     f.relocate({at,yaw:Math.atan2(at[0]-target[0],at[2]-target[2]),
+       gimbal:Math.atan2(target[1]-at[1],Math.hypot(at[0]-target[0],at[2]-target[2]))})
+     this.ui.toast('起飞点　·　'+name)
+   }
    this.ui.hud()
    if(f.unlimited){this.set('play');this.sound.event('go')}
    else{this.set('count');this.sound.event('tick');this.ui.countdown(3)}
@@ -170,7 +192,7 @@ class Game{
    this.pin=place=viewpoint(place,innerWidth<innerHeight)
    const f=this.flight
    if(!f.free)return
-   this.params={...this.params,place,acro:f.acro,weather:f.weather}
+   this.params={...this.params,place,acro:f.acro,stable:f.stable,weather:f.weather}
    f.metroOffset=place.id==='metro'||place.id==='station'?-f.time:0;f.railSeconds=0;f.railZone=false
    f.kiteOffset=place.id==='kites'?-f.time:0;f.kiteSeconds=0;f.kiteZone=false
    f.relocate(place);this.world.after=0;this.world.cameraMode=null
@@ -194,6 +216,7 @@ class Game{
  }
  pause(){
    if(this.mode!=='count'&&this.mode!=='play')return
+   if(this.link.playing){this.link.pause();return}
    $('hud').classList.remove('clean')
    this.cruise=false;this.resumeMode=this.mode;this.set('pause');if(this.duo.active)this.duo.pause();else this.ui.pause()
  }
@@ -206,6 +229,8 @@ class Game{
    if(this.gpuLost)return
    if(this.clipRoom.active){this.clipRoom.cancel();return}
    const ui=this.ui
+   if(this.mode==='atlas'){this.action('menu');return}
+   if(ui.dialog==='net'||ui.dialog==='netHelp'){this.link.leave();return}
    if(ui.dialog==='radio'){this.controls.radio.action('close');return}
    if(ui.dialog==='manual'&&this.mode==='menu'){this.school.menu();return}
    if(ui.dialog==='replacePlan'){this.workshop.action('cancel');return}
@@ -238,6 +263,9 @@ class Game{
  }
  action(id){
    if(this.gpuLost)return
+   if(id.startsWith('atlas-')){this.atlas.action(id.slice(6));return}
+   if(id.startsWith('net-')){this.link.action(id.slice(4));return}
+   if(this.link.playing&&['photo','restart','travel','demo','gear'].includes(id))return
    if(id.startsWith('movie-')){this.clipRoom.action(id.slice(6));return}
    if(this.clipRoom.active){
      if(id==='back'||id==='skip')this.clipRoom.cancel()
@@ -278,10 +306,24 @@ class Game{
    switch(id){
     case 'race':case 'free':this.start(id);break
     case 'training':this.school.menu();break
+    case 'gimbal':
+      if(this.mode==='play'&&f.stable&&!this.third){
+        f.gimbal=Math.abs(f.gimbal)>.009?0:-Math.PI/2
+        ui.toast(f.gimbal?'云台俯拍　·　再按一次回正':'云台已回正')
+      }
+      break
+    case 'gear':
+      if(this.mode==='play'&&f.stable&&!f.assisted){
+        const index=gears.indexOf(gearFor(f.gear))
+        s.gear=f.gear=gears[(index+1)%gears.length].id
+        save('prefs',s)
+        ui.toast(gearFor(f.gear).label+'档　·　'+gearFor(f.gear).speed+' m/s')
+      }
+      break
     case 'cruise':
       if(this.mode==='play'&&!f.acro&&!f.assisted){
         this.cruise=!this.cruise
-        ui.toast(this.cruise?'定速开启　·　后拉或刹车退出':'已恢复手动油门')
+        ui.toast(this.cruise?'定速开启　·　后拉或刹车退出':'已退出定速')
       }
       break
     case 'daily':ui.daily();break
@@ -295,11 +337,12 @@ class Game{
       break
     case 'flyDaily':this.start('daily',{daily:dailyFlight()});break
     case 'duel':this.start('duel',{guest:this.guest});break
-    case 'guestReplay':this.studio.watch(this.guest,'guest',true);break
+    case 'guestReplay':this.world.useMap(courseById(this.guest.course));this.studio.watch(this.guest,'guest',true);break
     case 'career':ui.career();break
     case 'courses':this.desk.open('courses');break
     case 'travel':
       if(this.mode==='play'&&!f.free)return
+      if(f.free&&f.course.campus){this.atlas.open();return}
       if(this.mode==='play')this.pause()
       this.desk.open('travel');break
     case 'hangar':ui.hangar.open();break
@@ -318,7 +361,7 @@ class Game{
       else this.start('practice',{gate:f.index,demo:true})
       break
     case 'control':case 'weather':ui.picker(id);break
-    case 'acro':case 'arcade':s.acro=id==='acro';this.apply();ui.close();break
+    case 'stable':case 'acro':case 'arcade':s.acro=id==='acro';s.stable=id==='stable';this.apply();ui.close();break
     case 'full':
       if(!document.fullscreenElement&&!document.documentElement.requestFullscreen){ui.toast('当前浏览器不支持全屏');break}
       (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>ui.toast('当前浏览器不支持全屏'))
@@ -349,7 +392,7 @@ class Game{
       if(f.practice)this.practiceSpeed=practiceSpeeds[(practiceSpeeds.indexOf(this.practiceSpeed)+1)%practiceSpeeds.length]
       break
     case 'menu':
-      this.duo.stop()
+      this.duo.stop();this.world.useMap(null)
       this.flight=new Flight(this.world.grid,undefined,this.course.id);this.world.fx.reset()
       this.replay=null;this.pin=null;this.daily=this.challenge=null;this.set('menu');this.apply(false);break
     case 'photo':case 'exitphoto':case 'snap':case 'film':case 'grid':case 'hideDrone':case 'resetLens':
@@ -360,16 +403,19 @@ class Game{
     case 'replay':this.studio.watch(this.summary,'result',true);break
     case 'bestReplay':this.studio.watch(this.record,'record',true);break
     case 'ghostRace':
-      s.weather=this.record.weather;s.acro=!!this.record.acro;s.ghost=true;this.apply();this.start('race',{personal:true});break
+      s.weather=this.record.weather;s.acro=!!this.record.acro;s.stable=!!this.record.stable;s.ghost=true;this.apply();this.start('race',{personal:true});break
     case 'share':ui.share();break
     case 'poster':this.poster();break
     case 'postDownload':download(this.cardImage,'夜航70-'+this.display.score+'.png');ui.toast('已生成飞行海报');break
     case 'copyLink':this.copyLink();break
     case 'importGhost':$('ghostFile').click();break
-    case 'exportGhost':
-      download(new Blob([packGhost(this.display)],{type:'application/json'}),'NF70-'+this.display.course+'-'+this.display.score+'.nf70')
-      ui.toast('已生成本次飞行的幽灵文件');break
+    case 'exportGhost':this.exportGhost(this.display);break
    }
+ }
+ exportGhost(rec){
+   if(!rec?.trail?.length)return
+   download(new Blob([packGhost(rec)],{type:'application/json'}),'NF70-'+rec.course+'-'+rec.score+'.nf70')
+   this.ui.toast('已生成好友航迹 · 在飞行档案载入 .nf70')
  }
  get display(){return this.mode==='result'?this.summary:this.record}
  async importGhost(input){
@@ -385,7 +431,7 @@ class Game{
  }
  async copyLink(){
    const r=this.display,origin=$('card').firstElementChild
-   if(!r||this.ui.dialog!=='share')return
+   if(!r||!challengeLink(r)||this.ui.dialog!=='share')return
    const current=()=>origin?.isConnected&&r===this.display&&this.ui.dialog==='share'
    const link='《夜航 70》'+courseById(r.course).name+' · '+names[r.weather]+'，我飞了 '+r.score+' 分。来挑战我的 70 秒！ '+challengeLink(r)
    try{await navigator.clipboard.writeText(link);if(current())this.ui.toast('已复制挑战链接')}
@@ -403,6 +449,7 @@ class Game{
  finish(){
    const f=this.flight
    f.time=70;this.summary=report(f,this.settings.skin)
+   if(f.course.campus){this.summary.stream=this.settings.stream;this.atlas.finish(this.summary);return}
    if(this.kind!=='cup'&&this.rival?.rival&&this.summary.score>this.rival.score)this.summary.defeated=this.rival.rival.id
    this.summary.stream=this.settings.stream
    if(!f.course.custom)this.log.sync()
@@ -425,9 +472,9 @@ class Game{
  draw(dt){
    if(this.duo.active){this.duo.draw(dt);return}
    const s=this.settings
-   this.world.frame(dt,this.flight,{mode:this.mode,award:this.mode==='ceremony'?this.cup.entry.rank:0,hangar:this.ui.hangar,desk:this.mode==='workshop'?this.workshop:this.desk,course:this.course,
+   this.world.frame(dt,this.flight,{mode:this.mode,atlas:this.atlas,award:this.mode==='ceremony'?this.cup.entry.rank:0,hangar:this.ui.hangar,desk:this.mode==='workshop'?this.workshop:this.desk,course:this.course,
     routeLine:s.routeLine,stream:this.flight.free&&this.params?.stream||s.stream,gentle:s.gentle,weather:this.weather,photo:this.photo,replayPhoto:this.photoFrom==='replay',
-    third:this.third,replay:this.replay,ghost:s.ghost||!!this.challenge?.trail,record:this.rival,pack:this.kind==='cup'&&this.cup.people,fov:s.fov,motion:s.motion})
+    third:this.third,replay:this.replay,ghost:this.link.playing||s.ghost||!!this.challenge?.trail,record:this.rival,pack:this.kind==='cup'&&this.cup.people,fov:s.fov,motion:s.motion})
    if(this.mode==='replay')this.studio.paintScore()
  }
  takeOver(){
@@ -440,15 +487,19 @@ class Game{
    if(f.assisted&&(Math.max(Math.abs(input.turn),Math.abs(input.lift),Math.abs(input.forward),Math.abs(input.side))>.22||input.boost))this.takeOver()
    if(this.cruise){
      if(input.forward<-.12||f.acro||f.assisted||f.hit>.25)this.cruise=false
-     else input={...input,forward:Math.max(input.forward,Math.min(.96,Math.max(.08,.49+(29-f.speed)*.072)))}
+     else input={...input,forward:f.stable?1:Math.max(input.forward,Math.min(.96,Math.max(.08,.49+(29-f.speed)*.072)))}
    }
    this.acc+=dt*(f.practice?this.practiceSpeed:1)
    while(this.acc>=STEP){
      if(f.assisted)this.demoInput=input=tutor(f)
      f.step(STEP,input);this.acc-=STEP;this.tickCount++
-     if(!f.unlimited&&this.tickCount>=8400){this.finish();return}
+     if(!f.unlimited&&this.tickCount>=8400){
+       f.time=70
+       if(!this.link.playing)this.finish()
+       return
+     }
    }
-   if(f.free){
+   if(f.free&&!f.course.campus){
      this.discover()
      excursion(this,dt)
    }
@@ -462,7 +513,8 @@ class Game{
    const dt=Math.max(0,Math.min(raw,.16)),input=this.controls.sample()
    const f=this.flight
    if(this.ui.dialog==='vsLobby')this.duo.scanLobby()
-   if(this.duo.active)this.duo.step(dt)
+   if(this.link.playing)this.link.step(input)
+   else if(this.duo.active)this.duo.step(dt)
    else if(this.mode==='count'){
      const old=Math.ceil(this.count)
      this.count-=dt
@@ -480,7 +532,8 @@ class Game{
    const audio=this.duo.active?this.duo.audio():this.mode==='replay'?this.world.movie:this.mode==='hangar'?{throttle:this.ui.hangar.boost?1:.085,boost:this.ui.hangar.boost,speed:0,combo:0}:f
    this.sound.update(dt,{throttle:audio.throttle,boost:audio.boost,speed:audio.speed,combo:audio.combo,
      left:f.unlimited?Infinity:70-(this.mode==='replay'?this.replay.t:f.time),mode:this.mode,weather:this.weather,rain:f.free&&!this.inDesk?f.sky?.rain:undefined,pan:Math.sin(-f.roll),
-     rail:this.world.railSound,height:audio.altitude,proximity:audio.proximity,tunnel:audio.tunnel,paused:!!this.replay?.paused})
+     rail:this.world.railSound,height:audio.altitude,proximity:audio.proximity,tunnel:audio.tunnel,paused:!!this.replay?.paused,
+     campus:this.world.campus?.id},this.world.cam)
    if(this.mode==='menu'&&now-(this.lastDay||0)>30000){this.lastDay=now;this.ui.sync()}
    this.samples.push(raw*1000)
    if(this.samples.length>=55){

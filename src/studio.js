@@ -40,7 +40,7 @@ export class Studio{
    if(finish-start<7){g.ui.toast('连续飞行满 7 秒后可以回看');return}
    this.parked={flight:f,after:g.world.after,third:g.third}
    const rec={roam:true,trail:f.trail,marks:[],skin:g.params?.model||g.settings.skin,stream:g.params?.stream||g.settings.stream,weather:f.weather,
-     acro:f.acro,course:f.course.id,camTilt:f.camTilt,worldAt:g.world.t-f.time,start,finish}
+     acro:f.acro,stable:f.stable,course:f.course.id,camTilt:f.camTilt,worldAt:g.world.t-f.time,start,finish}
    this.watch(rec,'roam',true)
  }
  syncTime(){
@@ -53,10 +53,10 @@ export class Studio{
    if(!rec?.trail?.length)return
    if(source!=='result'){
      g.flight=new Flight(g.world.grid,undefined,rec.course)
-     Object.assign(g.flight,{trail:rec.trail,weather:rec.weather,acro:rec.acro,camTilt:rec.camTilt??10})
+     Object.assign(g.flight,{trail:rec.trail,weather:rec.weather,acro:rec.acro,stable:!!rec.stable,camTilt:rec.camTilt??10})
      if(rec.roam){
        const f=this.parked.flight
-       Object.assign(g.flight,{free:true,clock:f.clock,sky:f.sky?{...f.sky}:null,metroOffset:f.metroOffset,kiteOffset:f.kiteOffset})
+       Object.assign(g.flight,{free:true,clock:f.clock,sky:f.sky?{...f.sky}:null,metroOffset:f.metroOffset,kiteOffset:f.kiteOffset,station:f.station})
      }
      g.world.ship.equip(rec.skin)
    }
@@ -70,7 +70,7 @@ export class Studio{
  }
  refresh(){
    const {camera,full,rate,paused,from,to,rec,source}=this.g.replay
-   $('clipLabel').textContent=rec.roam?'漫游回看　·　成都':(full?'全程回放':'精彩回放')+'　·　'+this.g.flight.course.name
+   $('clipLabel').textContent=rec.roam?'漫游回看　·　'+(this.g.flight.course.campus?this.g.flight.course.name:'成都'):(full?'全程回放':'精彩回放')+'　·　'+this.g.flight.course.name
    $('skipLabel').textContent=source==='result'&&!full?'跳过':'返回'
    $('playPause').innerHTML=svg(paused?'play':'pause')
    $('playPause').setAttribute('aria-label',paused?'播放':'暂停')
@@ -122,6 +122,7 @@ export class Studio{
      g.set('pause');g.ui.pause()
      return
    }
+   if(source==='campus'){g.atlas.open();return}
    if(source==='versus'){g.duo.scoreboard();return}
    if(source==='guest'){g.action('menu');g.ui.invite(g.guest);return}
    if(source==='record'){g.action('menu');g.ui.records();return}

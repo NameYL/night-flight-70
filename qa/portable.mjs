@@ -3,13 +3,13 @@ import {chromium} from 'playwright-core'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {mkdirSync,readFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,readdirSync} from 'node:fs'
 const online=process.argv.includes('--pages')
 const touch=process.argv.includes('--touch')
 const win=process.platform==='win32'
 const mac=process.argv.includes('--mac')
 const folder=mac?'夜航70':'NightFlight70'
-const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve('.tools/夜航 70',folder,'game/NightFlight70.html')).href
+const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve(process.env.NF_PORTABLE_ROOT||'.tools/夜航 70',folder,'game/NightFlight70.html')).href
 const tmp=resolve('.tools/tmp')
 mkdirSync(tmp,{recursive:true})
 process.env.TMPDIR=tmp
@@ -57,7 +57,7 @@ try{
     await send('touchStart',[stick])
     await send('touchStart',[stick,boost])
     await page.waitForFunction(()=>parseInt(document.querySelector('#speed').textContent)>45&&parseInt(document.querySelector('#energy').textContent)<100)
-    await page.screenshot({path:'.tools/phone-flight.png'})
+    await page.screenshot({path:process.env.NF_PORTABLE_ROOT?resolve(process.env.NF_PORTABLE_ROOT,folder,'..','phone-flight.png'):'.tools/phone-flight.png'})
     await send('touchEnd',[])
   }else{
     await page.keyboard.down('w')
@@ -84,6 +84,25 @@ try{
     await hit('[data-action="free"]')
     await page.waitForSelector('body[data-screen="play"] #hud:visible')
     console.log('PASS offline relaunch from live Pages service worker with all six cached assets')
+  }
+  if(!online&&process.env.NF_PORTABLE_ROOT){
+    const demo=resolve(process.env.NF_PORTABLE_ROOT,folder,'示范航迹')
+    const samples=readdirSync(demo).filter(k=>k.endsWith('.nf70')).sort()
+    assert.equal(samples.length,4)
+    const action=name=>hit('[data-action="'+name+'"]:visible')
+    await action('pause');await action('menu')
+    for(const [i,file] of samples.entries()){
+      await action('career')
+      await page.locator('#ghostFile').setInputFiles(resolve(demo,file))
+      await page.waitForSelector('#card[data-kind="invite"]')
+      assert.ok((await page.locator('#card .banner').textContent()).includes(['犀浦','峨眉','东部','唐山'][i]))
+      await action('guestReplay');await page.waitForSelector('#replay:visible')
+      await page.waitForTimeout(360)
+      await action('skip');await page.waitForSelector('#card[data-kind="invite"]')
+      await hit('#card .close')
+    }
+    assert.ok(!await page.evaluate(()=>window.nf),'No QA-only runtime enabled for packaged users')
+    console.log('PASS all four packaged .nf70 examples in an offline browser')
   }
   assert.deepEqual(errors,[])
   console.log('PASS',touch?'touch + simultaneous boost':'keyboard',online?'GitHub Pages':mac?'macOS ZIP':'Windows ZIP', 'hangar, free flight, pause, race')

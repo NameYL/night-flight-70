@@ -10,7 +10,7 @@ const ico=k=>'<i>'+icon(k)+'</i>'
 const btn=(id,label,cls='',title='')=>'<button data-action="make-'+id+'" class="'+cls+'"'+(title?' aria-label="'+title+'" title="'+title+'"':'')+'>'+label+'</button>'
 const fmt=n=>String(n).padStart(2,'0')
 const hasCode=code=>{try{return !!unpackPlan(code)}catch{return false}}
-const description=p=>p.points.length+' 环　·　'+names[p.weather]+'　·　'+(p.acro?'专业':'街机')
+const description=p=>p.points.length+' 环　·　'+names[p.weather]+'　·　'+(p.acro?'专业':'辅助')
 const brief=(p,score=0)=>'<span><b>'+cleanName(p.name)+'</b><small>'+description(p)+'</small></span>'+(score?'<em>'+pad(score,6)+'</em>':'')+ico('next')
 const titleRow=(text)=>'<div class="makerKicker">'+text+'</div>'
 const maxPlans=12
@@ -184,7 +184,7 @@ export class Workshop{
    $('draftName').value=plan.name
    $('routeLength').textContent=(course.length/1000).toFixed(2)+' km'
    this.button('weather').innerHTML=ico(weatherIcons[plan.weather])+names[plan.weather]
-   this.button('control').innerHTML=ico('pad')+(plan.acro?'Acro':'街机')
+   this.button('control').innerHTML=ico('pad')+(plan.acro?'Acro':this.g.settings.stable?'美国手':'街机')
    this.button('switch').textContent=this.el.classList.contains('fullPreview')?'回到地图':'三维预览'
    $('gateLabel').innerHTML=fmt(index+1)+' <small>/ '+fmt(plan.points.length)+'</small>'
    for(const [id,k] of [['Height',1],['Radius',3]]){

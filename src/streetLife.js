@@ -392,10 +392,12 @@ function animator(texture){
       const d=abs(f<=duty?stride*(f-.5*duty):.5*stride*duty*cos(PI*u)+(run?.12:.053)*sin(TAU*u))
       base=min(base,.083+sqrt(max(.1,.857**2-(d*pace+.01)**2))+sin(PI*u)**2*pace*(run?.248:.087))
     }
+    const seated=action==='dine',serve=action==='serve'
+    if(seated)base=.491
     const sway=pace*.016*sin(angle)+.005*sin(t*.74+seed)
     const walk=sin(angle-.44)*pace
     const turn=walk*.108
-    const lean=(run?-.163:-.058)*pace+(phone?-.074:-.025)+.006*breath
+    const lean=(run?-.163:-.058)*pace+(phone?-.074:seated?-.15-.043*sin(t*.93+seed):-.025)+.006*breath
     const twist=turn+.036*sin(.983*t+seed)
     set(hips,sway,base,0,0,-turn*.65,.027*walk)
     const fit=(style&(1<<BUN)) ? .897 : run ? .955 : 1
@@ -403,7 +405,7 @@ function animator(texture){
     chest.copy(m)
     a.set(0,.567+.003*breath,-.03).applyMatrix4(chest)
     const gaze=(photo?.039:speed?.09:.28)*sin(.69*t+seed*1.79)
-    set(head,a.x,a.y,a.z,phone?-.41:photo?.022:lean*.23+.024*breath,twist+gaze,.014*sin(.51*t+seed))
+    set(head,a.x,a.y,a.z,phone?-.41:seated?-.25+.117*breath:photo?.022:lean*.23+.024*breath,twist+gaze,.014*sin(.51*t+seed))
     const x0=a.x,y0=a.y,z0=a.z
     for(let i=0;i<2;i++){
       const s=sides[i],bone=3+3*i
@@ -412,7 +414,7 @@ function animator(texture){
       const f=(phase+i*.5)%1,u=sat((f-duty)/(1-duty)),lift=sin(PI*u)
       const half=.5*duty*stride
       const dz=f<=duty?stride*f-half:half*cos(PI*u)+(run?.12:.053)*sin(TAU*u)
-      const z=mix(.058*s,dz,pace)
+      const z=seated?-.412+.027*s:mix(.058*s,dz,pace)
       const y=.083+pace*lift*lift*(run?.312:.122)*(1+.53*cos(PI*u))
       a.set(s*.092+sway,base,-s*turn*.069)
       c.set(s*.104,y,z)
@@ -434,10 +436,19 @@ function animator(texture){
       const upper=-.106+swing-(run?.359:0)+.048*sin(t*.92+seed+i)
       b.set(x+s*.034,y-ARM*cos(upper),z-ARM*sin(upper))
       c.set(b.x+s*.012,b.y-FORE*cos(upper+flex),b.z-FORE*sin(upper+flex))
-      const grip=photo||phone&&i===0||lantern&&i===0||i===1&&carry>0
+      const grip=seated||serve||photo||phone&&i===0||lantern&&i===0||i===1&&carry>0
       if(grip){
         let px,py,pz
-        if(photo){
+        if(serve){
+          const scoop=.5+.5*sin(t*2.49+seed+i*2.1)
+          px=.178*s+sin(t*1.2+seed)*.094
+          py=1.153+scoop*.203;pz=-.451+scoop*.181
+        }else if(seated){
+          const lift=i===0?Math.max(0,sin(t*1.48+seed))**2:0
+          px=s*(.165-.076*lift)
+          py=base+.394+.165*lift
+          pz=-.49+.262*lift
+        }else if(photo){
           px=x0+s*.092;py=y0+.062+.009*breath;pz=z0-.355
         }else if(i===0&&phone){
           px=-.092;py=base+.294;pz=-.333
@@ -446,7 +457,7 @@ function animator(texture){
         }else{
           px=.194;py=base+.298;pz=-.265
         }
-        const amount=i===1&&!photo?carry:1
+        const amount=i===1&&!photo&&!seated&&!serve?carry:1
         c.set(mix(c.x,px,amount),mix(c.y,py,amount),mix(c.z,pz,amount))
         const dist=max(.053,a.distanceTo(c))
         const along=(ARM*ARM-FORE*FORE+dist*dist)/(2*dist*dist)
@@ -475,7 +486,7 @@ function animator(texture){
 
 // A few deliberate little groups, with clear paths between them. No
 // pedestrians cross the gate centres, roads, viaduct or moving train.
-function cast(){
+function cast(campus=null){
   const ochre=[0xd6863f,0x273959,0xffdb8e,0xc13432]
   const indigo=[0x385989,0x29263a,0xe1ab71,0xe8c56c]
   const poppy=[0xc6313e,0x2f3148,0xeac488,0x8b2a33]
@@ -496,6 +507,91 @@ function cast(){
     person(x,a,0,action,colors,style,scale,b,speed,start)
   }
   const W=PI*.5,E=-W
+  if(campus){
+    // Individual paths stay on the promenades, away from the gate line.
+    const tang=campus==='tangshan',east=campus==='east',mei=campus==='emei'
+    const coatA=tang?ash:poppy,coatB=tang?indigo:pine
+    const pair=(x,a,b,start=0,y=.07)=>{
+      path(x,a,b,start,coatA,jacket,1.02,1.24);actors.at(-1).y=y
+      path(x+.97,a,b,start+.26,cream,tang?silk:coat,.96,1.24);actors.at(-1).y=y
+    }
+    const run=(x,a,b,start,y=.07)=>{
+      path(x,a,b,start,tang?ash:mint,tang?jacket:sports,.97,2.78,'run')
+      actors.at(-1).y=y
+    }
+    const stand=(x,z,r,action='watch',y=.07)=>{
+      person(x,z,r,action,coatB,tang?silk:hat)
+      actors.at(-1).y=y
+    }
+    const dx=mei?8.07:east?11.71:tang?8.16:10.22
+    pair(-dx,134,mei?23:9,27);pair(dx,mei?19:4,134,28)
+    pair(-2,199,162,6);stand(3.26,174,-.11,tang?'watch':'photo')
+    stand(4.57,173,-.23)
+    if(east){
+      pair(8.4,-195,-139,11)
+      pair(2.12,-138,-190,22,14)
+      stand(9.36,-80.48,2.68,'photo',13.76)
+      run(-40,-397,-322,11,19.53);run(42,-322,-397,6,19.53)
+      pair(160,92,-226,14)
+    }else if(mei){
+      pair(-8,-84,-9,7)
+      pair(14.23,-192,-104,12,1.33)
+      stand(-60.34,-171,E,'photo',1.49)
+      stand(60,-6,.06,'phone',.18)
+    }else if(tang){
+      pair(26,45,-96,46);pair(-27,-96,42,75)
+      pair(7.77,-104,-19,5)
+      stand(2.62,-83,.17);stand(3.8,-82,1.36)
+      pair(167,50,-171,34)
+      pair(201.12,-51.52,37.16,25,.639)
+      pair(203.79,39.71,-49.883,13,.639)
+      stand(199.67,11.12,1.316,'watch',.641)
+      stand(199.63,-15.822,1.446,'watch',.639)
+      stand(200.474,12.32,1.16,'watch',.64)
+      stand(201.156,13.512,1.549,'watch',.641)
+    }else{
+      pair(-8.68,-95,-27,24)
+      stand(-63.2,57.4,W*.83,'photo');stand(-61.84,57.81,W)
+      stand(-3.29,-3,-.28,'photo');stand(-4.72,-2.52,-.24)
+      run(-83,-506,-438,13,.38);run(-1,-438,-506,8,.38)
+      pair(171.66,28.621,68.786,9,.072)
+      pair(180.498,71.363,23.371,6,.076)
+      stand(163.48,46.972,2.11,'phone',.081)
+      stand(183.551,53.315,-.173,'phone',.079)
+      stand(166.832,-91.429,.518,'watch',.092)
+      stand(195.728,-91.941,1.91,'phone',.091)
+      pair(3.213,-164.317,-139.196,4,4.889)
+      stand(-3.765,-180.941,.112,'photo',4.885)
+      stand(5.024,-179.643,1.324,'phone',4.881)
+      // Outside in the forecourt. No student sits in the pilot's centre lane.
+      pair(172.34,-71.6,-55,4,.119);pair(183,-56.9,-70.7,2.2,.119)
+      stand(164.34,-61,2.5,'phone',.12)
+      stand(191.35,-61.4,.35,'photo',.12)
+      const diner=(x,z,angle,a,shirt,flags=0)=>{
+        person(x,z,angle,a,shirt,flags)
+        const visitor=actors.at(-1)
+        visitor.y=a==='serve'?1.254:1.154;visitor.shelter=true
+      }
+      const cooks=[0xefeade,0x383d46,0xb9d8df,0x325352]
+      for(const side of sides)for(let j=0;j<3;j++){
+        diner(177+side*(5.62+j*4.08)+[.39,-.21,.59][j],-10.375,.074*side,'serve',cooks,1<<CAP)
+      }
+      const tops=[cream,pine,ash,indigo,orchid,mint,ochre]
+      for(let j=0;j<16;j++){
+        const side=j%2?1:-1,row=[0,1,2,4,1,5,3,0][j%8]
+        const chair=(j%4<2?.59:-.59)
+        const dir=j%3?1:-1
+        const seat=4.93+4.81*(Math.floor(j/4)%3)
+        diner(177+side*(seat+chair),-38.6+4.27*row+dir*.87,dir>0?0:PI,'dine',tops[j%tops.length],j%4===1?silk:0)
+      }
+      diner(183.2,-13.41,PI,'watch',ochre,jacket)
+      diner(182.52,-13.24,PI,'phone',mint,silk)
+      diner(167,-13.61,PI+.26,'watch',indigo,hat)
+      path(179.51,-40,-15,6,pine,hat,.99,1.11)
+      actors.at(-1).y=1.15;actors.at(-1).shelter=true
+    }
+    return actors
+  }
   // East terrace by the tea boat. The parapet and the street lamps are
   // separate pieces of scenery, so leave a shoulder between each pair.
   person(53.39,-18.7,W+.091,'photo',cream,silk,.959)
@@ -564,7 +660,7 @@ function walk(person,t){
 }
 
 export function createStreetLife(scene){
-  const actors=cast()
+  let actors=cast(),campus=null
   const root=new T.Group();root.name='夜游 · 巷口与江畔';scene.add(root)
   const map=new T.DataTexture(new Float32Array(limit*width*4),width,limit,T.RGBAFormat,T.FloatType)
   const pose=animator(map),climate={value:new T.Vector2()},shader=fabric(map,climate)
@@ -582,10 +678,13 @@ export function createStreetLife(scene){
     m.geometry.attributes.row.setX(m.count,id)
     m.setMatrixAt(m.count++,matrix)
   }
-  return {update(t,dt,cam,weather,sky,grade){
+  return {setCampus(id){
+    if(id===campus)return
+    campus=id;actors=cast(id);root.visible=false
+  },update(t,dt,cam,weather,sky,grade){
     const p=cam.position,low=grade==='low',high=grade==='high'
     const far=low?52:high?98:79,near=low?12:high?31:22
-    root.visible=p.y<far+18&&(abs(abs(p.x)-58)<far+10||abs(abs(p.x)-401)<far+11)
+    root.visible=p.y<far+21&&(campus||abs(abs(p.x)-58)<far+10||abs(abs(p.x)-401)<far+11)
     if(!root.visible)return
     const rain=sky?.rain??+(weather==='rain'),dusk=sky?.dusk??+(weather==='dusk')
     climate.value.set(rain,dusk)

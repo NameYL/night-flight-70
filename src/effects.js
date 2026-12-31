@@ -77,14 +77,19 @@ export class Effects{
   mesh.setAttribute('position',new T.BufferAttribute(streaks,3))
   this.rain=new T.LineSegments(mesh,new T.ShaderMaterial({
     depthWrite:false,transparent:true,blending:T.AdditiveBlending,
-    uniforms:{t:{value:0},vel:{value:new T.Vector3()},wet:{value:0}},
-    vertexShader:`uniform float t,wet;uniform vec3 vel;varying float opacity;
+    uniforms:{t:{value:0},vel:{value:new T.Vector3()},wet:{value:0},canopy:{value:null},parcel:{value:new T.Vector4()}},
+    vertexShader:`uniform float t,wet;uniform vec3 vel;uniform vec4 parcel;uniform sampler2D canopy;varying float opacity;
     void main(){
      vec3 p=position+vec3(.85,-24.,1.)*t*wet;
      p=mod(p-cameraPosition+27.5,55.)-27.5;
      float f=mod(float(gl_VertexID),2.);
      p+=f*(vec3(-.06,.76,.04)*wet+vel*.025);
      opacity=(1.-smoothstep(6.,27.,length(p)))*mix(.06,.29,f);
+     if(parcel.z>0.&&wet>.0){
+       vec3 point=p+cameraPosition;
+       float roof=texture2D(canopy,(point.xz+parcel.xy)*parcel.zw).r*127.5;
+       opacity*=smoothstep(roof,roof+.41,point.y);
+     }
      gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+p,1.);
     }`,
     fragmentShader:`varying float opacity; void main(){gl_FragColor=vec4(.49,.71,1.,opacity);}`
@@ -158,7 +163,7 @@ export class Effects{
   }
   const u=this.rain.material.uniforms
   u.t.value=t;u.vel.value.copy(flight.v);u.wet.value=r>0?1:0
-  this.rain.visible=(r>0&&!(flight.tunnel>.58))||(show&&flight.speed>32&&!r)
+  this.rain.visible=(r>0&&(!!u.canopy.value||!(flight.tunnel>.58)))||(show&&flight.speed>32&&!r)
   this.rain.geometry.setDrawRange(0,r?Math.round(2100*r)*2:flight.boost?840:270)
   this.sparks.visible=(this.sparks.material.uniforms.age.value+=dt)<.87&&show
  }

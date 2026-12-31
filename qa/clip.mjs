@@ -30,7 +30,8 @@ try{
     nf.settings.skin='koi';nf.settings.stream='glacier'
     nf.start('race',{course,weather})
     nf.set('play')
-    for(let j=0;j<8400;j++)nf.simulate(1/120,pilot(nf.flight,'purple'))
+    if(nf.flight.course.campus)nf.flight.assisted=true
+    for(let j=0;j<8400;j++)nf.simulate(1/120,nf.flight.assisted?{turn:0,side:0,forward:0,lift:0,boost:false}:pilot(nf.flight,'purple'))
  },[course,weather])
  await hit('replay');await hit('playPause')
  await page.evaluate(()=>nf.studio.seek(8.4))
@@ -54,6 +55,18 @@ try{
  await action('open')
  await select('ratio',ratio);await select('res',res);await select('segment',segment);await select('camera',camera)
  if(process.argv.includes('--silent'))await select('audio','silent')
+ if(['xipu','east','emei','tangshan'].includes(course)){
+   const drawn=await page.evaluate(()=>{
+     const labels=[]
+     const ctx=nf.clipRoom.ctx,fill=ctx.fillText
+     ctx.fillText=function(value,...args){labels.push(value);return fill.call(this,value,...args)}
+     nf.clipRoom.panel()
+     ctx.fillText=fill
+     return labels
+   })
+   assert.ok(drawn.some(label=>label.startsWith(({tangshan:'唐 山',emei:'峨 眉'})[course]||'成 都')),JSON.stringify(drawn))
+   check('Correct campus and city caption')
+ }
  await shot('editor');await action('start')
  await wait(1000)
  const progress=await page.evaluate(()=>{

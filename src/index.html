@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080e1d"><meta name="description" content="在成都夜色里，贴着锦江冲过桥洞与霓虹光环。70 秒穿越机竞速，也可以自由飞行。">
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080e1d"><meta name="description" content="从锦江夜景飞到西南交大。八条航线，70 秒竞速与不限时自由飞行，支持手机双摇杆。">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="夜航 70">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23061022' rx='13'/%3E%3Cpath d='M5 18h15l10 13L45 14h14L32 49h-6zM6 29h9l12 20h-9z' fill='%23ffdb20'/%3E%3C/svg%3E"><title>夜航 70 ｜ NIGHT FLIGHT 70</title><style>/*CSS*/</style></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23061022' rx='13'/%3E%3Cpath d='M5 18h15l10 13L45 14h14L32 49h-6zM6 29h9l12 20h-9z' fill='%23ffdb20'/%3E%3C/svg%3E"><title>夜航 70 ｜ NIGHT FLIGHT 70 · 交大航线 v2.1.0</title><style>/*CSS*/</style></head>
 <body data-screen="loading">
-<canvas id="view" aria-label="成都实时三维飞行场景"></canvas>
+<canvas id="view" aria-label="夜航70 实时三维飞行场景"></canvas>
 <section id="boot"><div><b>夜航 <em>70</em></b><small>正在点亮成都夜空</small><i></i></div></section>
 <main id="home">
   <header><div class="place"><svg class="wing" viewBox="0 0 54 34" fill="currentColor"><path d="M0 5h16l10 13L42 1h12L28 32h-6zM1 16h9l12 16h-9zM24 4h10l-7 8-6-8z"/></svg><b>成都</b><span>CHENGDU</span><button id="passport" data-action="career" title="飞行档案  J" aria-label="飞行档案"><i data-i="medal"></i><em id="rank"></em><small>飞行档案</small></button></div>
@@ -20,10 +20,12 @@
     <button data-action="daily"><i data-i="aim"></i><span>挑战中心</span><b id="dailyDot"></b><i class="go" data-i="chevrons"></i></button>
     <button data-action="training"><i data-i="book"></i><span>飞行教学</span><i class="go" data-i="chevrons"></i></button>
   </nav>
+  <div id="localPorts"><button data-action="atlas-open" title="交大航线　K"><i data-i="book"></i>交大航线</button><button data-action="net-join"><i data-i="link"></i>局域网联飞</button></div>
   <button data-action="hangar" id="locker"><i data-i="hangar"></i>机库<span id="outfit"></span><kbd>G</kbd></button>
   <footer><div class="row"><button data-action="weather" id="weather"></button><span class="rule"></span><button data-action="control" id="control"></button><span class="rule"></span><button data-action="travel" id="travelOpen"><i data-i="pin"></i>城市漫游<small id="countStamps"></small></button></div>
   <div class="row hints"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd> 确认</div></footer>
 </main>
+<section id="atlas" aria-label="西南交通大学校园航线" hidden></section>
 <section id="ceremony" aria-label="锦城杯颁奖" hidden></section>
 <section id="maker" hidden aria-label="航线编辑器"></section>
 <section id="desk" hidden aria-label="航线与城市漫游"></section>
@@ -52,7 +54,7 @@
   <div class="tl"><div class="over"><i data-i="pin"></i><span id="sector"></span></div><div id="target"></div><span id="turnCue"></span><div id="mission"></div><canvas id="radar" width="384" height="330" hidden></canvas></div>
   <div class="tr"><span class="caption" id="scoreLabel">飞行积分</span><strong id="score"></strong><div id="combo"></div><i id="chain"></i><div id="delta"></div></div>
   <div id="clock"><b id="time"></b><div id="timeBar"></div></div>
-  <div class="bl"><button id="speedControl" data-action="cruise" aria-label="街机定速飞行"><strong id="speed">000</strong> <em>KM/H</em><span id="cruiseLamp">定速</span></button><div id="speedBar"></div><div class="over"><i data-i="height"></i>高度 <b id="height"></b> M</div></div>
+  <div class="bl"><button data-action="gear" id="gear" hidden></button><button id="speedControl" data-action="cruise" aria-label="定速飞行"><strong id="speed">000</strong> <em>KM/H</em><span id="cruiseLamp">定速</span></button><div id="speedBar"></div><div class="over"><i data-i="height"></i>高度 <b id="height"></b> M <button data-action="gimbal" id="gimbal" aria-label="云台俯拍或回正" hidden></button></div></div>
   <div class="br"><div class="over"><i data-i="bolt"></i>超频 <b id="energy"></b>%</div><div class="battery"><i id="power"></i></div><button data-action="view" id="pov"></button><button data-action="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
   <div id="aim"><div id="level"></div><i></i></div><div id="arrow"><i data-i="up"></i></div>
   <div id="ghostLabel">◇ PB</div><div id="notice"></div><div id="lesson"></div>
@@ -60,7 +62,7 @@
   <button id="scenic" data-action="travel"></button>
   <div id="demoHUD" hidden></div><div id="trainer" hidden><button data-action="rewind"><i data-i="rewind"></i>回溯 3 秒</button><button data-action="slower">1.0×</button><button data-action="demo">示范</button></div>
   <div id="help"></div><div id="count"></div>
-  <div id="touch"><div data-stick="left" class="stick"><b></b></div><div data-stick="right" class="stick"><b></b></div><button id="touchReset" data-action="respawn">复位</button><button data-action="flip" id="touchFlip">筋斗</button><button data-action="roll">翻滚</button><button id="nitro">超频</button></div>
+  <div id="touch"><div data-stick="left" class="stick"><b></b><span id="stickL"></span></div><div data-stick="right" class="stick"><b></b><span id="stickR"></span></div><button id="touchReset" data-action="respawn">复位</button><button data-action="flip" id="touchFlip">筋斗</button><button data-action="roll">翻滚</button><button id="nitro">超频</button></div>
 </section>
 <div id="modal" hidden><article id="card" role="dialog" aria-labelledby="dialogTitle" aria-modal="true"></article></div>
 <section id="photo" hidden>

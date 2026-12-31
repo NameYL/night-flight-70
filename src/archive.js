@@ -1,7 +1,7 @@
 // A portable career. Hardware settings, key bindings, pending cup rounds,
 // and other tabs' unsaved drafts deliberately stay on the current device.
-import {courses} from './courses.js'
-import {cleanBook,mergeProgress,slot,hydrated,stampDate} from './pilots.js'
+import {courses,campuses} from './courses.js'
+import {cleanBook,mergeProgress,slot,campusSlot,hydrated,stampDate} from './pilots.js'
 import {unpackPlan} from './blueprint.js'
 import {download} from './studio.js'
 import {icon} from './icons.js'
@@ -15,11 +15,16 @@ const joinScores=(a,b)=>{
 }
 const union=(a,b)=>[...new Set([...a,...b])]
 const keyCount=records=>Object.values(records).filter(Boolean).length
+const allStages=[...courses,...campuses]
+const bestFor=(g,c)=>c.campus?g.atlas?.best(c):g.log.records[c.id]
 export function makeArchive(g){
  const {log,workshop}=g
  for(const c of courses)log.sync(c.id)
  const records={}
- for(const c of courses)if(log.records[c.id])records[c.id]=hydrated(log.records[c.id],c.id)
+ for(const c of allStages){
+   const best=bestFor(g,c)
+   if(best)records[c.id]=hydrated(best,c.id)
+ }
  return JSON.stringify({format:'NF70-CAREER',version:1,book:cleanBook(log.book),records,routes:workshop.codes,scores:workshop.scores})
 }
 export function parseArchive(text){
@@ -28,13 +33,13 @@ export function parseArchive(text){
  if(src?.format!=='NF70-CAREER'||src.version!==1||!safeItem(src.book)||!safeItem(src.records)||
     !Array.isArray(src.routes)||src.routes.length>12||!Array.isArray(src.scores)||src.scores.length>48)bad()
  const records={},book=cleanBook(src.book)
- for(const c of courses){
+ for(const c of allStages){
    const raw=src.records[c.id]
    if(raw==null)continue
    const replay=hydrated(raw,c.id)
    if(!replay||raw.course!==c.id)bad()
    records[c.id]=replay
-   book.medals[c.id]=Math.max(book.medals[c.id],replay.medal)
+   if(!c.campus)book.medals[c.id]=Math.max(book.medals[c.id],replay.medal)
  }
  for(const code of src.routes)unpackPlan(code)
  for(const row of src.scores){
@@ -47,8 +52,8 @@ export function combined(g,backup){
  const {log,workshop}=g
  for(const c of courses)log.sync(c.id)
  const changes={},routes=union(workshop.codes,backup.routes).slice(0,12)
- for(const c of courses){
-   const incoming=backup.records[c.id],mine=log.records[c.id]
+ for(const c of allStages){
+   const incoming=backup.records[c.id],mine=bestFor(g,c)
    if(incoming&&(!mine||incoming.score>mine.score))changes[c.id]=incoming
  }
  const scores=joinScores(workshop.scores,backup.scores)
@@ -57,7 +62,8 @@ export function combined(g,backup){
 }
 export function applyArchive(g,data){
  const {changes,book,routes,scores}=combined(g,data)
- const writes=[...Object.entries(changes).map(([id,rec])=>[slot(id),rec]),['routes',routes],['localRuns',scores],['log',book]]
+ const isCampus=id=>campuses.some(c=>c.id===id)
+ const writes=[...Object.entries(changes).map(([id,rec])=>[isCampus(id)?campusSlot(id):slot(id),rec]),['routes',routes],['localRuns',scores],['log',book]]
  const journal=[]
  try{
    for(const [key,value] of writes){
@@ -77,15 +83,19 @@ export function applyArchive(g,data){
    }catch{}
    return false
  }
- Object.assign(g.log.records,changes);Object.assign(g.log.book,book)
+ for(const [id,rec] of Object.entries(changes)){
+   if(isCampus(id)){if(g.atlas)g.atlas.records[id]=rec}
+   else g.log.records[id]=rec
+ }
+ Object.assign(g.log.book,book)
  g.workshop.codes=routes;g.workshop.scores=scores
  return true
 }
 
 const button=(id,key,label,cls)=>'<button data-action="archive-'+id+'" class="'+cls+'"><i>'+icon(key)+'</i>'+label+'</button>'
 export function transferPanel(g){
- return '<div class="noteBar">'+keyCount(g.log.records)+' 条个人最佳航迹　·　'+g.workshop.codes.length+' 条工坊收藏</div>'+
-    '<p>把飞行档案下载为文件，传到另一台设备，再从这里导入。文件含个人最佳和回放、勋章、印章、解锁进度、工坊收藏及得分。</p>'+
+ return '<div class="noteBar">'+allStages.filter(c=>bestFor(g,c)).length+' 条个人最佳航迹　·　'+g.workshop.codes.length+' 条工坊收藏</div>'+
+    '<p>把飞行档案下载为文件，传到另一台设备，再从这里导入。文件含城市和交大航线的个人最佳和回放、勋章、印章、解锁进度、工坊收藏及得分。</p>'+
     '<div class="stack">'+button('out','save','导出我的存档','cta')+button('in','upload','导入本地存档','secondary')+'</div>'+
     '<p>存档仅放在你的设备上。比赛中的杯赛进度、设备设置、按键和未收藏的草稿留在本机。和好友约赛请使用成绩分享或幽灵文件。</p>'
 }

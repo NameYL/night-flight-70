@@ -1,3 +1,4 @@
+import {campusScene} from './campusScene.js'
 import {createStreetLife} from './streetLife.js'
 import {createKites} from './kites.js'
 import {kiteTime} from './skyRide.js'
@@ -28,16 +29,23 @@ export class World{
     this.cine=new Cinema(canvas)
     const scene=this.cine.scene
     this.cam=this.cine.cam;this.t=0;this.grid=new CityGrid()
+    this.cityGrid=this.grid;this.riverSurface=this.cine.water.geometry
+    const base=scene.children.length
     this.city=createCity(scene,this.grid.box)
     this.river=createRiver(scene,this.grid.box)
-    this.metro=createMetro(scene,this.grid.box);this.railSound={}
+    this.metro=createMetro(scene,this.grid.box)
+    // The atlas keyboard shortcut can unlock audio before the first city frame.
+    this.railSound={volume:0,run:0,pan:0,steam:false}
     this.horizon=createHorizon(scene)
     this.lantern=createLanternQuarter(scene,this.grid.box)
     this.teahouse=createTeahouse(scene,this.grid.box)
     this.tunnel=createTunnel(scene,this.grid.box)
     this.show=createSkyShow(scene)
-    this.pedestrians=createStreetLife(scene)
     this.kites=createKites(scene)
+    const district=this.downtown=new T.Group()
+    district.add(...scene.children.slice(base))
+    scene.add(district)
+    this.pedestrians=createStreetLife(scene)
     this.streams=createStream(scene)
     this.spray=createSpray(scene,this.cine.water)
     this.fx=new Effects(scene);this.festival=new Festival(scene)
@@ -64,6 +72,26 @@ export class World{
       line.frustumCulled=false;scene.add(line)
       return line
     })
+  }
+  useMap(course){
+    const id=course?.campus?course.id:null
+    if((this.campus?.id||null)===id)return
+    const {water,scene}=this.cine
+    this.campus?.dispose()
+    this.downtown.visible=!id
+    this.pedestrians.setCampus(id)
+    this.grid=id?new CityGrid():this.cityGrid
+    this.campus=id?campusScene(scene,this.grid,id):null
+    const storm=this.fx.rain.material.uniforms
+    storm.canopy.value=this.campus?.rig.u.canopy.value??null
+    if(id)storm.parcel.value.copy(this.campus.rig.u.parcel.value)
+    else storm.parcel.value.set(0,0,0,0)
+    this.cine.sky.material.uniforms.relief.value=id==='tangshan'?.17:id==='east'?.57:1
+    water.visible=!id||!!this.campus.water
+    water.geometry=this.campus?.water||this.riverSurface
+    water.position.z=id?0:-500
+    this.after=0;this.cameraMode=null;this.fx.reset()
+    this.cine.meterTime=null
   }
   skyline(course= courses[0],t=this.t){
     const cam=this.cam,wide=cam.aspect>1.12
@@ -171,16 +199,16 @@ export class World{
     if(m.v.lengthSq()>19*19||m.v.lengthSq()<.0001)m.v.set(0,0,-1).applyQuaternion(rot)
     m.v.setLength(speed)
     const index=row[12]||0,checkpoint=row[14]>=0?track.choices[row[14]]?.[row[13]]:null
-    const yaw=Math.abs(m.v.x)+Math.abs(m.v.z)>.2?Math.atan2(-m.v.x,-m.v.z):ea.setFromQuaternion(rot,'YXZ').y
-    Object.assign(m,{course:track,checkpoint,altitude:p.y-ground(p),speed,throttle:clamp(.26+speed*.011,.26,1),
+    const yaw=flight.stable?ea.setFromQuaternion(rot,'YXZ').y:Math.abs(m.v.x)+Math.abs(m.v.z)>.2?Math.atan2(-m.v.x,-m.v.z):ea.setFromQuaternion(rot,'YXZ').y
+    Object.assign(m,{course:track,checkpoint,altitude:p.y-this.grid.ground(p),speed,throttle:clamp(.26+speed*.011,.26,1),
       boost:!!row[11],p,tilt:row[16]??-speed*.005,yaw,index,score:scoreAt(replay.rec,replay.t,row),combo:row[10]})
   }
   ghost(dt,flight,record,enabled){
     const {shadow}=this,mesh=shadow.root
     this.ghostSample=null;mesh.visible=false;this.wake.forEach(l=>l.visible=false)
     if(!enabled||!record?.trail?.length||flight.unlimited||flight.time>70)return
-    const sample=playback(record.trail,flight.time,mesh.position,mesh.quaternion)
-    this.ghostSample=sample;this.ghostScore=scoreAt(record,flight.time,sample)
+    const sample=playback(record.trail,flight.time-(record.live ? .112 : 0),mesh.position,mesh.quaternion)
+    this.ghostSample=sample;this.ghostScore=record.live?record.score:scoreAt(record,flight.time,sample)
     const color=record.rival?.accent||0x41dcff
     if(this.ghostColor!==color){
       this.ghostColor=color;shadow.tint(color)
@@ -197,7 +225,7 @@ export class World{
       line.visible=true;line.material.opacity=.86*fade
       let n=0
       for(;n<18;n++){
-        const frame=record.trail[Math.floor(flight.time*20)-n]
+        const frame=record.trail[(record.live?record.trail.length-1:Math.floor(flight.time*20))-n]
         if(!frame)break
         a.fromArray(frame,1)
         if(a.distanceToSquared(mesh.position)>(n+1)*(n+1)*18)break
@@ -228,10 +256,12 @@ export class World{
     }
     root.visible=shot!=='fpv'
     const reduced=opts.gentle
-    cam.fov=clamp(72+(cam.aspect<1.1?10:0)+(reduced?0:Math.min(state.speed*.11,6)+this.after*9)+(opts.fov-75),45,115)
+    const wide=flight.stable?this.after*3:Math.min(state.speed*.11,6)+this.after*9
+    cam.fov=clamp(72+(cam.aspect<1.1?10:0)+(reduced?0:wide)+(opts.fov-75),45,115)
     if(shot==='fpv'){
       cam.position.copy(p);cam.quaternion.copy(rot)
-      if(!flight.acro)cam.rotateX(-state.tilt*.86)
+      if(flight.stable)cam.rotation.set(rewind?state.tilt:flight.gimbal,rewind?state.yaw:flight.yaw,0,'YXZ')
+      else if(!flight.acro)cam.rotateX(-state.tilt*.86)
       else cam.rotateX(T.MathUtils.degToRad(flight.camTilt??10))
     }else{
       // Keep the chase pilot upright, including during a full pitch flip.
@@ -253,7 +283,7 @@ export class World{
       this.place(p,a)
       const near=shot!=='chase'
       cam.lookAt(b.set(0,near?.15:.62,near?-.68:-3.65).applyQuaternion(chase).add(p))
-      if(!reduced)cam.rotateZ((rewind||flight.acro?Math.sin(bank):flight.bank)*.13)
+      if(!reduced&&!flight.stable)cam.rotateZ((rewind||flight.acro?Math.sin(bank):flight.bank)*.13)
     }
     if(flight.hit>0&&playing&&!reduced){
       cam.rotateZ(flight.hit*.04*Math.sin(this.t*98))
@@ -266,7 +296,8 @@ export class World{
     const {mode,weather,photo,replay,desk}=opts
     const bay=mode==='hangar'?opts.hangar:null,onMenu=mode==='menu'||!!bay||!!opts.award,playing=mode==='play',view=mode==='photo'
     const rewind=mode==='replay'||view&&opts.replayPhoto
-    const editing=mode==='workshop',browsing=editing||mode==='courses'||mode==='travel'
+    const atlas=mode==='atlas'
+    const editing=mode==='workshop',browsing=atlas||editing||mode==='courses'||mode==='travel'
     if(view||mode==='pause'||rewind&&replay.paused)dt=0
     const roaming=rewind&&replay.rec?.roam
     if(!opts.second&&!roaming)this.t+=dt
@@ -293,6 +324,18 @@ export class World{
       this.podium??=podium(this.hero)
       this.podium.draw(t-this.ceremonyAt,opts.award,cam.aspect,opts.gentle)
     }else if(onMenu)this.home(bay,opts.course)
+    else if(atlas){
+      root.visible=false
+      const {route,spot}=opts.atlas
+      const [from,at,lens]=spot?[spot[1],spot[2],cam.aspect>1?63:77]:route.camera
+      cam.position.fromArray(from)
+      cam.position.x+=Math.sin(t*.18)*1.14;cam.position.y+=.67*Math.cos(t*.21)
+      cam.near=.13;cam.fov=lens+(cam.aspect<1?16:0)
+      cam.lookAt(...at)
+      const width=cam.aspect*1000
+      cam.setViewOffset(width,1000,cam.aspect>1.12?-width*.155:0,cam.aspect>1.12?0:173,width,1000)
+      cam.updateProjectionMatrix()
+    }
     else if(browsing){
       root.visible=false
       this.preview(desk)
@@ -316,17 +359,39 @@ export class World{
     const sights=flight.free&&['play','pause','photo','replay'].includes(mode)||mode==='travel'
     const sky=sights&&!browsing?flight.sky:null
     if(sky)cine.mixWeather(sky)
+    if(this.campus){
+      const k=this.campus
+      // Use the same railway timetable in a race, when spectating and in
+      // a recording. Frame a train at the railway viewpoints on arrival.
+      const atStation=atlas?opts.atlas.point===4:flight.free&&flight.station
+      const railTime=atlas?(atStation?(t-opts.atlas.pickedAt)*.24:t):rewind?replay.t:flight.time
+      k.rig.prepare(cine)
+      k.update(t,cam,sky,weather,cine.campusDensity(t))
+      this.railSound.volume=0;this.railSound.run=0;this.railSound.pan=0;this.railSound.steam=false
+      k.commute?.(railTime)
+      if(k.train){
+        k.timetable(railTime,cam,atStation)
+        const dx=k.train.position.x-cam.position.x,dz=k.train.position.z-46-cam.position.z
+        const along=dz-clamp(dz,-62,62)
+        const dist=Math.hypot(dx,k.train.position.y-cam.position.y,along)
+        this.railSound.volume=clamp(1-dist/72,0,1)**2;this.railSound.run=.81
+        this.railSound.pan=clamp((dx*Math.cos(cam.rotation.y)-along*Math.sin(cam.rotation.y))/Math.max(10,dist),-.9,.9)
+        this.railSound.steam=k.id==='tangshan'
+      }
+    }else{
     this.city.update(t,dt,cam,weather,sky);this.river.update(t,dt,cam,weather,sky)
     const trainTime=browsing&&desk.place?.id==='metro'?t-(desk.sceneAt||0)-8:
       onMenu||browsing?t:rewind&&!roaming?replay.t:metroTime(flight)
     this.metro.update(trainTime,dt,cam,weather,sky,cine.grade)
+    this.railSound.steam=false
     soundOfRail(cam.position,cam.rotation.y,trainTime,this.railSound)
     this.teahouse.update(t,dt,cam,weather,sky)
     this.horizon.update(t,dt,cam,weather,cine.grade,sky)
     this.lantern.update(t,dt,cam,weather,sky);this.tunnel.update(t,cam,boost)
     this.show.update(t,dt,cam,weather,sights,sky)
-    this.pedestrians.update(t,dt,cam,weather,sky,cine.grade)
     this.kites.update(sights&&!browsing?kiteTime(flight):t,dt,cam,weather,sky,cine.grade)
+    }
+    this.pedestrians.update(this.campus&&!atlas?(rewind?replay.t:flight.time):t,dt,cam,weather,sky,cine.grade)
     const stream=bay?bay.stream:rewind?replay.rec?.stream:opts.stream
     ship.accent(streamFor(stream))
     this.streams.update(stream,t,rewind?replay.t:flight.time,root,cam,flight.trail,speed,boost,!onMenu&&!browsing&&(!view||!photo.hideDrone))
@@ -334,14 +399,14 @@ export class World{
     const waterFX=opts.second?this.secondSpray:this.spray
     const inactive=opts.second?this.spray:this.secondSpray
     if(inactive)inactive.update(0,0,cam,null,false)
-    waterFX.update(rewind?replay.t:flight.time,dt,cam,state,!onMenu&&!browsing&&(!view||!photo.hideDrone),cine.grade,weather,sky)
+    waterFX.update(rewind?replay.t:flight.time,dt,cam,state,!this.campus&&!onMenu&&!browsing&&(!view||!photo.hideDrone),cine.grade,weather,sky)
     if(!browsing)ship.update(t,dt,onMenu?(bay?.boost?1:.085):throttle,onMenu?!!bay?.boost:boost)
-    const aim=browsing?desk:state
-    const hoops=browsing?!!desk.inspect:!onMenu&&!view&&!flight.free&&!flight.orientationOnly&&mode!=='result'
+    const aim=atlas?flight:browsing?desk:state
+    const hoops=atlas?false:browsing?!!desk.inspect:!onMenu&&!view&&!flight.free&&!flight.orientationOnly&&mode!=='result'
     this.fx.update(t,opts.second?0:dt,cam,aim,hoops,weather,playing&&(opts.routeLine||flight.tutorial),sky)
-    this.festival.update(t,flight,(playing||view)&&weather!=='rain'&&weather!=='mist'&&!(sights&&cam.position.z<-660&&cam.position.y>105))
+    this.festival.update(t,flight,!this.campus&&(playing||view)&&weather!=='rain'&&weather!=='mist'&&!(sights&&cam.position.z<-660&&cam.position.y>105))
     const softened=opts.gentle
-    cine.draw(t,{hangar:!!bay||!!opts.award,tint:opts.award?0xffad35:ship.skin.index?ship.skin.glow:0x249bff,hero:onMenu?this.hero:null,impact:playing?flight.hit*(softened?.28:1):0,
+    cine.draw(t,{campusView:this.campus,cover:this.campus?state.tunnel:0,campus:!!this.campus,lakeInView:this.campus?.waterInFrame(cam),reflect:cine.water.visible,hangar:!!bay||!!opts.award,tint:opts.award?0xffad35:ship.skin.index?ship.skin.glow:0x249bff,hero:onMenu?this.hero:null,impact:playing?flight.hit*(softened?.28:1):0,
       flash:playing&&!softened?flight.flash:0,boost:playing&&!softened?this.after:0,
       motion:opts.motion&&playing&&!softened?Math.max(0,(speed-36)*.007)+this.after*.62:0,exposure:view?photo.exposure:1,glow:onMenu?.59:.49,
       gentle:softened,photo:view?photo:null,weather,flying:playing||mode==='count'||(rewind&&!view),speed,focal:cam.position.distanceTo(root.position)})

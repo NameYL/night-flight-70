@@ -14,6 +14,7 @@ export const stampDate=(ms=Date.now())=>new Date(ms+8*3600000).toISOString().sli
 export function read(k){try{return JSON.parse(localStorage.getItem('nf70.'+k))}catch{return null}}
 export function save(k,v){try{localStorage.setItem('nf70.'+k,JSON.stringify(v));return true}catch{return false}}
 export const slot=id=>id==='classic'?'record':'record.'+id
+export const campusSlot=id=>'campus.'+id
 
 // All stage challenges are evaluated with the same rules, local clock in Chengdu time.
 // No account, name, clock data, telemetry or scores are uploaded.
@@ -112,7 +113,7 @@ export function areaAt(p){
 
 export function report(f,skin){
  const rec={skin,camTilt:f.camTilt,course:f.course.id,date:stampDate(),medal:medalOf(f.course,f.score)}
- for(const k of ['score','passed','precise','secrets','stunts','crashes','maxCombo','trail','marks','weather','acro','peak','distance','bestStreak','missed','bridgeCount','resets','lap','lowTime','skimTime','inverted','splits','cleanLap'])rec[k]=f[k]
+ for(const k of ['score','passed','precise','secrets','stunts','crashes','maxCombo','trail','marks','weather','acro','stable','peak','distance','bestStreak','missed','bridgeCount','resets','lap','lowTime','skimTime','inverted','splits','cleanLap'])rec[k]=f[k]
  return rec
 }
 const validInt=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
@@ -152,7 +153,7 @@ export function hydrated(rec,id){
  const splits=Array.isArray(rec.splits)?rec.splits.filter(v=>dictionary(v)&&course.splits.includes(v.index)&&Number.isFinite(v.time)&&v.time>0&&v.time<70.001&&validInt(v.score,rec.score)).slice(0,course.splits.length).map(({index,time,score})=>({index,time,score})):[]
  const word=(s,fallback)=>typeof s==='string'&&/^[a-z0-9]{1,24}$/.test(s)?s:fallback
  const safe={...candidate,splits,camTilt:validInt(rec.camTilt,50)?rec.camTilt:10,course:course.id,medal:medalOf(course,rec.score),weather:validWeather(rec.weather),
-    skin:word(rec.skin,'classic'),stream:word(rec.stream,'stock'),date:validDate(rec.date),acro:rec.acro===true,cleanLap:rec.cleanLap===true,
+    skin:word(rec.skin,'classic'),stream:word(rec.stream,'stock'),date:validDate(rec.date),acro:rec.acro===true,stable:rec.acro!==true&&rec.stable===true,cleanLap:rec.cleanLap===true,
     peak:Number.isFinite(rec.peak)&&rec.peak>=0&&rec.peak<=79?rec.peak:Math.max(...rec.trail.map(s=>s[8]*.1))}
  for(const k of ['distance','lowTime','skimTime'])if(Number.isFinite(rec[k])&&rec[k]>=0&&rec[k]<=5600)safe[k]=rec[k]
  for(const k of ['passed','precise','secrets','stunts','crashes','maxCombo','missed','bridgeCount','inverted','resets','lap'])safe[k]=natural(rec[k],10000)

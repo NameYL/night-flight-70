@@ -108,7 +108,7 @@ try{
        nf.duo.pair.forEach((f,j)=>{
           const v=pilot(f,j?'purple':'main')
           const pad=controllers[j]
-          pad.axes=[v.side,-v.lift,v.turn,-v.forward].map(v=>v===0?0:Math.sign(v)*(.14+Math.abs(v)*.86))
+          pad.axes=(f.stable?[v.turn,-v.lift,v.side,-v.forward]:[v.side,-v.lift,v.turn,-v.forward]).map(v=>v===0?0:Math.sign(v)*(.14+Math.abs(v)*.86))
           pad.buttons[7].pressed=v.boost;pad.buttons[7].value=+v.boost
        })
     }

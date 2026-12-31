@@ -6,12 +6,12 @@ const idleStick=[0,0]
 export const defaults={
  forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',west:'KeyQ',east:'KeyE',up:'Space',down:'KeyC',
  boost:'ShiftLeft',roll:'KeyR',respawn:'KeyF',view:'KeyV',photo:'KeyP',restart:'KeyT',hud:'KeyH',
- flip:'KeyX',rewind:'Backspace',slower:'KeyZ',radar:'KeyB',travel:'KeyM',demo:'KeyY',cruise:'KeyL'
+ flip:'KeyX',rewind:'Backspace',slower:'KeyZ',radar:'KeyB',travel:'KeyM',demo:'KeyY',cruise:'KeyL',gear:'KeyN',gimbal:'KeyI'
 }
 export const labels={
  forward:'前进 / 低头',back:'刹车 / 抬头',left:'左转 / 左滚',right:'右转 / 右滚',west:'左移 / 左偏航',east:'右移 / 右偏航',
  up:'升高 / 加油',down:'降低 / 减油',boost:'超频',roll:'街机翻滚',flip:'街机筋斗',respawn:'回到航线',view:'切换视角',photo:'摄影模式',
- restart:'重新挑战',hud:'隐藏仪表',radar:'导航图',travel:'自由飞行选景',rewind:'练习回溯 3 秒',slower:'练习减速',demo:'示范 / 接管',cruise:'街机定速'
+ restart:'重新挑战',hud:'隐藏仪表',radar:'导航图',travel:'自由飞行选景',rewind:'练习回溯 3 秒',slower:'练习减速',demo:'示范 / 接管',cruise:'定速飞行',gear:'美国手速度档',gimbal:'云台俯拍 / 回正'
 }
 export const short=code=>({ShiftLeft:'L Shift',ShiftRight:'R Shift',ControlLeft:'L Ctrl',ControlRight:'R Ctrl',Space:'空格',Backspace:'退格',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[code]||code.replace(/Key|Digit/,''))
 
@@ -33,12 +33,12 @@ export function mergeKeys(saved){
 }
 
 const quick=new Set(['roll','restart','respawn','view','photo','hud'])
-const inFlight=new Set(['flip','rewind','slower','radar','travel','demo','cruise'])
-const homeKeys={KeyG:'hangar',KeyM:'courses',KeyJ:'career',KeyU:'make-list'}
+const inFlight=new Set(['flip','rewind','slower','radar','travel','demo','cruise','gear','gimbal'])
+const homeKeys={KeyK:'atlas-open',KeyG:'hangar',KeyM:'courses',KeyJ:'career',KeyU:'make-list'}
 const replayKeys={KeyE:'movie-open',Space:'playPause',KeyV:'shot',KeyP:'photo',ArrowLeft:'seekBack',ArrowRight:'seekNext',Enter:'skip'}
 const padActions={
- menu:{2:'courses',3:'hangar',4:'weather',5:'control',8:'record',9:'settings',10:'mute',14:'career',15:'travel'},
- play:{0:'respawn',2:'roll',3:'view',4:'photo',5:'flip',8:'hud',10:'cruise',12:'radar',13:'travel',14:'rewind',15:'slower'},
+ menu:{2:'courses',3:'hangar',4:'weather',5:'control',8:'record',9:'settings',10:'mute',11:'atlas-open',14:'career',15:'travel'},
+ play:{11:'gear',0:'respawn',2:'roll',3:'view',4:'photo',5:'flip',8:'hud',10:'cruise',12:'radar',13:'travel',14:'rewind',15:'slower'},
  replay:{0:'skip',8:'movie-open',2:'playPause',3:'shot',4:'speedReplay',5:'photo',12:'fullReplay',13:'speedReplay',14:'seekBack',15:'seekNext'},
  photo:{0:'snap',2:'film',3:'grid',4:'hideDrone',5:'resetLens'},
  hangar:{0:'equip',2:'fx',8:'streams'}
@@ -98,7 +98,7 @@ export class Controls{
    this.bindPointers()
  }
  reset(){
-   this.held.clear();this.mx=this.my=0;this.mouse=null
+   this.held.clear();this.mx=this.my=0;this.mouse=null;this.padLens=false
    this.nitro=false;this.boostId=null;this.touches={};this.owners={}
    this.fingers.clear()
    for(const stick of this.sticks)stick.firstElementChild.style.transform=''
@@ -159,6 +159,7 @@ export class Controls{
      if(code==='KeyP')g.action('cupPicture')
      break
     case 'hangar':ui.hangar.key(code);break
+    case 'atlas':g.atlas.key(code);break
     case 'travel':case 'courses':g.desk.key(code);break
     case 'menu':
      if(homeKeys[code])g.action(homeKeys[code])
@@ -197,7 +198,8 @@ export class Controls{
      if(g.mode==='photo'&&this.fingers.size<2){
        this.fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
      }else if(g.mode==='play'&&!this.mouse){
-       this.mouse={x:e.clientX,y:e.clientY,id:e.pointerId}
+       this.mouse={x:e.clientX,y:e.clientY,id:e.pointerId,
+         view:e.pointerType==='touch'&&g.flight.stable&&!g.third,pitch:g.flight.gimbal}
      }else return
      e.target.setPointerCapture(e.pointerId)
    },true)
@@ -216,7 +218,10 @@ export class Controls{
      }else if(m?.id===e.pointerId&&g.mode==='play'){
        this.use(device(e))
        this.mx=clamp((e.clientX-m.x)/126*g.settings.sensitivity)
-       this.my=clamp((m.y-e.clientY)/126*g.settings.sensitivity)
+       if(m.view){
+         g.flight.gimbal=limit(m.pitch+(m.y-e.clientY)*.0063,-Math.PI/2,.57)
+         this.mx=0  // Swiping the gimbal must never redirect the aircraft.
+       }else this.my=clamp((m.y-e.clientY)/126*g.settings.sensitivity)
      }
    })
    const release=e=>{
@@ -226,7 +231,11 @@ export class Controls{
    for(const name of ['pointerup','pointercancel','lostpointercapture'])addEventListener(name,release)
    addEventListener('wheel',e=>{
      if(g.mode==='photo'){this.use('mouse');this.zoom(Math.exp(e.deltaY*.002))}
+     else if(g.mode==='play'&&g.flight.stable&&!g.third&&!g.duo.active)g.flight.gimbal=limit(g.flight.gimbal-e.deltaY*(e.deltaMode ? .047 : .0021),-Math.PI/2,.57)
    },{passive:true})
+   addEventListener('dblclick',e=>{
+     if(g.mode==='play'&&g.flight.stable&&!g.third&&e.target.closest('#view,#touch')&&!e.target.closest('button,.stick'))g.flight.gimbal=0
+   })
    for(const el of this.sticks){
      const stick=el.dataset.stick
      const move=e=>{
@@ -234,8 +243,12 @@ export class Controls{
        this.use(device(e))
        const r=el.getBoundingClientRect()
        const x=clamp((e.clientX-r.left-r.width/2)/r.width*2.5),y=clamp((r.top+r.height/2-e.clientY)/r.height*2.5)
-       el.firstElementChild.style.transform='translate('+x*72+'%,'+(-y*72)+'%)'
-       this.touches[stick]=[x,y]
+       const stable=g.flight.stable,rad=stable?Math.max(1,Math.hypot(x,y)):1
+       // A straight thumb movement should not feed small accidental yaw.
+       const xx=stable&&Math.abs(x)<.14*Math.abs(y)?0:x
+       const yy=stable&&Math.abs(y)<.14*Math.abs(x)?0:y
+       el.firstElementChild.style.transform='translate('+xx/rad*72+'%,'+(-yy/rad*72)+'%)'
+       this.touches[stick]=[xx,yy]
      }
      el.onpointerdown=e=>{
        if(this.owners[stick]!=null)return
@@ -349,6 +362,11 @@ export class Controls{
      return
    }
    if(mode==='workshop'){g.workshop.controller(i);return}
+   if(mode==='atlas'){
+     const code=({0:'Enter',2:'Space',3:'KeyR',4:'KeyW',5:'KeyC',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'})[i]
+     if(code)g.atlas.key(code)
+     return
+   }
    if(mode==='travel'||mode==='courses'){
      if(deskKeys[i])g.desk.key(deskKeys[i])
      return
@@ -366,6 +384,7 @@ export class Controls{
      }
      if(i===3)h.center()
    }
+   if(mode==='play'&&i===11&&this.padLens){g.action('gimbal');return}
    const action=mode==='play'&&g.flight.practice&&i===13?'demo':padActions[mode]?.[i]
    if(action)g.action(action)
  }
@@ -394,7 +413,7 @@ export class Controls{
        g.pause();g.ui.toast('手柄断开　·　已自动暂停')
      }
    }
-   this.pad=pad
+   this.pad=pad;this.padLens=false
    if(!pad)return
    const dialog=g.ui.dialog,navigation=dialog||!['play','count'].includes(mode)
    const mapping=this.radio.profile
@@ -402,6 +421,8 @@ export class Controls{
      if(['play','count'].includes(mode)&&Math.max(Math.abs(x),Math.abs(y),Math.abs(rx),Math.abs(ry))>.04)this.use('pad')
      this.lastPad={};return
    }
+   this.padLens=!navigation&&mode==='play'&&g.flight.stable&&!g.third&&pad.mapping==='standard'&&trigger(pad,6)>.38
+   if(this.padLens)g.flight.gimbal=limit(g.flight.gimbal-ry*dt*1.41,-Math.PI/2,.57)
    const tx=trigger(pad,7)-trigger(pad,6)
    // A deep flight expo shouldn't force a full deflection to browse menus.
    const stickNav=dialog!=='radio'&&pad.mapping==='standard'&&!mapping.linear
@@ -492,6 +513,18 @@ export class Controls{
    const [lx,ly]=this.touches[s.leftHand?'right':'left']||idleStick,[rx,ry]=this.touches[s.leftHand?'left':'right']||idleStick
    const thumb=v=>Math.abs(v)<.075?0:curve(Math.sign(v)*(Math.abs(v)-.075)/.925,expo)
    const acro=g.flight.acro
+   if(g.flight.stable&&!acro){
+     // Mode 2: left stick turns the aircraft and changes altitude, right
+     // stick translates in a level frame. Mouse drag acts as a left stick.
+     const stick=v=>curve(thumb(v),.25)
+     return {
+       forward:clamp(key('forward','ArrowUp')-key('back','ArrowDown')+stick(ry)-(this.padLens?0:v)),
+       side:clamp(key('right','ArrowRight')-key('left','ArrowLeft')+stick(rx)+(this.padLens?0:u)),
+       lift:clamp(key('up')-key('down')+stick(ly)-y+this.my),
+       turn:clamp(key('east')-key('west')+stick(lx)+x+this.mx),
+       boost:!!(key('boost')||pad&&this.radio.profile.switches&&pressed(pad,7)||this.nitro)
+     }
+   }
    const lift=pad&&acro&&this.radio.profile.linear?rawThrottle(-mapped[1],9.81*g.flight.mass):-y
    return {forward:clamp(key('forward','ArrowUp')-key('back','ArrowDown')+thumb(ry)-v+(acro?this.my:0)),
      turn:clamp(key('right','ArrowRight')-key('left','ArrowLeft')+this.mx+thumb(rx)+u),

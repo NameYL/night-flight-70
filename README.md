@@ -1,8 +1,14 @@
 # 夜航 70　NIGHT FLIGHT 70
 
-**v2.0.0**　成都夜景 · 3D FPV 穿越机 · 单人竞速与本地双人分屏
+**v2.1.0**　成都夜景与交大四校区 · 3D FPV 穿越机 · 单人竞速、双人分屏与局域网联飞
 
-[**在线起飞**](https://nameyl.github.io/night-flight-70/)　·　[**下载 macOS 版**](https://github.com/NameYL/night-flight-70/releases/download/v2.0.0/NightFlight70-macOS.zip)　·　[**下载 Windows 版**](https://github.com/NameYL/night-flight-70/releases/download/v2.0.0/NightFlight70-Windows.zip)　·　[源码](src/)　·　[技术说明](技术说明.md)　·　[性能与验收报告](性能与验收报告.md)
+[**在线起飞**](https://nameyl.github.io/night-flight-70/)　·　[**下载 macOS 版**](https://github.com/NameYL/night-flight-70/releases/download/v2.1.0/NightFlight70-macOS.zip)　·　[**下载 Windows 版**](https://github.com/NameYL/night-flight-70/releases/download/v2.1.0/NightFlight70-Windows.zip)　·　[源码](src/)　·　[技术说明](技术说明.md)　·　[性能与验收报告](性能与验收报告.md)
+
+[**从犀浦六食堂起飞**](https://nameyl.github.io/night-flight-70/#campus/xipu/6)　·　[**交大航线图册**](https://nameyl.github.io/night-flight-70/album/)　·　[美国手操作指南](本地试玩说明.md)　·　[局域网联飞](联机设计.md)
+
+![犀浦六食堂实机取景](docs/album/photos/xipu-center.webp)
+
+主菜单点「交大航线」或按 **K**，可从犀浦、峨眉、东部和唐山铁道学院的 24 个地点自由起飞。每张校园图也能独立竞速、导入好友幽灵、回看个人最佳。场景按真实地标进行艺术重构，建筑比例和间隙为飞行做了调整。
 
 贴着锦江加速，从安顺廊桥左侧的紫环穿过去。出桥后压低高度，留一点能量给最后十秒。每局 **70 秒，得分高者胜**，飞完一圈还能继续。想慢慢看成都，就切到不限时的自由飞行，和西岭线的列车并肩出站。
 
@@ -31,6 +37,12 @@
 **换设备或更新离线包前**，请先在主菜单按 **J**，进入「飞行档案 → 存档」导出备份。网页与本地文件、不同浏览器间不会自动同步。移动 HTML、使用隐私模式或清理站点数据都可能让原纪录不可见。
 
 ## 第一趟飞行
+
+默认的**美国手**模式松杆会制动悬停。手机左杆升降和转头，右杆前后和横移。键盘用 **WASD** 移动、**Q / E** 转头、**空格 / C** 升降、**N** 换档、**F** 复位。手柄的两个摇杆与手机布局相同。想体验室内穿越，选「犀浦 → 六食堂 → 自由飞行」，切到柔和档，保持起飞朝向，推动右杆直飞至八教外。
+
+多人实时联飞需要其中一台电脑从桌面包开房。单人、校园竞速、离线缓存与好友幽灵均可直接在网页版使用。
+
+### 街机与专业飞行
 
 1. 点 **飞行教学** 进入飞行学院。先飞「荷灯初航」，穿过三个金环，再超频和翻滚。第二课「左岸捷径」带你从左侧连续穿过两个紫环，以超过 83 km/h 的速度入桥。第三课「云上翻滚」在 220 米高空练 Acro。三课都能单独进入，首次完成每课得 60 XP。
 2. 回主菜单，选 **锦江夜航 · 晴夜 · 街机模式**，开始「70 秒竞速」。三秒倒数时可以提前按住 W。瞄准**金环**，用后面的**蓝环**预判转向。**紫环**和同序主环二选一，部分连续岔路会锁定已选路线。
@@ -61,6 +73,7 @@
 
 | 默认布局 | 左杆上下 / 左右 | 右杆上下 / 左右 |
 | --- | --- | --- |
+| 美国手 · 默认 | 升降 / 转头 | 前后 / 横移 |
 | 街机 | 升降 / 平移 | 前进与刹车 / 转向 |
 | Acro · Mode 2 | 油门 / 偏航 | 俯仰 / 横滚 |
 
@@ -156,4 +169,4 @@ npm test
 npm run build
 ```
 
-构建生成 `game/NightFlight70.html` 和 `docs/index.html`，两者使用相同的游戏内容。更多资料见[技术说明](技术说明.md)、[性能与验收报告](性能与验收报告.md)、[自动化脚本](qa/)和 [Three.js 许可](game/THREE-LICENSE.txt)。下载完整源码后可打开 [1.x 实机影集](reports/index.html)，拖动分隔线查看最初五轮改动，另可回看 [1.1 机库](reports/skin-panda.jpg)。
+普通构建生成 `game/NightFlight70.html`。执行 `npm run build:pages` 同步生成 `docs/index.html`、离线缓存与图册入口。桌面压缩包在 [Releases](https://github.com/NameYL/night-flight-70/releases/latest) 下载。详见[校园开发和打包](校园地图开发说明.md)。更多资料见[技术说明](技术说明.md)、[性能与验收报告](性能与验收报告.md)、[自动化脚本](qa/)和 [Three.js 许可](game/THREE-LICENSE.txt)。下载完整源码后可打开 [1.x 实机影集](reports/index.html)，拖动分隔线查看最初五轮改动，另可回看 [1.1 机库](reports/skin-panda.jpg)。

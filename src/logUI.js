@@ -2,7 +2,7 @@ import {transferPanel} from './archive.js'
 import {challengeTabs} from './club.js'
 import {icon} from './icons.js'
 import {courseById,courses} from './courses.js'
-import {sceneTile} from './desk.js'
+import {sceneTile,routePlot} from './desk.js'
 import {medalOf,medalColors,medalNames,pad,names,rating,dailyFlight,places,badges} from './pilots.js'
 import {formats} from './flight.js'
 import {skinById} from './skins.js'
@@ -15,8 +15,8 @@ const line=(label,num)=>'<div class="value"><b>'+num+'</b><span>'+label+'</span>
 const values=list=>'<div class="values">'+list.map(([a,b])=>line(a,b)).join('')+'</div>'
 const notice=(text,icon='check')=>'<div class="noteBar">'+ico(icon)+text+'</div>'
 const miniBar=(a,b)=>'<div class="thinBar"><i style="width:'+Math.round(Math.min(1,a/b)*100)+'%"></i></div>'
-const tag=(c,weather,acro)=>c.name+'　·　'+names[weather]+'　·　'+(acro?'专业 Acro':'街机')
-const stageBanner=(c,sub,heading=c.name)=>'<div class="banner">'+sceneTile(courses.indexOf(c))+'<div><small>'+sub+'</small><b>'+heading+'</b></div></div>'
+const tag=(c,weather,acro,stable)=>c.name+'　·　'+names[weather]+'　·　'+(acro?'专业 Acro':stable?'美国手':'街机')
+const stageBanner=(c,sub,heading=c.name)=>'<div class="banner">'+(c.campus?'<div class="courseSketch">'+routePlot(c)+'</div>':sceneTile(courses.indexOf(c)))+'<div><small>'+sub+'</small><b>'+heading+'</b></div></div>'
 const seconds=t=>Math.floor(t)+'.'+pad(Math.floor(t*100)%100)
 const points=n=>(n>=0?'+':'')+n
 export class Journal{
@@ -25,7 +25,7 @@ export class Journal{
    const today=d?.date===q.date?d:null
    const c=q.course,done=today?.complete
    this.modal('daily','挑战中心','DAILY　/　'+q.date,challengeTabs('daily')+
-     stageBanner(c,'街机模式　·　'+names[q.weather]+'　·　70 秒')+
+     stageBanner(c,(g.settings.stable?'美国手':'街机模式')+'　·　'+names[q.weather]+'　·　70 秒')+
      '<div class="dailyGoal"><b>'+q.goal+'</b><strong>'+(done?'已完成':(today?.progress||0)+' / '+q.amount)+'</strong></div>'+
      miniBar(today?.progress||0,q.amount)+
      '<p>今天最好的单局成绩　<b>'+pad(today?.score||0,6)+'</b><br>每晚零点按成都时间更新。首次达标获得 120 XP，可重复挑战。'+(q.metric==='inverted'?'<br>在光环前提前翻滚，机腹朝上时穿环。':'')+'</p>'+
@@ -64,18 +64,26 @@ export class Journal{
  invite(rec){
    const c=courseById(rec.course)
    const typ=rec.trail?'好友幽灵':'好友挑战'
-   this.modal('invite',typ,'RIVAL　/　70 S',stageBanner(c,tag(c,rec.weather,rec.acro).split('　·　').slice(1).join('　·　'))+
+   this.modal('invite',typ,'RIVAL　/　70 S',stageBanner(c,tag(c,rec.weather,rec.acro,rec.stable).split('　·　').slice(1).join('　·　'))+
      '<strong class="goalScore">'+pad(rec.score,6)+'</strong>'+
      '<p>用相同条件挑战这次成绩。'+(rec.trail?'导入的飞行只用于回放和同场对照，不会改写你的个人纪录。':'链接只包含目标分数和飞行条件。')+'</p>'+
      '<div class="btns">'+btn('duel','挑战 '+typ,'cta')+(rec.trail?btn('guestReplay','观看回放'):btn('back','稍后再说'))+'</div>')
  }
  share(fallback){
    const r=this.g.display,c=courseById(r.course)
+   if(c.campus){
+     this.modal('share','分享交大航线','LOCAL FLIGHT　/　70 S',
+       stageBanner(c,tag(c,r.weather,r.acro,r.stable),pad(r.score,6)+' 分')+
+       '<div class="stack">'+btn('exportGhost',ico('save')+'导出好友航迹 · .nf70','cta')+
+       (this.g.clipRoom.supported?btn('movie-share',ico('video')+'导出飞行视频'):'')+'</div>'+
+       '<p>把单次航迹发给使用同版本的好友。对方从「飞行档案」载入即可回放或挑战，不需要同时在线。</p>')
+     return
+   }
    this.modal('share','分享这次飞行','FLIGHT CARD',stageBanner(c,c.name+'　·　'+names[r.weather],pad(r.score,6)+' 分')+
      '<div class="stack">'+btn('poster',ico('camera')+'生成成绩海报','cta')+
-     (this.g.clipRoom.supported&&r.trail?.length?btn('movie-share',ico('video')+'导出飞行视频'):'')+btn('copyLink',ico('link')+'复制挑战链接')+btn('exportGhost',ico('save')+'导出幽灵航迹')+'</div>'+
+     (this.g.clipRoom.supported&&r.trail?.length?btn('movie-share',ico('video')+'导出飞行视频'):'')+(r.stable?'':btn('copyLink',ico('link')+'复制挑战链接'))+btn('exportGhost',ico('save')+'导出幽灵航迹')+'</div>'+
      (fallback?'<textarea id="shareText" readonly aria-label="复制挑战链接"></textarea>':'')+
-     '<p>链接带有赛道、天气、模式与目标分数。好友可以从飞行档案载入你发给他的 .nf70 文件，和你的幽灵一起飞。</p>')
+     '<p>'+(r.stable?'美国手飞行可导出 .nf70 文件，发给使用同版本的好友。':'链接带有赛道、天气、模式与目标分数。')+'好友可在飞行档案载入 .nf70 文件，和你的幽灵一起飞。</p>')
    if(fallback){$('shareText').value=fallback;$('shareText').select()}
  }
  poster(blob){
@@ -95,7 +103,7 @@ export class Journal{
    const c=result&&g.flight.course.custom?g.flight.course:courseById(rec.course),m=medalOf(c,rec.score)
    const reward=result?g.reward:null,previous=reward?.prior
    const title=c.custom?(g.newBest?'工坊航线新纪录':'工坊挑战完成'):result?(g.newBest?'刷新个人最佳':'挑战完成'):'个人最佳'
-   const description=tag(c,rec.weather,rec.acro).replaceAll('　·　',' · ')+' · '+skinById(rec.skin).name
+   const description=tag(c,rec.weather,rec.acro,rec.stable).replaceAll('　·　',' · ')+' · '+skinById(rec.skin).name
    const summary='<div class="flightSummary"><div><strong id="resultValue">'+pad(rec.score,6)+'</strong><small>'+description+'</small></div>'+
      '<div class="winner" style="color:'+medalColors[m]+'">'+ico('medal')+'<b>'+medalNames[m]+'</b></div></div>'
    let achievement=''
@@ -138,11 +146,11 @@ export class Journal{
        '<div><span>'+formats[type]+'</span>'+miniBar(n,rec.score)+'<b>'+n+'</b></div>').join('')+'</div>'
      if(!rec.marks.length)body='<p>穿过前方的黄色光环开始得分。精准命中内圈可以获得更高分数。</p>'
    }
-   const actions=reward?.cup?btn(reward.cup.final?'cup-table':'cup-go',reward.cup.final?'赛季结算':'下一站','cta')+btn('replay','全程回放')+btn(reward.cup.final?'menu':'cup-table',reward.cup.final?'主菜单':'积分榜'):c.custom?btn('restart','再飞一次','cta')+btn('replay','全程回放')+btn('make-resume','回工坊'):result?btn('restart','再飞一次','cta')+btn('replay','全程回放')+btn('menu','主菜单'):
+   const actions=c.campus?btn('restart','再飞一次','cta')+btn('replay','全程回放')+btn('atlas-open','交大航线'):reward?.cup?btn(reward.cup.final?'cup-table':'cup-go',reward.cup.final?'赛季结算':'下一站','cta')+btn('replay','全程回放')+btn(reward.cup.final?'menu':'cup-table',reward.cup.final?'主菜单':'积分榜'):c.custom?btn('restart','再飞一次','cta')+btn('replay','全程回放')+btn('make-resume','回工坊'):result?btn('restart','再飞一次','cta')+btn('replay','全程回放')+btn('menu','主菜单'):
      btn('ghostRace','挑战幽灵','cta')+btn('bestReplay','全程回放')+btn('importGhost','载入幽灵')
    this.modal(result?'result':'record',title,result?'FLIGHT REPORT':'PERSONAL BEST',
      '<div class="sheetMain">'+summary+achievement+'</div><div class="sheetData">'+tabs('stats-',{summary:'本局数据',detail:'飞行分析',points:'得分构成'},tab)+body+'</div>'+
-     '<div class="btns resultBtns">'+actions+btn(c.custom?'make-link':'share',ico('link')+'分享')+'</div>',!result)
+     '<div class="btns resultBtns">' +actions+btn(c.custom?'make-link':'share',ico(c.campus?'save':'link')+'分享')+'</div>',!result)
    if(tab==='summary')this.map(rec.trail)
  }
  map(trail){

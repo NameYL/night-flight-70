@@ -51,4 +51,4 @@
      event.respondWith(caches.match(req.url,{cacheName}).then(hit=>hit||fetch(req)))
    }
  })
-})('302f0b4f5ce6c4939902',{"index.html":"sha256-Qj+DdqKfReouW5F4k6GzJnqDn2D1jjHIiJagpZNeY4w=","manifest.webmanifest":"sha256-89/TWbMOUHAvcZOhI67KBbQ9qheZD9JELQ3xmcy0wkg=","nf70-192.png":"sha256-i+DZqyCJeotu7wCkPIZdvmxle3ruWc8C2hhbMC6Q0HM=","nf70-512.png":"sha256-N4D5o3Y2RPmsFCQwxMIEWZ4nuhjjHr0cWFs1ByaqWK8=","apple-touch-icon.png":"sha256-6p0xT9l7FprrVrr/oZhjb0nmu/PEESpV0sDbK5UFhPk=","nf70-maskable.png":"sha256-SS7bpaaaItJsaXVbcvjhcpeHwcU8oK624jVqzCFTWJw="})
+})('2636d6dd702ead8bd566',{"index.html":"sha256-+MV0ECsrgNSMPt6wa/4xIBsbNC4CfLyZvX9uC3sQ2jw=","manifest.webmanifest":"sha256-89/TWbMOUHAvcZOhI67KBbQ9qheZD9JELQ3xmcy0wkg=","nf70-192.png":"sha256-i+DZqyCJeotu7wCkPIZdvmxle3ruWc8C2hhbMC6Q0HM=","nf70-512.png":"sha256-N4D5o3Y2RPmsFCQwxMIEWZ4nuhjjHr0cWFs1ByaqWK8=","apple-touch-icon.png":"sha256-6p0xT9l7FprrVrr/oZhjb0nmu/PEESpV0sDbK5UFhPk=","nf70-maskable.png":"sha256-SS7bpaaaItJsaXVbcvjhcpeHwcU8oK624jVqzCFTWJw="})

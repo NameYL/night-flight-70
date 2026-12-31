@@ -13,6 +13,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Fetch release for the checked out version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'v' + (Get-Content package.json -Raw | ConvertFrom-Json).version
+          gh release download $tag --pattern 'NightFlight70-Windows.zip' --pattern 'SHA256SUMS.txt'
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          $hash = (Get-FileHash 'NightFlight70-Windows.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if (-not ((Get-Content SHA256SUMS.txt) -contains "$hash  NightFlight70-Windows.zip")) { throw 'ZIP checksum mismatch' }
       - name: Extract the distribution in a path with spaces and Chinese characters
         shell: pwsh
         run: |
@@ -27,4 +37,6 @@ jobs:
       - name: Install locked browser test tooling
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Launch Edge offline and fly from the extracted archive
-        run: node qa/portable.mjs
+        env:
+          NF_PORTABLE_ROOT: .tools/夜航 70
+        run: node qa/portable.mjs --windows

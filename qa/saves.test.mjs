@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import {Logbook,cleanBook,hydrated} from '../src/pilots.js'
 import {Rivals} from '../src/rivals.js'
 import {CityGrid} from '../src/flight.js'
-import {courses} from '../src/courses.js'
+import {courses,campuses} from '../src/courses.js'
+import {Flight,STEP} from '../src/flight.js'
+import {tutor} from '../src/rivals.js'
+import {report} from '../src/pilots.js'
 const disk=new Map()
 Object.defineProperty(globalThis,'localStorage',{value:{getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v)},configurable:true})
 const rival=new Rivals(new CityGrid())
@@ -63,6 +66,37 @@ test('Career import merges higher scores, workshop files, stamps, unlocks and co
  assert.ok(applyArchive(b,src))
  assert.equal(makeArchive(b),current)
  assert.equal(new Logbook().book.xp,a.log.book.xp)
+})
+test('All eight PBs survive a local round trip without awarding city trophies for campus flights',()=>{
+ disk.clear()
+ const atlas=()=>({records:{},best(c){return this.records[c.id]}})
+ const g={...fixture(),atlas:atlas()}
+ for(const c of campuses){
+   const f=new Flight(new CityGrid(),undefined,c.id)
+   f.stable=true
+   for(let step=0;step<8400;step++)f.step(STEP,tutor(f))
+   g.atlas.records[c.id]=report(f,'classic')
+ }
+ for(const c of courses)g.log.complete(rival.run(c,'clear','carp'))
+ const payload=makeArchive(g)
+ assert.ok(payload.length<profileLimit)
+ const backup=parseArchive(payload)
+ assert.equal(Object.keys(backup.records).length,8)
+ const broken=JSON.parse(payload)
+ broken.records.emei.course='sky'
+ assert.throws(()=>parseArchive(JSON.stringify(broken)))
+ disk.clear()
+ const game={...fixture(),atlas:atlas()}
+ assert.ok(applyArchive(game,backup))
+ for(const c of campuses){
+   const item=JSON.parse(disk.get('nf70.campus.'+c.id))
+   assert.equal(game.atlas.records[c.id].score,item.score)
+   assert.ok(item.stable&&item.trail.length===1400)
+   assert.equal(game.log.records[c.id],undefined)
+   assert.equal(game.log.book.medals[c.id],undefined)
+ }
+ assert.equal(game.log.book.races,4)
+ assert.equal(Object.keys(parseArchive(makeArchive(game)).records).length,8)
 })
 test('Unknown archives, damaged trajectories and malformed user routes are refused before writing',()=>{
  disk.clear()

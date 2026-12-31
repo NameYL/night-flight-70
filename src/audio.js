@@ -1,4 +1,5 @@
 import {tracks,divisions,prepareInstruments,scores} from './score.js'
+import {CampusSound} from './campusSound.js'
 export {tracks}
 
 // "Jinjiang / After Image" — original 40-bar score, 137 1/7 BPM.
@@ -99,6 +100,7 @@ export class Sound {
     prepareInstruments(this)
     this.running=true
     this.startScore()
+    this.sites=new CampusSound(this)
     this.buildAir()
     this.buildRoom(mix)
     this.setVolume(this.master,this.music)
@@ -323,7 +325,7 @@ export class Sound {
     if(sprint&&n===0)this.burst(t,1.68,.086,440,5400,.1,this.pulse,1.3,1.27);
   }
 
-  update(dt,state){
+  update(dt,state,camera){
     const c=this.ctx
     if(!c||!this.running||c.state!=='running'||!this.master)return
     const {throttle=0,boost=false,speed=0,combo=0,left=Infinity,mode='menu',
@@ -363,6 +365,7 @@ export class Sound {
     // Keep filter updates independent of display refresh rate.
     if(!changed&&t-this.lastTick<(this.economy?1/23:1/43))return
     this.lastTick=t
+    const inside=this.sites.update(state.campus,camera,play)
     const cutoff=quiet?750:mode==='count'?1180:play?3550+this.heat*9400:3650
     smooth(this.scoreFilter.frequency,Math.min(c.sampleRate*.46,cutoff),t,.115)
     const level=play?(replay?.57:.82):mode==='count'?.38:mode==='hangar'&&boost?.34:0
@@ -371,11 +374,21 @@ export class Sound {
     smooth(this.city.gain,hold?0:quiet?.12:play?.67-.35*alt:.75,t,quiet?.05:.28)
     const train=state.rail
     if(train){
-      smooth(this.rail.g.gain,train.volume*(.07+.3*train.run),t,.105)
+      const exhaust=train.steam?.69+.26*Math.sin(21*t)+.12*Math.sin(42*t):1
+      smooth(this.rail.g.gain,train.volume*(.07+.3*train.run)*exhaust,t,train.steam?.025:.105)
+      // A soft multi-chime steam whistle as the engine comes into earshot.
+      if(train.steam&&play&&train.volume>.18&&!this.heardWhistle&&t>=(this.nextWhistle||0)){
+        this.heardWhistle=true;this.nextWhistle=t+9
+        for(const [hz,gain] of [[313,.056],[386,.045],[466,.028],[632,.012]]){
+          this.tone(t+.003,hz,1.5,gain,'triangle',this.city,train.pan,hz*.965,.16,this.sfxFeed)
+          this.tone(t+1.1,hz*.99,.56,gain*.54,'triangle',this.city,train.pan,hz*.98,.085,this.sfxFeed)
+        }
+      }
+      if(!train.steam||train.volume<.045)this.heardWhistle=false
       smooth(this.rail.p.pan,train.pan,t,.08)
       smooth(this.rail.filter.frequency,236+train.run*612,t,.13)
     }
-    smooth(this.rain.g.gain,rain*.043*(1-.65*under),t,.31)
+    smooth(this.rain.g.gain,rain*.043*(1-.65*under)*(1-.58*inside),t,.31)
     smooth(this.dd.p.pan,Math.sin(t*.42)*.7,t,.12)
     smooth(this.dd.filter.frequency,306+106*Math.sin(t*.45)+alt*190,t,.4)
     smooth(this.dd.g.gain,.16+.063*Math.sin(t*.38),t,.2)
@@ -389,7 +402,7 @@ export class Sound {
       const x=i%2===0?-1:1
       smooth(this.bells[i].frequency,rpm*(1+(i-1.5)*.014+x*.069*tilt+.005*Math.sin(i+t*11)),t,.041)
     }
-    smooth(this.wind.g.gain,.032+v*.48+(boost?.095:0)+.095*under,t,.11)
+    smooth(this.wind.g.gain,(.032+v*.48+(boost?.095:0)+.095*under)*(1-.36*inside),t,.11)
     smooth(this.wind.filter.frequency,190+v*515+alt*190,t,.083)
     smooth(this.air.g.gain,.016+v*.067+(boost?.053:0)+alt*.018,t,.078)
     smooth(this.air.filter.frequency,880+v*2280-under*555,t,.1)

@@ -40,7 +40,7 @@ export async function makePoster(g,rec){
  ink('CHENGDU     /     '+pad(courses.indexOf(c)+1),1012,94,24,gold,800,false,'right')
  ink(c.name+'    '+names[rec.weather],1012,139,29,white,750,false,'right')
  line(63,578,8,43,gold)
- ink((rec.acro?'专业 ACRO':'街机模式')+'    /    '+skinById(rec.skin).name,93,611,29,white,760)
+ ink((rec.acro?'专业 ACRO':rec.stable?'美国手':'街机模式')+'    /    '+skinById(rec.skin).name,93,611,29,white,760)
  ink(pad(rec.score,6),43,795,rec.score>=1000000?150:181,gold,900,true)
  ink(medalNames[rec.medal],1012,744,41,white,850,true,'right')
  ink('70 S    /    SCORE',1012,792,23,faint,750,false,'right')
@@ -51,7 +51,7 @@ export async function makePoster(g,rec){
  }
  line(62,1028,956,2,'#293953')
  ink('能在 70 秒里超过我吗？',59,1131,45,white,820)
- ink('扫码开飞　/　手机 · Windows · Mac',63,1194,28,cyan,680)
+ ink(rec.stable?'扫码起飞　/　美国手 · 手机与电脑':'扫码开飞　/　手机 · Windows · Mac',63,1194,28,cyan,680)
  ink('nameyl.github.io/night-flight-70/',63,1255,27,faint,570)
  const qr=new Image();qr.src=qrSource;await qr.decode()
  ctx.imageSmoothingEnabled=false

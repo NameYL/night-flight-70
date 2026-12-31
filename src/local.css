@@ -1,0 +1,61 @@
+.modeGuide{display:flex;gap:1.25em;justify-content:space-between;align-items:center;margin:1.05em 0 .65em;line-height:1.95;font-size:.93em;background:#79deff0d;border-left:2px solid #82e8f5;color:#d8f3ff;padding:.7em 1em}
+.modeGuide b{color:#8aeeff}
+#hud #gimbal{pointer-events:auto;touch-action:none;font-size:.93em;color:#aff4ff;letter-spacing:0;font-weight:650;margin-left:.39em;background:#0b172bd9;border-radius:.37em;border:1px solid #75dff85e;padding:.32em .55em;line-height:1.2}
+#hud #gimbal:active,#hud #gimbal:hover{background:#a6efff;color:#081d33}
+@media(any-pointer:coarse){
+ #hud.stabilized{--stickWidth:22.5vmin;--padGap:calc(var(--stickWidth) + 2.4vmin)}
+ #hud.stabilized #gimbal{height:26px;font-size:1.03em}
+ #hud.stabilized #touch .stick{width:var(--stickWidth);height:var(--stickWidth);border:1px solid #dbf6ff91;background:radial-gradient(circle,#7dd8ed16 0 37%,#07163185 40% 65%,#7ac8e639 68%,#192b4b9e 72%);box-shadow:inset 0 0 15px #02112a88,0 0 0 3px #07122d33}
+ #hud.stabilized .stick b{width:37%;height:37%;background:#d6f0ff70;box-shadow:inset 0 0 0 1px #d6f0ff9e,0 2px 8px #0003;z-index:2;pointer-events:none}
+ #hud.stabilized .stick:active b{background:#8feaffbf;box-shadow:inset 0 0 0 2px #b0f3ff,0 0 8px #83dcfb69}
+ #hud.stabilized .stick span{inset:0;transform:none;opacity:1;font-size:clamp(8px,2.42vmin,15px)}
+ .stabilized .stick em{font:inherit;position:absolute;transform:translate(-50%,-50%);color:#f0f8ff;letter-spacing:0;text-shadow:0 1px 4px #000,0 0 8px #031735}
+ .stabilized .stick em:nth-child(1){left:50%;top:16%}
+ .stabilized .stick em:nth-child(2){left:50%;top:84%}
+ .stabilized .stick em:nth-child(3){left:17%;top:50%}
+ .stabilized .stick em:nth-child(4){left:83%;top:50%}
+ #hud.stabilized:not(.thumbBoost) #touch :is(#nitro,[data-action=roll]){right:calc(var(--cutR) + var(--padGap))}
+ #hud.stabilized:not(.thumbBoost) #touch :is(#touchReset,#touchFlip){left:calc(var(--cutL) + var(--padGap))}
+}
+@media(max-aspect-ratio:1/1) and (any-pointer:coarse){#hud.stabilized{--stickWidth:25vmin}}
+@media(max-height:440px) and (any-pointer:coarse) and (min-aspect-ratio:145/100){
+ #hud.stabilized .bl .over{margin-top:.13em}
+ #hud.stabilized .bl #speed{font-size:3.2em}
+}
+#gear{pointer-events:auto;border:1px solid #91eeff70;border-radius:6px;background:#071427ba;color:#8eedff;font-weight:750;font-size:.93em;padding:.38em .76em;margin-bottom:.1em;min-height:26px;letter-spacing:.06em}
+#gear:active,#gear:hover{background:#9ef3ff;color:#121a24}
+.stick span{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);color:#deefff;font-size:clamp(8px,2.05vmin,14px);font-weight:700;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #000}
+.stick:active span{opacity:.34}
+@media(max-width:510px){.modeGuide{font-size:.84em;gap:.5em}.modeGuide b{display:none}}
+@media(any-pointer:coarse){#gear{min-height:26px;font-size:1em}#gear,#speedControl{touch-action:none}}
+/* The thumb holding forward must remain free to keep the stick down. */
+@media(any-pointer:coarse) {
+ #hud.thumbBoost #touch :is(#nitro,[data-action=roll]){right:auto;left:calc(var(--cutL) + var(--padGap))}
+ #hud.thumbBoost #touch :is(#touchReset,#touchFlip){left:auto;right:calc(var(--cutR) + var(--padGap))}
+}
+#localPorts{position:absolute;right:var(--px);top:calc(var(--py) + 3.7em);display:flex;gap:.7em;font-size:.93em}
+#localPorts button{gap:.57em;min-height:34px;padding:.78em 1.18em;background:#061529b3;border:1px solid #c1e8ff40;transform:skew(-8deg);border-radius:4px;font-weight:650;letter-spacing:.055em}
+#localPorts i{color:#98ecff;transform:skew(8deg)}
+#localPorts button:hover,#localPorts button:focus-visible{background:#b0f2ff;color:#081329}
+#localPorts button:hover i{color:inherit}
+@media(max-aspect-ratio:112/100){#localPorts{top:auto;bottom:max(calc(14.6vh + 12.8em),calc(env(safe-area-inset-bottom,0px) + 9vh + 12.8em));right:50%;transform:translateX(50%);font-size:min(3.1vw,1.68vh);width:min(79vw,51vh)}
+#localPorts button{flex:1;justify-content:center;font-size:1.08em;min-height:30px}}
+@media(min-aspect-ratio:113/100) and (max-height:540px){#localPorts{top:14.8vh;right:var(--cutR);font-size:1.12em}#localPorts button{min-height:29px;padding:.49em .79em}}
+.netIntro b{color:#8deaff}
+.netPair{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.netPair>div{padding:1.25em;display:grid;gap:.63em;background:#80b0dc12;border:1px solid #b1c5ee42;border-radius:7px}
+.netPair b{font-size:1.65em;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.netPair small,.netPair em{color:#8deaff;font-style:normal}
+.netPair .mine{background:#ffdb2011;border-color:#ffdb2073}
+.netPair .mine :is(small,em){color:var(--y)}
+.netTrack{display:flex;gap:.6em;align-items:center;padding:.7em 0 1em;color:#b2bcd0}
+.netTrack b{font-size:1.16em;color:white}
+.roomInvite{display:flex;align-items:center;gap:1.15em;margin:1em 0 1.4em}
+.roomInvite svg{width:clamp(123px,12em,246px);flex-shrink:0;border-radius:4px}
+.roomInvite div{min-width:0}
+#card .roomInvite p{margin:0 0 .62em;line-height:1.64;font-size:.95em}
+.roomInvite code{letter-spacing:0;color:#9bedff;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;word-break:break-all;font-size:.93em}
+@media(max-width:490px){.roomInvite{flex-direction:column}.roomInvite svg{width:164px}#card[data-kind=net]{padding:1.65em}}
+@media(max-height:480px) and (min-aspect-ratio:113/100){#card[data-kind=net]{padding:1.1em 1.7em 1.3em;width:min(92vw,54em)}
+#card[data-kind=net]:has(.roomInvite) .netPair{display:none}
+#card[data-kind=net] .netTrack{padding:.5em 0}.roomInvite{margin:.4em 0}.roomInvite svg{width:123px}}

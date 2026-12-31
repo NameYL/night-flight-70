@@ -1,3 +1,4 @@
+import {cycleFlight,flightName} from './mode2.js'
 import {startClock} from './atmosphere.js'
 import {Vector3} from 'three'
 import {courses,courseArea} from './courses.js'
@@ -32,7 +33,7 @@ export function routePlot(c,gate=0,inspect=false){
  for(let i=0;i<=11;i++)html+='<path d="M'+(17+i*41)+' 12v188" stroke="#bce8ff16"/>'
  for(const level of [25,75,125,163,196])html+='<path d="M17 '+level+'h456" stroke="#bce8ff16"/>'
  const strip=point({x:0,z}),river=strip[1],bank=51*f
- if(river>0&&river<145)html+='<path d="M17 '+Math.max(0,river-bank)+'H473V'+Math.min(142,river+bank)+'H17Z" fill="#6ae5ff15"/>'
+ if(!c.campus&&river>0&&river<145)html+='<path d="M17 '+Math.max(0,river-bank)+'H473V'+Math.min(142,river+bank)+'H17Z" fill="#6ae5ff15"/>'
  html+=poly([...line,line[0]],main)
  html+='<path d="M17 197 L'+profile.map(p=>p.join(' ')).join(' L')+' L473 '+profile[0][1]+' V197Z" fill="'+main+'" fill-opacity=".11"/>'
  html+=poly([...profile,[473,profile[0][1]]],main)
@@ -72,6 +73,7 @@ export class Desk{
     const seen=g.log.book.stamps
     const item=this.travel?(places.find(p=>p.id===g.pin?.id)||places.find(p=>!seen.includes(p.id))||places.at(-1)):g.course
     this.weather=this.origin==='pause'?g.flight.weather:g.settings.weather
+    this.stable=this.origin==='pause'?g.flight.stable:g.settings.stable
     this.acro=this.origin==='pause'?g.flight.acro:g.settings.acro
     g.set(view);this.select(this.list.indexOf(item),true)
   }
@@ -104,7 +106,7 @@ export class Desk{
   }
   apply(){
     const g=this.g
-    g.settings.course=this.course.id;g.settings.weather=this.weather;g.settings.acro=this.acro
+    g.settings.course=this.course.id;g.settings.weather=this.weather;g.settings.acro=this.acro;g.settings.stable=this.stable
     g.apply()
   }
   action(key){
@@ -117,7 +119,7 @@ export class Desk{
      case 'weather':
        this.weather=weather[(weather.indexOf(this.weather)+1)%weather.length]
        g.world.cine.setWeather(this.weather);this.render();break
-     case 'control':this.acro=!this.acro;this.render();break
+     case 'control':cycleFlight(this);this.render();break
      case 'save':this.apply();g.set('menu');g.ui.toast('已选择「'+this.course.name+'」');break
      case 'race':this.apply();g.start('race');break
      case 'practice':this.apply();g.start('practice',{gate:this.gate});break
@@ -127,10 +129,10 @@ export class Desk{
            g.flight.weather=this.weather
            startClock(g.flight,!!g.flight.clock)
          }
-         g.flight.acro=this.acro
+         g.flight.acro=this.acro;g.flight.stable=this.stable
          g.resume();g.visit(this.place)
        }else{
-         g.start('free',{place:this.place,weather:this.weather,acro:this.acro})
+         g.start('free',{place:this.place,weather:this.weather,acro:this.acro,stable:this.stable})
        }
        break
      case 'left':this.aim(this.gate-1);break
@@ -186,7 +188,7 @@ export class Desk{
        '<p>'+tips+'</p>'+card+'</div>'+
       '<div id="deskTools">'+(!travel?'<div class="deskPB">'+drawIcon('cup')+'个人最佳　<b>'+pad(score,6)+'</b></div>':'')+
        '<div class="deskWeather">'+opponentKey+btn('weather',drawIcon(weatherIcons[this.weather])+names[this.weather]+drawIcon('down'))+
-       btn('control',drawIcon('pad')+(this.acro?'专业 Acro':'街机模式')+drawIcon('down'))+'</div>'+
+       btn('control',drawIcon('pad')+flightName(this)+drawIcon('down'))+'</div>'+
        '<div class="deskRun">'+play+'</div></div>'+
       '<div id="deskRail">'+btn('prev',drawIcon('prev'),'pageBtn','aria-label="上一个"')+rail+btn('next',drawIcon('next'),'pageBtn','aria-label="下一个"')+'</div>'+
       '<div id="deskFoot"><span>'+drawIcon('music')+'赛道配乐　'+tracks[g.musicFor(c.id)]+'</span>'+

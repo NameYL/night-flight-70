@@ -1,3 +1,4 @@
+import {velocityMode} from './mode2.js'
 import {stepClock} from './atmosphere.js'
 import {courseById} from './courses.js'
 import {Vector3 as V,Quaternion as Q,Euler,MathUtils} from 'three'
@@ -14,6 +15,7 @@ export {route,gates,hidden,allGates} from './courses.js'
 
 // Spatial hash for narrow-phase sphere vs architectural envelopes. Positions are metres.
 export class CityGrid{
+  ground=ground
   cells=new Map()
   box=(x,y,z,w,h,d,kind='building')=>{
     const obj={x0:x-w*.5,x1:x+w*.5,y0:y-h*.5,y1:y+h*.5,z0:z-d*.5,z1:z+d*.5,kind}
@@ -27,7 +29,7 @@ export class CityGrid{
   }
   nearby(p){return this.cells.get(Math.floor(p.x/32)*1024+Math.floor(p.z/32))||[]}
   clear(p,r=.6){
-    if(p.y<ground(p)+r)return false
+    if(p.y<this.ground(p)+r)return false
     return !this.nearby(p).some(o=>p.x>o.x0-r&&p.x<o.x1+r&&p.z>o.z0-r&&p.z<o.z1+r&&p.y>o.y0-r&&p.y<o.y1+r)
   }
 }
@@ -46,8 +48,8 @@ export class Flight{
     this.trick=0;this.spins=[0,0];this.drag=.0128;this.grace=0;this.hit=0;this.flash=0
     this.combo=0;this.maxCombo=0;this.timer=0;this.score=0;this.passed=0;this.precise=0;this.stunts=0;this.secrets=0;this.crashes=0
     this.low=0;this.skim=0;this.index=0;this.lap=0;this.missed=0;this.trail=[];this.marks=[];this.lastSample=-1;this.checkpoint=null
-    this.rateScale=1;this.camTilt=10;this.acro=false;this.free=false;this.tutorial=false;this.practice=false;this.assist=true;this.weather='clear';this.sprint=false
-    this.distance=0;this.peak=0;this.altitude=this.p.y-ground(this.p);this.proximity=0;this.tunnel=0
+    this.rateScale=1;this.camTilt=10;this.acro=false;this.stable=false;this.gear='normal';this.holding=false;this.gimbal=0;this.free=false;this.tutorial=false;this.practice=false;this.assist=true;this.weather='clear';this.sprint=false
+    this.distance=0;this.peak=0;this.altitude=this.p.y-grid.ground(this.p);this.proximity=0;this.tunnel=0
     this.splits=[];this.lastGate=null;this.streak=0;this.bestStreak=0;this.bridgeCount=0;this.inverted=0
     this.cleanLap=false;this.lowTime=0;this.skimTime=0;this.resets=0;this.trickAxis='roll';this.home=null
     // One opening trick. Each gate refreshes the scoring window, so
@@ -121,9 +123,9 @@ export class Flight{
     this.p.copy(c?c.p:this.course.start);this.v.set(0,0,0)
     this.yaw=c?angleOf(a.subVectors(this.guidance.p,this.p)):this.course.yaw
     if(this.free&&this.home){this.p.fromArray(this.home.at);this.yaw=this.home.yaw}
-    this.pitch=this.roll=this.bank=this.tilt=this.trick=0;this.rate.set(0,0,0);this.q.setFromAxisAngle(up,this.yaw)
+    this.gimbal=this.home?.gimbal||0;this.pitch=this.roll=this.bank=this.tilt=this.trick=0;this.rate.set(0,0,0);this.q.setFromAxisAngle(up,this.yaw)
     this.styleUntil=-1;this.combo=this.timer=0;this.spins=[0,0];this.grace=.6;this.prev.copy(this.p)
-    this.streak=0;this.low=this.skim=this.hit=this.flash=0;this.lastGate=null;this.boost=false
+    this.holding=false;this.streak=0;this.low=this.skim=this.hit=this.flash=0;this.lastGate=null;this.boost=false
     if(!silent){this.resets++;this.emit('reset')}
   }
   awardTrick(type,base){
@@ -146,22 +148,38 @@ export class Flight{
     if(this.timer>0&&(this.timer-=dt)<=0)this.combo=this.streak=0
     if(!this.sprint&&t>=60-1e-8&&!this.unlimited){this.sprint=true;this.emit('warning')}
     const {forward,turn,lift,side,boost}=input
-    const burning=boost&&this.energy>(this.boost?.02:5)
+    const burning=boost&&(!this.stable||!!(forward||side))&&this.energy>(this.boost?.02:5)
     if(burning&&!this.boost)this.emit('boost')
     this.boost=burning
     this.energy=clamp(this.energy+(burning?-24:4.5)*dt,0,100)
     const rain=this.sky?.rain??Number(this.weather==='rain'),mist=this.sky?.mist??Number(this.weather==='mist'),gust=.55+rain*3.15+mist*.8
     thrust.set(gust*(Math.sin(.93*t+p.z*.01)+Math.sin(2.7*t)*.23),-9.81*this.mass,gust*Math.cos(1.24*t+p.x*.01))
+    const drag=speed*this.drag*(1+rain*.12)
     if(!this.acro){
-      const auto=!this.free&&this.assist&&forward>0&&!turn&&!side
-      const dest=this.guidance.p,vec=a.subVectors(dest,p),range=vec.length()
-      const offset=wrap(angleOf(vec)-this.yaw)
-      const help=auto&&range<110&&Math.abs(offset)<.28&&range>4
-      const yawRate=-turn*(1.9-clamp(speed*.008,0,.49))+(help?clamp(offset*2,-.26,.26):0)
-      rate.y=approach(rate.y,yawRate,8,dt)
-      this.yaw=wrap(this.yaw+rate.y*dt)
-      this.bank=approach(this.bank,-turn*.57-side*.31,5,dt)
-      this.tilt=approach(this.tilt,-forward*.25-lift*.09-(burning?.12:0),4.8,dt)
+      if(this.stable)velocityMode(this,dt,input,thrust,drag,this.grid.ground(p))
+      else{
+        const auto=!this.free&&this.assist&&forward>0&&!turn&&!side
+        const dest=this.guidance.p,vec=a.subVectors(dest,p),range=vec.length()
+        const offset=wrap(angleOf(vec)-this.yaw)
+        const help=auto&&range<110&&Math.abs(offset)<.28&&range>4
+        const yawRate=-turn*(1.9-clamp(speed*.008,0,.49))+(help?clamp(offset*2,-.26,.26):0)
+        rate.y=approach(rate.y,yawRate,8,dt)
+        this.yaw=wrap(this.yaw+rate.y*dt)
+        this.bank=approach(this.bank,-turn*.57-side*.31,5,dt)
+        this.tilt=approach(this.tilt,-forward*.25-lift*.09-(burning?.12:0),4.8,dt)
+        thrust.y+=this.mass*(9.81+clamp((lift*15+(help&&!lift?clamp((dest.y-p.y)*1.1,-3.6,3.6):0)-v.y)*5.5,-32,32))
+        fwd.set(-Math.sin(this.yaw),0,-Math.cos(this.yaw))
+        b.set(-fwd.z,0,fwd.x)
+        const lateral=v.dot(b),front=v.dot(fwd)
+        const power=forward*(forward<0?(front>0?36:11):22)
+        // Let a thumb leave the throttle to tap a trick. Keep aerodynamic
+        // drag and deliberate braking, ease off the automatic hover brake.
+        const brake=this.trick?.16:1.2
+        // A barely deflected brake stick must not apply full reverse thrust.
+        const coasting=!burning&&forward<=0?1+forward:0
+        thrust.addScaledVector(fwd,power+(burning?27:0)-front*brake*coasting)
+        thrust.addScaledVector(b,clamp(side*33-lateral*3.4,-57,57))
+      }
       let twist=0
       if(this.trick){
         const u=Math.min(1,this.trick/.86)
@@ -169,24 +187,11 @@ export class Flight{
         this.trick+=dt
         if(u>=1){
           this.trick=0;twist=0
-          if(speed>12&&this.grace<=0){this.awardTrick(this.trickAxis,(p.y-ground(p)<4?300:175)+(this.trickAxis==='flip'?25:0))}
+          if(speed>12&&this.grace<=0){this.awardTrick(this.trickAxis,(p.y-this.grid.ground(p)<4?300:175)+(this.trickAxis==='flip'?25:0))}
         }
       }
       this.roll=this.bank+(this.trickAxis==='roll'?twist:0);this.pitch=this.tilt+(this.trickAxis==='flip'?twist:0)
       q.setFromEuler(angles.set(this.pitch,this.yaw,this.roll,'YXZ'))
-      fwd.set(-Math.sin(this.yaw),0,-Math.cos(this.yaw))
-      b.set(-fwd.z,0,fwd.x)
-      const lateral=v.dot(b),front=v.dot(fwd)
-      const power=forward*(forward<0?(front>0?36:11):22)
-      // Let a thumb leave the throttle to tap a trick. Keep aerodynamic
-      // drag and deliberate braking, ease off the automatic hover brake.
-      const brake=this.trick?.16:1.2
-      // A barely deflected brake stick must not apply full reverse thrust.
-      const coasting=!burning&&forward<=0?1+forward:0
-      thrust.addScaledVector(fwd,power+(burning?27:0)-front*brake*coasting)
-      thrust.addScaledVector(b,clamp(side*33-lateral*3.4,-57,57))
-      const altitudeAssist=help&&!lift?clamp((dest.y-p.y)*1.1,-3.6,3.6):0
-      thrust.y+=this.mass*(9.81+clamp((lift*15+altitudeAssist-v.y)*5.5,-32,32))
     }else{
       // Body-frame rate controller: limited motor torque and angular inertia, no attitude lock.
       const rates=[-forward*4.95,-side*3.75,-turn*6.3],inertia=[.011,.018,.009]
@@ -211,27 +216,27 @@ export class Flight{
       }
     }
     if(!this.acro)this.throttle=approach(this.throttle,Math.min(1,.24+thrust.length()/68),9,dt)
-    thrust.addScaledVector(v,-speed*this.drag*(1+rain*.12))
+    thrust.addScaledVector(v,-drag)
     v.addScaledVector(thrust,dt/this.mass).clampLength(0,78)
     p.addScaledVector(v,dt)
     this.collide(dt)
     const stepDistance=p.distanceTo(this.prev)
     if(stepDistance<1)this.distance+=stepDistance
     this.peak=Math.max(this.peak,speed)
-    this.altitude=Math.max(0,p.y-ground(p))
+    this.altitude=Math.max(0,p.y-this.grid.ground(p))
     if(!this.free&&!this.orientationOnly)this.gateStep()
     if(t-this.lastSample>=.05-1e-6){
       this.lastSample=t
-      this.trail.push([+t.toFixed(3),...p.toArray().map(k=>+k.toFixed(3)),...q.toArray().map(k=>+k.toFixed(4)),Math.round(speed*10),this.score,this.combo,this.boost?1:0,this.index,this.checkpoint?.hidden?1:0,this.checkpoint?.i??-1,Math.round(this.energy),+this.tilt.toFixed(3)])
+      this.trail.push([+t.toFixed(3),...p.toArray().map(k=>+k.toFixed(3)),...q.toArray().map(k=>+k.toFixed(4)),Math.round(speed*10),this.score,this.combo,this.boost?1:0,this.index,this.checkpoint?.hidden?1:0,this.checkpoint?.i??-1,Math.round(this.energy),+(this.stable?this.gimbal:this.tilt).toFixed(3)])
       if(this.unlimited&&this.trail.length>2400)this.trail.shift()
     }
     if(this.practice&&t-this.lastHistory>=.1-1e-6)this.remember()
   }
   collide(dt){
-    const p=this.p,v=this.v,floor=ground(p),r=.39
+    const p=this.p,v=this.v,floor=this.grid.ground(p),r=.39
     let impact=0,min=6,near=6
     if(p.y<floor+r){
-      if(floor>0&&p.y<floor-.1&&Math.abs(this.prev.x)<=51.7){p.x=Math.sign(p.x)*51.4;impact=Math.abs(v.x);v.x*=-.32}
+      if(this.grid.ground===ground&&floor>0&&p.y<floor-.1&&Math.abs(this.prev.x)<=51.7){p.x=Math.sign(p.x)*51.4;impact=Math.abs(v.x);v.x*=-.32}
       else{p.y=floor+r;impact=-v.y;v.y=Math.abs(v.y)*.24;v.x*=.91;v.z*=.91}
     }
     for(const o of this.grid.nearby(p)){
@@ -259,7 +264,7 @@ export class Flight{
     }
     if(p.y>340||Math.abs(p.x)>660||p.z>465||p.z< -1550){this.respawn();return}
     this.proximity=approach(this.proximity,clamp(1-near*.24,0,1),20,dt)
-    const under=(Math.abs(p.x-240)<10&&p.y<33&&p.y>15&&p.z< -476&&p.z> -690)||
+    const under=this.course.campus?this.grid.nearby(p).some(o=>o.kind==='bridge'&&p.y<o.y0&&p.x>o.x0&&p.x<o.x1&&p.z>o.z0&&p.z<o.z1):(Math.abs(p.x-240)<10&&p.y<33&&p.y>15&&p.z< -476&&p.z> -690)||
       (Math.abs(p.x)<50&&p.y<13&&(Math.abs(p.z+95)<12||Math.abs(p.z+520)<9||Math.abs(p.z+970)<10))||
       (Math.abs(p.x-80)<12&&p.y<14&&(Math.abs(p.z+536)<10||Math.abs(p.z+986)<10))
     this.tunnel=approach(this.tunnel,under?1:0,under?14:4.6,dt)

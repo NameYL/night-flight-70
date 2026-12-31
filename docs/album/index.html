@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>交大航线图册 · 夜航 70</title>
+<style>
+:root{--accent:#ffc572;--ink:#f4f5f4;--mute:#9faebc;--rule:#b3cdec2b;--mono:"SFMono-Regular",Consolas,monospace;--gut:clamp(15px,3.4vw,74px)}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1018;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 26% 27%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 68%),radial-gradient(ellipse at 90% 86%,#18223588,transparent 64%);z-index:-1}
+button,a{appearance:none;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button[aria-pressed=true]{color:var(--accent)}
+svg{width:20px;height:20px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.75;flex-shrink:0}
+header{border-bottom:1px solid var(--rule);background:#0b111adc}
+.wrap{width:min(100% - 2 * var(--gut),1650px);margin:auto}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px}
+.logo,.menu,#route,#tabs,#topbar,.tool,.caption,.cta,.eyebrow,footer,.trail,.sign,.row,.move{display:flex;align-items:center}
+.logo{gap:16px;white-space:nowrap}
+.mark{font-style:italic;letter-spacing:-1px;font-weight:950;font-size:23px;line-height:1}
+.mark b{font:italic 1000 31px/1 "Arial Black",Arial,sans-serif;letter-spacing:-2px;color:#ffdc38;margin-left:4px}
+.logo span+span{border-left:1px solid #ffffff3b;padding-left:16px;letter-spacing:.17em;font-size:14px;color:#c3cdd7;font-weight:600}
+#tabs{gap:clamp(28px,4vw,80px);height:100%}
+#tabs button{min-height:48px;height:100%;position:relative;display:flex;align-items:baseline;justify-content:center;gap:9px;line-height:76px;font-size:16px;font-weight:630}
+#tabs button span{font:12px var(--mono);opacity:.64}
+#tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--accent)}
+.menu{justify-self:end;color:#bcc6d4;font-size:13px;gap:7px;padding:10px 0 10px 12px}
+.menu svg{width:16px}
+main{padding:clamp(24px,4vh,78px) 0 26px}
+.album{display:grid;grid-template-columns:minmax(0,1fr) clamp(277px,23.4vw,365px);grid-template-areas:"hero side" "strip side";column-gap:clamp(25px,3.2vw,64px);row-gap:clamp(20px,2.8vh,40px);align-items:start}
+.hero{grid-area:hero;min-width:0}
+#topbar{justify-content:space-between;margin:0 0 14px;flex-wrap:wrap;gap:12px}
+#route{gap:13px;font-weight:690;font-size:18px}
+#route span:last-child{font:11px var(--mono);letter-spacing:.14em;color:var(--accent);padding-top:3px}
+#route:before{content:"";display:block;width:4px;height:16px;transform:skew(-14deg);background:var(--accent)}
+.row{gap:20px}
+.tool{gap:7px;font-size:13px;color:#d5d9df;min-height:36px}
+.tool svg{width:18px}
+#screen{margin:0;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border-radius:5px;user-select:none;background:#151c26;box-shadow:0 14px 32px #02070e3b}
+#screen>img{height:100%;width:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#screen:not(.split)>#old,.split #single,.split #moveView,#screen:not(.split) .versus,[hidden]{display:none!important}
+#old{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+.caption{position:absolute;bottom:0;left:0;right:0;padding:42px 20px 16px;background:linear-gradient(0deg,#030715ad,transparent);font-size:14px;font-weight:600;gap:13px;text-shadow:0 1px 5px #000b;pointer-events:none}
+.caption>span:first-child{font:12px/1.2 var(--mono);letter-spacing:.08em;border-right:1px solid #ffffff80;padding-right:14px}
+#moveView{position:absolute;bottom:12px;right:12px;display:flex;gap:3px}
+.move{justify-content:center;width:38px;height:37px;background:#06101b9f;backdrop-filter:blur(8px);border-radius:3px}
+.move:hover{background:#071222d6;color:#fff}
+.move svg{width:17px}
+#range{position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;appearance:none;width:100%;height:100%;touch-action:pan-y}
+#range::-webkit-slider-thumb{width:1px;height:100%;appearance:none}
+#range::-moz-range-thumb{width:1px;height:100%;border:0}
+#bar{position:absolute;left:var(--pct);top:0;width:2px;height:100%;transform:translateX(-50%);background:white;box-shadow:0 0 6px #0006;pointer-events:none}
+#bar b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;aspect-ratio:1;border-radius:50%;color:#101927;background:white;font:21px/1 system-ui;box-shadow:0 4px 15px #0004}
+#range:focus-visible+#bar b{outline:3px solid var(--accent);outline-offset:2px}
+#labels{position:absolute;inset:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;padding:16px}
+#labels span{background:#0a1221dc;padding:5px 10px;font-weight:650;font-size:13px;border-radius:3px}
+#labels span:last-child{color:var(--accent)}
+#labels i{font-size:12px;font-style:normal;text-shadow:0 1px 5px #000;background:#0a122197;border-radius:3px;padding:6px 10px}
+#zoomed{display:none}
+body.cinema{overflow:hidden}
+.cinema .hero{position:fixed;inset:0;z-index:20;background:#03070c;display:grid;align-content:center;justify-items:center}
+.cinema .hero #topbar,.cinema .side,.cinema header,.cinema .strip,.cinema footer{display:none}
+.cinema #screen{width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);border-radius:0}
+.cinema #zoomed{position:fixed;z-index:21;top:max(14px,env(safe-area-inset-top));right:max(15px,env(safe-area-inset-right));display:flex;gap:6px}
+#zoomed button{background:#071222c4;border-radius:3px;padding:6px 12px;backdrop-filter:blur(10px)}
+.strip{grid-area:strip;min-width:0}
+.eyebrow{justify-content:space-between;font-size:13px;letter-spacing:.05em;color:var(--mute);gap:9px;margin-bottom:12px}
+.eyebrow span+span{font-size:12px;letter-spacing:.02em}
+#stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1vw,20px)}
+.thumb{min-width:0;display:flex;flex-direction:column;gap:9px;text-align:left;font-size:clamp(12px,1.01vw,15px);color:#c0c9d4}
+.thumb .crop{width:100%;position:relative;aspect-ratio:16/9;background:#222b36;overflow:hidden;border-radius:3px}
+.crop img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.78;transition:opacity .2s,transform .3s}
+.thumb:hover img,.thumb[aria-pressed=true] img{opacity:1}
+.thumb:hover img{transform:scale(1.055)}
+.thumb .crop:after{position:absolute;inset:0;content:"";border:1px solid #c7deed33;border-radius:inherit}
+.thumb[aria-pressed=true] .crop:after{border:2px solid var(--accent)}
+.thumb span{white-space:nowrap}
+.num{font:11px var(--mono);opacity:.7;margin-right:6px}
+.side{grid-area:side;align-self:stretch;display:flex;flex-direction:column;padding:5px 0 0}
+.trail{color:var(--accent);font:12px/26px var(--mono);letter-spacing:.12em;gap:12px}
+.trail i{height:1px;width:33px;background:currentColor;opacity:.7}
+h1{font-weight:780;letter-spacing:.01em;font-size:clamp(32px,2.85vw,49px);line-height:1.28;margin:14px 0 12px}
+#copy{color:#c4cfdb;font-size:clamp(14px,1.08vw,17px);line-height:1.85;margin:0;text-wrap:pretty}
+.cta{position:relative;width:100%;justify-content:space-between;height:clamp(48px,6.34vh,64px);padding:0 21px;background:var(--accent);border-radius:4px;color:#071020;font-size:16px;font-weight:780;margin:clamp(17px,2.8vh,30px) 0 9px;transition:filter .2s}
+.cta:hover{filter:brightness(1.12);color:#040a13}
+.cta svg{width:24px;height:24px;fill:#08132833}
+#help{font-size:13px;color:var(--mute);margin:0}
+.more{margin-top:clamp(22px,3.5vh,42px);padding-top:18px;border-top:1px solid var(--rule)}
+#frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px}
+#frames .thumb{font-size:12px;gap:4px}
+#frames .crop{aspect-ratio:1.87}
+footer{border-top:1px solid var(--rule);padding:18px 0 30px;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#9aaabb;font-size:12px}
+footer b{font:11px var(--mono);letter-spacing:.15em;color:#8696a9}
+footer span{max-width:75%}
+@media(min-width:1000px) and (max-height:820px){header .wrap{min-height:60px}#tabs button{line-height:60px}main{padding-top:15px}#topbar{margin-bottom:8px}.album{row-gap:13px}.more{margin-top:18px;padding-top:14px}h1{margin:8px 0 11px}.cta{margin-top:16px}.eyebrow{margin-bottom:9px}}
+@media(max-width:1160px){.num{display:none}.logo{gap:9px}.logo span+span{padding-left:10px}.thumb{font-size:12px}#tabs{gap:24px}}
+@media(max-width:975px){.wrap{width:calc(100% - 40px)}.album{grid-template-columns:1fr;grid-template-areas:"hero" "side" "strip";row-gap:22px}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,32%);gap:5px 24px}.side article{grid-area:1/1;align-self:center}.more{grid-column:1/-1;padding:16px 0 0;margin-top:15px}.cta{margin-top:5px}.ctaBox{align-self:center}h1{margin:6px 0 9px;font-size:29px}#frames{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}#frames .crop{max-height:100px}#tabs{gap:18px}#tabs button{font-size:15px;gap:6px}#route{font-size:16px}header .wrap{min-height:68px}#tabs button{line-height:68px}.thumb{font-size:13px}main{padding-top:14px}footer b{display:none}footer span{max-width:none}}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr auto;min-height:0}#tabs{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:5vw}#tabs button{min-height:40px;line-height:40px}.menu,.logo{min-height:51px}.mark{font-size:20px}.mark b{font-size:27px}.logo span+span{font-size:13px}.row{gap:15px}#topbar{margin:0 0 8px}#route{gap:10px}.caption{padding:40px 14px 12px;font-size:13px}.caption>span:first-child{font-size:11px}#moveView{bottom:8px;right:8px}#stops{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.num{display:inline}.side{grid-template-columns:1fr 190px}#frames{grid-template-columns:repeat(5,minmax(0,1fr))}.eyebrow .keys{display:none}.strip{padding-top:16px;border-top:1px solid var(--rule)}}
+@media(max-width:580px){.wrap{width:calc(100% - 32px)}#route span:last-child{display:none}.album{row-gap:14px}.side{display:flex;gap:0}#copy{font-size:14px}.trail{font-size:11px}h1{margin:3px 0 10px;font-size:27px}.cta{margin:13px 0 8px;height:47px;font-size:15px}.ctaBox{width:100%}#frames{grid-template-columns:repeat(3,minmax(0,1fr))}.more{margin-top:18px}#labels{padding:11px}#labels i{display:none}#labels span{font-size:11px}.row{gap:12px}.tool{font-size:12px;gap:5px}#screen{border-radius:3px}#tabs{gap:10px}#tabs button span{font-size:11px}.num{display:none}.thumb{font-size:12px;gap:6px}#moveView .move{width:34px;height:35px}.menu{font-size:12px}.caption{font-size:12px;gap:7px}.caption>span:first-child{padding-right:8px}}
+@media(max-width:360px){#tabs button span,.caption>span:first-child,.tool svg{display:none}.row{gap:14px}#stops{gap:12px 6px}.thumb{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="ic-turn" viewBox="0 0 24 24"><path d="M5 19 19 5m0 13V5H6"/></symbol>
+<symbol id="ic-air" viewBox="0 0 24 24"><path d="M3 10 21 3l-6 18-3-9zM12 12l9-9"/></symbol>
+<symbol id="ic-compare" viewBox="0 0 24 24"><path d="M9 5H3v14h6m6 0h6V5h-6M12 2v20"/></symbol>
+<symbol id="ic-max" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header>
+ <div class="wrap">
+  <div class="logo"><span class="mark">夜航<b>70</b></span><span>交大航线图册</span></div>
+  <nav id="tabs" aria-label="选择校区"></nav>
+  <a href="../" class="menu">游戏主菜单<svg><use href="#ic-turn"/></svg></a>
+ </div>
+</header>
+<main class="wrap">
+ <div class="album">
+  <section class="hero" aria-label="实机取景">
+   <div id="topbar">
+    <div id="route"><span id="theme"></span><span id="place"></span></div>
+    <div class="row">
+     <button class="tool compare" aria-pressed="false"><svg><use href="#ic-compare"/></svg><span>同机位对比</span></button>
+     <button class="tool" id="zoom"><svg><use href="#ic-max"/></svg>放大</button>
+    </div>
+   </div>
+   <figure id="screen" style="--pct:46%">
+    <img id="now" alt="六食堂" draggable="false"><img id="old" alt="" draggable="false">
+    <figcaption id="single" class="caption" aria-live="polite"><span id="count"></span><span id="shot"></span></figcaption>
+    <div id="moveView">
+     <button class="move" id="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button class="move" id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="versus" id="labels"><span>精修前</span><i>拖动分界线对比</i><span>精修后</span></div>
+    <input class="versus" id="range" type="range" min="0" max="100" value="46" aria-label="精修前画面占比">
+    <div class="versus" id="bar"><b>↔</b></div>
+   </figure>
+   <div id="zoomed">
+    <button class="tool compare" aria-pressed="false"><svg><use href="#ic-compare"/></svg><span>同机位对比</span></button>
+    <button class="tool" id="close"><svg><use href="#ic-close"/></svg>退出放大</button>
+   </div>
+  </section>
+  <section class="side" aria-label="起飞说明">
+   <article>
+    <div class="trail"><span id="campus"></span><i></i><span id="index"></span></div>
+    <h1 id="spot" aria-live="polite"></h1>
+    <p id="copy"></p>
+   </article>
+   <div class="ctaBox">
+    <a class="cta" id="fly" href="../#campus/xipu/6"><span>前往起飞点</span><svg><use href="#ic-air"/></svg></a>
+    <p id="help">进入游戏后，点「自由飞行」起飞。</p>
+   </div>
+   <div class="more">
+    <div class="eyebrow"><span>沿途取景</span><span id="length"></span></div>
+    <nav id="frames" aria-label="选看细节"></nav>
+   </div>
+  </section>
+  <section class="strip" aria-label="选择起飞点">
+   <div class="eyebrow"><span>自由飞行起点</span><span class="keys">← → 切换照片　 · 　↑ ↓ 切换起点　 · 　C 对比　 · 　F 放大</span></div>
+   <nav id="stops" aria-label="切换起点"></nav>
+  </section>
+ </div>
+ <noscript>请在启用 JavaScript 的浏览器里打开图册。</noscript>
+</main>
+<footer class="wrap">
+ <span>四地 · 24 个起点　所有画面均取自本地游戏。校园布局经过压缩，唐院融合了不同时期的景物。</span>
+ <b>NIGHT FLIGHT 70　/　FLIGHT LOG</b>
+</footer>
+<script type="application/json" id="catalogue">
+[["xipu","犀浦","XIPU","犀湖晚照","#ffc572",5,[["南门","对着中间石拱低飞。穿门后转头，门背还有另一块石匾。沿着银杏再往里，就是文化中轴。","1 起飞点|portal 石拱|behind 门背|lane 中轴|rain.1 雨夜|clear.1 月下"],
+["机车博物园","先在站台上方悬停，再向左平移。老站台雨棚后，几代机车并排停放。","2 起飞点|museum 蒸汽机车|cfc 站台|ss 展车|diesel 车头|park 鸟瞰"],
+["竢实扬华墙","花坛和石刻在正前方。沿着墙面侧飞，带上树梢的金黄和远处的雪山。","3 起飞点|square 题字|south 文化中轴|grounds 全景"],
+["犀湖 · 图书馆","沿水面转弯，让图书馆弧形长窗从一侧滑入画面。中央挑空门廊通往楼前广场。","4 起飞点|deck 挑空门廊|wing 弧形窗|village 栈桥|clear.4 月色|open 垂直俯瞰"],
+["体育场","贴着跑道内沿掠过看台，再拉升到体育馆上方。越过穹顶，可以看到湖上的白色拱桥。","5 起飞点|start 跑道|gym 体育馆|stadium 鸟瞰|traffic 湖桥|ascent 车流"],
+["六食堂","从知行路朝亮灯的正门飞。美国手选「柔和」，按住 W 或前推右杆，从两排打饭窗口之间飞出去，经过后院，穿过八教连廊后松手。","center 门前广场|6 起飞点|light 入口|meal 大堂|wait 窗口|couple 就餐区|garden 八教|rain.window 雨夜|roof 鸟瞰"]]],
+["emei","峨眉","EMEI","明湖山岚","#7ce8cd",5,[["东门牌坊","顺着两排路灯飞入校园。沿林荫道前进，远处山脊会在薄雾里渐渐显出来。","1 起飞点|clear.1 晴夜|home 林荫路|waters 明湖"],
+["明湖 · 湖心亭","沿荷叶外缘低飞，绕湖心亭半圈。换到雨夜，试着把桥上的灯光和倒影一起收入画面。","2 起飞点|close 湖心亭|waters 上下明湖|rain.2 雨夜"],
+["图书馆","在玻璃门厅前悬停，再沿侧面向上拉升，楼内阅览区和一路伸向山坡的台阶会依次出现。","3 起飞点|reading 门厅|steps 台阶|dusk.steps 黄昏"],
+["试验隧道","让两条钢轨在画面正中会合，保持高度进入隧道。灯带和枕木可以帮你看出速度变化。","4 起飞点|bore 洞内|bend 林间铁路"],
+["大板宿舍","对准两楼之间的长阶。缓慢前飞并抬升，越过宿舍屋顶后回头看山谷。","5 起飞点|steps 长阶|village 楼前|dusk.terraces 茶坡"],
+["月亮门","从圆洞望向远处的听风阁。保持起飞高度，飞过索桥和山谷。这里是为低空飞行设计的想象路线。","6 起飞点|rope 索桥|breeze 听风阁|turn 山崖|dusk.rope 夕照|dusk.terraces 茶坡"]]],
+["east","东部","EAST","云端连廊","#80dbff",5,[["林栖大道","沿林荫道迎着月亮，试着让两侧的楼顶保持在同一条线上。靠近架空层时适当减速。","1 起飞点|entry 入口|lounge 休憩区|grounds 全景"],
+["校园之心","从环桥上方缓缓拉起，调低云台，蓝色圆环和步道会在脚下拼成一张网。","2 起飞点|helix 俯瞰|loop 环桥|home 中轴"],
+["智慧图书馆","沿着桥面接近图书馆，越过屋顶再回身。玻璃塔楼和远处的山脊会一起进入镜头。","3 起飞点|orchard 楼群|cross 林间小路|solar1 车棚"],
+["空中田径场","从屋顶跑道切入弯道，越过看台外沿，降到下层网球场。换到黄昏可以看到整片球场的长影。","4 起飞点|ridge 看台|net 网球场|solar 双层运动场|dusk.ridge 黄昏|dusk.net 网球场夕照"],
+["地铁高架","沿高架向前飞，等列车进画面再转向跟拍。向上拉开距离，可以同时看到列车和地面道路。","5 起飞点|subway 地铁|depart 隧道口|rain.subway 雨夜|dusk.subway 夕照|mist.subway 晨雾"],
+["环桥泉庭","就在环形步道下方。贴近喷泉边缘绕一圈，再从内环抬升到连廊上。","6 起飞点|low 泉庭|dusk.6 黄昏|helix 上空"]]],
+["tangshan","唐院","TANGSHAN","旧时汽笛","#ffad80",4,[["唐院铁门","沿老校门中轴飞过卷草铁门。从门柱旁侧身回望，可以看清门额与砖石拱券。","1 起飞点|low 铁门|rain.1 雨中校门|aerial 全景"],
+["东西讲堂","向前靠近讲堂前的桥梁模型。贴着廊窗横移，带上另一侧的红砖楼和银杏。","2 起飞点|bays 林荫道|grounds 校园"],
+["老图书馆","向着钟面下的正门飞。沿台阶绕过楼角，穿过后面的树梢，就能望见荷塘。","3 起飞点|mist.3 晨雾|aerial 全景"],
+["眷诚斋","贴着拱窗慢慢转向，观察树影和灯光。沿街巷再飞一段，老铁路就在校园旁。","4 起飞点|bays 树影|railway 铁路线"],
+["蒸汽列车","机车就在站台旁。先向侧面移出一段，再跟着蒸汽飞。低头看车轮和连杆，沿轨道还能找到机车库。","5 起飞点|face 唐院号|driver 连杆|cars 车厢|crossing 机车库|railsHigh 车场|rain.5 雨夜|clear.face 夜班车|rail 站台"],
+["校友厅荷塘","从亭子上方降到荷叶附近，围绕水中的石灯转弯。老建筑、铁道和城镇取自不同年代的唐院记忆。","6 起飞点|garden 水榭|grounds 远景"]]]]
+</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const routes=JSON.parse(el('catalogue').textContent)
+const root='photos/'
+let section=0,point=5,view=0,comparison=false
+const pad=n=>String(n).padStart(2,'0')
+const indicators=(holder,i)=>[...el(holder).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+const file=(key,id=routes[section][0])=>{
+ const [k,n]=key.includes('.')?key.split('.'):['',key]
+ return root+(k?k+'-':'')+id+'-'+n+'.webp'
+}
+const button=(name,src,i,onClick)=>{
+ const b=document.createElement('button')
+ b.className='thumb'
+ const pic=document.createElement('span'),label=document.createElement('span'),img=document.createElement('img')
+ pic.className='crop';img.src=file(src);img.alt='';img.draggable=false
+ if(i>=0){const n=document.createElement('small');n.className='num';n.textContent=pad(i+1);label.append(n)}
+ label.append(name);pic.append(img);b.append(pic,label);b.addEventListener('click',()=>{
+   onClick()
+   const top=el('topbar').getBoundingClientRect().top
+   if(top<0&&innerWidth<976)el('topbar').scrollIntoView({block:'start'})
+ })
+ return b
+}
+const angles=()=>routes[section][6][point][2].split('|').map(p=>p.split(' '))
+function show(i,split=false){
+ const photos=angles()
+ view=(i+photos.length)%photos.length;comparison=split
+ const [key,label]=photos[view]
+ const id=routes[section][0],name=routes[section][6][point][0]
+ el('now').src=file(split?String(point+1):key)
+ el('now').alt=name+' · '+(split?'精修后':label)
+ if(split)el('old').src=file('old'+(point+1))
+ el('old').alt=split?name+' · 精修前':''
+ el('screen').classList.toggle('split',split)
+ el('count').textContent=pad(view+1)+' / '+pad(photos.length)
+ el('shot').textContent=label
+ for(const b of document.querySelectorAll('.compare')){
+   b.setAttribute('aria-pressed',String(split))
+   b.querySelector('span').textContent=split?'返回取景':'同机位对比'
+ }
+ indicators('frames',split?-1:view)
+ const h='#'+id+'/'+(point+1)+'/'+(view+1)+(comparison?'/compare':'')
+ if(location.hash!==h)try{history.replaceState(null,'',h)}catch{}
+}
+function select(i,y=0,split=comparison){
+ point=(i+6)%6
+ const [id,short,en,theme,color,initial,points]=routes[section]
+ const [name,info]=points[point],photos=angles()
+ indicators('stops',point)
+ el('campus').textContent=['犀浦校区','峨眉校区','东部（国际）校区','唐山铁道学院'][section]
+ el('index').textContent='NO. '+pad(point+1)+' / 06'
+ el('spot').textContent=name
+ el('copy').textContent=info
+ el('fly').href='../#campus/'+id+'/'+(point+1)
+ el('fly').setAttribute('aria-label','前往'+name+'起飞点')
+ el('frames').replaceChildren(...photos.map(([k,n],j)=>button(n,k,-1,()=>show(j))))
+ el('length').textContent=photos.length+' 张'
+ show(y,split)
+}
+function choose(i,p=routes[i][5],v=0,split=comparison){
+ section=i
+ const [id,short,en,theme,color,initial,points]=routes[i]
+ document.documentElement.style.setProperty('--accent',color)
+ el('theme').textContent=theme;el('place').textContent=en
+ indicators('tabs',i)
+ el('stops').replaceChildren(...points.map(([n],j)=>button(n,String(j+1),j,()=>select(j))))
+ select(p,v,split)
+}
+function zoom(value){
+ document.body.classList.toggle('cinema',value)
+ el(value?'close':'zoom').focus({preventScroll:true})
+}
+const toggle=()=>show(view,!comparison)
+for(const b of document.querySelectorAll('.compare'))b.onclick=toggle
+el('range').oninput=e=>{
+ const p=e.currentTarget.value
+ el('screen').style.setProperty('--pct',p+'%')
+ el('labels').firstElementChild.style.visibility=Number(p)<11?'hidden':'visible'
+ el('labels').lastElementChild.style.visibility=Number(p)>89?'hidden':'visible'
+ e.currentTarget.setAttribute('aria-valuetext','精修前 '+p+'%，精修后 '+(100-p)+'%')
+}
+el('zoom').onclick=()=>zoom(true);el('close').onclick=()=>zoom(false)
+el('prev').onclick=()=>show(view-1)
+el('next').onclick=()=>show(view+1)
+el('tabs').replaceChildren(...routes.map((r,i)=>{
+ const b=document.createElement('button'),k=document.createElement('span')
+ k.textContent=pad(i+1);b.append(k,r[1]);b.onclick=()=>choose(i);return b
+}))
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+ const full=document.body.classList.contains('cinema')
+ if(e.key==='Escape'){
+   if(full)zoom(false)
+   else if(comparison)toggle()
+   return
+ }
+ if(e.target===el('range')&&e.key.startsWith('Arrow'))return
+ const dispatch={ArrowLeft:()=>comparison?select(point-1):show(view-1),ArrowRight:()=>comparison?select(point+1):show(view+1),ArrowUp:()=>select(point-1),ArrowDown:()=>select(point+1),KeyF:()=>zoom(!full),KeyC:toggle}
+ if(Object.hasOwn(dispatch,e.code)){e.preventDefault();dispatch[e.code]()}
+})
+function restore(){
+ const m=location.hash.match(/^#(xipu|emei|east|tangshan)\/([1-6])(?:\/([1-9]))?(\/compare)?$/)
+ if(m)choose(routes.findIndex(r=>r[0]===m[1]),Number(m[2])-1,Number(m[3]||1)-1,!!m[4])
+ else choose(0,5,0,false)
+}
+window.addEventListener('hashchange',restore)
+restore()
+</script>
+</body>
+</html>

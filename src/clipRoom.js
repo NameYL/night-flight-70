@@ -51,8 +51,10 @@ function composite(room){
  label(west,top+42,'夜航',44,white,'left',true,91)
  label(west+94,top+42,'70',52,gold,'left',true)
  label(west+4,top+65,'N I G H T   F L I G H T',15,white)
- label(east,top+28,r.rec.roam?areaAt(frame.p):g.flight.course.name,27,white,'right',false,Math.min(380,W-292))
- label(east,top+60,'成 都   /   '+names[g.flight.weather],18,ice,'right')
+ const course=g.flight.course
+ const location=course.campus?(course.id==='tangshan'?'唐 山':course.id==='emei'?'峨 眉':'成 都'):'成 都'
+ label(east,top+28,r.rec.roam&&!course.campus?areaAt(frame.p):course.name,27,white,'right',false,Math.min(380,W-292))
+ label(east,top+60,location+'   /   '+names[g.flight.weather],18,ice,'right')
  const kmh=Math.round(frame.speed*3.6)
  label(west-3,bottom-12,pad(kmh,3),58,white,'left',true,113)
  label(west+125,bottom-11,'KM/H',20,ice,'left',true)
@@ -221,7 +223,7 @@ export class ClipRoom{
    if(!s.stopping||!s.parts.length||s.frames<3){this.cancel('视频未录制完成');return}
    const mp4=s.type.startsWith('video/mp4'),ext=mp4?'mp4':'webm'
    this.blob=new Blob(s.parts,{type:mp4?'video/mp4':'video/webm'})
-   this.filename='夜航70-'+(g.replay.rec.roam?'漫游-'+Date.now():g.flight.course.name+'-'+g.replay.rec.score)+'.'+ext
+   this.filename='夜航70-'+(g.replay.rec.roam?(g.flight.course.campus?g.flight.course.name+'-':'')+'漫游-'+Date.now():g.flight.course.name+'-'+g.replay.rec.score)+'.'+ext
    this.detach(s)
    if(g.sound.ctx){
      g.sound.output.gain.setTargetAtTime(0,g.sound.ctx.currentTime,.025)

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {campusGrade} from './campusOptics.js'
 import {lensGLSL,meterFS} from './optics.js'
 const quadVS=`varying vec2 vUv;
 void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`
@@ -15,7 +16,7 @@ float fbm(vec2 p){
 }`
 const skyFS=`
 varying vec3 dir;
-uniform float t,day,rain;
+uniform float t,day,rain,relief;
 uniform vec3 horizon,zenith,mist;
 ${noise}
 // The elevation of the distant ranges is a periodic function of bearing.
@@ -26,7 +27,7 @@ float rangeProfile(vec2 a){
 }
 vec3 ranges(vec3 sky,vec3 n,float wet,float solar){
  float eye=abs(cameraPosition.y);
- float y=n.y+eye*.000066;
+ float y=(n.y+eye*.000066)/max(.1,relief);
  if(y>.216)return sky;
  if(y<-.091)return mist;
  vec2 a=n.xz/max(.0001,length(n.xz));
@@ -49,7 +50,7 @@ vec3 ranges(vec3 sky,vec3 n,float wet,float solar){
    // mountains at the left and right of a wide-angle FPV projection.
    vec2 q=a*(103.+48.*y)+side*(50.*y+sharp*2.2);
    float stone=ns(q)*.49+ns(q*2.75+21.)*.27+ns(q*7.43)*.16+ns(q*15.)*.08;
-   float snow=smoothstep(.36,.74,stone+.22*(y-.106)*13.-1.92*(far-y));
+   float snow=smoothstep(.6,1.,relief)*smoothstep(.36,.74,stone+.22*(y-.106)*13.-1.92*(far-y));
    vec3 flank=mix(ink,haze,.22+stone*.47);
    vec3 peak=mix(vec3(.33,.35,.57),vec3(1.06,.55,.42),day);
    vec3 rock=mix(flank,peak,snow*(.38+.41*stone));
@@ -154,7 +155,7 @@ const waterFS=`
 varying vec4 ref;
 varying vec3 world;
 uniform sampler2D surface;
-uniform float t,rain;
+uniform float t,rain,lake,lakeAir;
 uniform vec3 mist;
 ${noise}
 // Two independently timed impacts. A fresh seed for each repeat shifts
@@ -209,7 +210,7 @@ void main(){
    // Rain shadows follow the three spans in river.js. Wind-blown spray
    // reaches past the lip of each deck, then the water settles underneath.
    float shelter=min(min(abs(p.y+95.)-9.,abs(p.y+520.)-8.6),abs(p.y+970.)-10.5);
-   micro*=smoothstep(-2.,2.25,shelter);
+   micro*=mix(smoothstep(-2.,2.25,shelter),1.,lake);
    vec2 ripple=p+vec2(b+cap*.41,a+c*.46)*.039;
    vec3 rings=drop(ripple*2.14,t*1.66);
    if(showers>.24){
@@ -223,21 +224,26 @@ void main(){
  // right and up vectors so banking does not rotate the water with the lens.
  vec3 perturb=vec3(slope.x*eye.y,-dot(eye.xz,slope),slope.y*eye.y);
  vec2 tilt=(mat3(viewMatrix)*perturb).xy*vec2(-1.,1.);
- vec2 jitter=tilt*vec2(.043,.102)*(1.+wet*.42);
+ vec2 jitter=tilt*vec2(.043,.102)*(1.+wet*.42)*(1.-.49*lake);
  vec2 up=vec2(-viewMatrix[1].x,viewMatrix[1].y);
  vec2 stretch=up*(.005+.028*large+.013*wet)*(.89+.74*b*mid+.73*c*fine+.47*cap);
+ stretch*=1.-.58*lake;
  vec2 center=uv+jitter;
  vec3 l=texture2D(surface,center).rgb*.405;
  l+=.19*(texture2D(surface,center+stretch*.29).rgb+texture2D(surface,center-stretch*.38).rgb);
  l+=.1075*(texture2D(surface,center+stretch).rgb+texture2D(surface,center-stretch*.87).rgb);
  float fres=pow(1.-abs(eye.y),3.);
  float horizon=smoothstep(165.,190.,abs(cameraPosition.x))*(1.-smoothstep(55.,78.,cameraPosition.y));
- l=mix(l,mist*.42,horizon);
+ l=mix(l,mist*.42,horizon*(1.-lake));
  float shimmer=clamp(.94+fine*(.16*cap+.26*c)+.22*impact,.68,1.21);
  vec3 color=mix(vec3(.002,.01,.031),l*vec3(.84,.95,1.1)*shimmer,.29+.545*fres);
  color+=(vec3(.029,.054,.099)+min(l,vec3(.82))*.079)*impact;
+ if(lake>.5){
+    vec3 jade=vec3(.011,.054,.048)+.076*mist;
+    color=mix(jade,l*vec3(.92,1.,1.05)*shimmer,.348+.564*fres)+impact*vec3(.057,.082,.129);
+ }
  color+=vec3(.018,.033,.063)*smoothstep(.13,.7,cap*.83+c*.62+a*.32)*fine;
- color=mix(color,mist,smoothstep(370.,1080.,d));
+ color=mix(color,mist,lake>.5?1.-exp(-lakeAir*lakeAir*d*d*.86):smoothstep(370.,1080.,d));
  gl_FragColor=vec4(color,1.);
 }`
 const blurFS=`varying vec2 vUv;
@@ -261,6 +267,7 @@ uniform vec2 px;
 uniform vec3 tint;
 ${noise}
 ${lensGLSL}
+${campusGrade}
 // Work in square lens coordinates. While the bead collects, capillarity pins
 // it to the glass. It then rolls, leaving a filament and one small bead.
 // Each event picks a new position. Its footprint remains in its own cell.
@@ -355,6 +362,10 @@ void main(){
    c=mix(c,bg/6.,.74)*vec3(.76,.83,.98);
  }
  float linearZ=nearPlane*farPlane/(farPlane-dist*(farPlane-nearPlane));
+ if(campusPass>1.5){
+    c*=contact(vUv,linearZ);
+    c=lastLight(c,vUv);
+ }
  if(aperture>.0)c=defocusScene(c,linearZ);
  if(blur>.0){
    vec3 m=vec3(0.);
@@ -388,6 +399,7 @@ void main(){
  c*=expose*(1.-smoothstep(.04,.6,r)*(.46+boost*.49));
  c+=vec3(1.,.018,.002)*impact*r*1.2+(.14+.86*tint)*boost*pow(2.*r,3.)*.44;
  c+=flash*vec3(.4,.25,.048)*r;
+ if(campusPass>.5)c=campusStock(c);
  c=pow(max(vec3(0.),c),vec3(1.061));
  c=c/(1.+c*.23);
  c=clamp(c,0.,1.);
@@ -429,18 +441,18 @@ export class Cinema{
     this.blur=[1,2,3,4].map(()=>new T.WebGLRenderTarget(8,8,{type:hdr,depthBuffer:false}))
     const sky=this.sky=new T.Mesh(new T.SphereGeometry(2080,36,20),makeShader(
       'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',skyFS,
-      {t:0,horizon:new T.Color(),zenith:new T.Color(),rain:0,day:0,mist:s.fog.color},{depthWrite:false,side:T.BackSide}))
+      {t:0,horizon:new T.Color(),zenith:new T.Color(),rain:0,day:0,relief:1,mist:s.fog.color},{depthWrite:false,side:T.BackSide}))
     sky.renderOrder=-100;s.add(sky)
     const water=this.water=new T.Mesh(new T.PlaneGeometry(104,3150).rotateX(-Math.PI/2),makeShader(
       'varying vec4 ref;varying vec3 world; uniform mat4 coord; void main(){vec4 p=modelMatrix*vec4(position,1.);world=p.xyz;ref=coord*p;gl_Position=projectionMatrix*viewMatrix*p;}',waterFS,
-      {coord:new T.Matrix4(),surface:this.mirror.texture,t:0,rain:0,showers:0,mist:s.fog.color}))
+      {coord:new T.Matrix4(),surface:this.mirror.texture,t:0,rain:0,showers:0,lake:0,lakeAir:0,mist:s.fog.color}))
     water.position.z=-500;s.add(water)
     const extra={depthTest:false,depthWrite:false}
     this.filter=makeShader(quadVS,blurFS,{px:new T.Vector2(),src:null,thresh:0},extra)
     this.eyes=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:hdr,depthBuffer:false}))
     this.measure=makeShader(quadVS,meterFS,{settle:1,imageTex:this.buffer.texture,history:this.eyes[0].texture},extra)
     this.final=makeShader(quadVS,gradeFS,{base:this.buffer.texture,depth:this.buffer.depthTexture,b1:this.blur[0].texture,b2:this.blur[1].texture,b3:this.blur[2].texture,b4:this.blur[3].texture,
-      iris:this.eyes[1].texture,automatic:0,filmMode:0,aperture:0,focal:3,wetGlass:0,speedGlass:0,rainClock:0,edgeAA:0,
+      campusPass:0,sunLens:new T.Vector3(),iris:this.eyes[1].texture,automatic:0,filmMode:0,aperture:0,focal:3,wetGlass:0,speedGlass:0,rainClock:0,edgeAA:0,
       px:new T.Vector2(),glow:.7,boost:0,impact:0,flash:0,expose:1,t:0,blur:0,weather:0,rate:0,tint:new T.Color(),menu:0,nearPlane:0,farPlane:0,unproject:this.cam.projectionMatrixInverse,worldMat:this.cam.matrixWorld},extra)
     this.defocus=makeShader(quadVS,`varying vec2 vUv;
       uniform sampler2D src;
@@ -479,6 +491,7 @@ export class Cinema{
     for(let i=1;i<8;i++)if(i!==2&&i!==3)levels[i]=a[i]+(b[i]-a[i])*blend
     const day=levels[4]
     this.variation=.042+.178*mist+.128*rain
+    this.campusAir=levels[1]*(.86-.192*mist)
     this.scene.fog.color.lerpColors(a[0],b[0],blend);this.scene.fog.density=levels[1]
     u.horizon.value.lerpColors(a[2],b[2],blend)
     u.zenith.value.lerpColors(a[3],b[3],blend)
@@ -488,13 +501,18 @@ export class Cinema{
     this.moon.intensity=1.05+day;this.light.intensity=.68+day*.45
     this.expose=levels[7]
   }
+  campusDensity(t){
+    return this.campusAir*(1+Math.sin(t*.21+this.cam.position.z*.002)*this.variation*.61)
+  }
   draw(t,opts={}){
     const {r,cam,planeCam:mirror,scene:s,water}=this
     r.info.reset();cam.updateMatrixWorld()
     const climate=this.lightLevels
     const variation=this.variation
     const breath=Math.sin(t*.21+cam.position.z*.002)*variation
-    s.fog.density=climate[1]*(1+breath)
+    s.fog.density=opts.campus?this.campusDensity(t):climate[1]*(1+breath)
+    water.material.uniforms.lakeAir.value=s.fog.density
+    this.water.material.uniforms.lake.value=+!!opts.campus
     this.final.uniforms.weather.value=climate[6]*(1+breath)
     this.water.material.uniforms.rain.value=climate[5]*(1+breath)
     this.sky.material.uniforms.rain.value=climate[5]*(.91+breath*.5)
@@ -503,9 +521,10 @@ export class Cinema{
     this.light.intensity=.68+climate[4]*.45+flash*1.2
     this.sky.material.uniforms.t.value=t;water.material.uniforms.t.value=t
     const shore=Math.abs(cam.position.x)
-    const overlooksRiver=shore<190||cam.position.y>55
+    const overlooksRiver=opts.campus?opts.lakeInView:shore<190||cam.position.y>55
     const refresh=this.split?true:opts.hero?this.frames%2===0:this.grade!=='low'||this.frames%3===0
-    if(opts.reflect!==false&&overlooksRiver&&refresh){
+    const updateLake=opts.campusView?.probe?.refresh(this,overlooksRiver&&opts.reflect!==false,opts.flying,opts.photo)??true
+    if(opts.reflect!==false&&overlooksRiver&&refresh&&updateLake){
       mirror.position.copy(cam.position);mirror.position.y*=-1
       mirror.up.set(0,1,0).applyQuaternion(cam.quaternion);mirror.up.y*=-1
       const target=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion);target.y*=-1
@@ -513,9 +532,11 @@ export class Cinema{
       mirror.updateMatrixWorld()
       water.material.uniforms.coord.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
       water.visible=false;this.sky.position.copy(mirror.position)
+      opts.campusView?.tiles.cull(mirror)
       r.setRenderTarget(this.mirror);r.render(s,mirror);water.visible=true
     }
     this.sky.position.copy(cam.position)
+    opts.campusView?.tiles.cull(cam)
     r.setRenderTarget(this.buffer);r.render(s,cam)
     // Reuse three downsample passes for a soft city backdrop, then render the airframe in focus.
     if(opts.hangar){
@@ -536,12 +557,12 @@ export class Cinema{
       r.autoClear=false;r.clearDepth();r.render(opts.hero.scene,opts.hero.cam);r.autoClear=true
     }
     const u=this.final.uniforms,f=this.filter.uniforms
-    u.glow.value=this.grade==='low'?0:opts.glow??.8
+    u.glow.value=this.grade==='low'?0:(opts.glow??.8)*(opts.campus?.55:1)
     if(u.glow.value){
       let src=this.buffer;this.post.material=this.filter
       for(const target of this.blur){
         const first=src===this.buffer
-        f.thresh.value=first?.29:-.32;f.src.value=src.texture;f.px.value.set(1.1/src.width,1.1/src.height)
+        f.thresh.value=first?(opts.campus?.52:.29):-.32;f.src.value=src.texture;f.px.value.set(1.1/src.width,1.1/src.height)
         r.setRenderTarget(target);r.render(this.post,this.flatCam);src=target
       }
     }
@@ -563,11 +584,20 @@ export class Cinema{
     u.filmMode.value=opts.photo?.filter??0
     u.aperture.value=opts.photo?.aperture??0
     u.focal.value=opts.photo?.hideDrone?-1:opts.focal||3
-    u.edgeAA.value=+(this.grade==='high'||!!opts.photo)
+    u.edgeAA.value=+(this.grade==='high'||!!opts.photo||opts.campus&&this.grade!=='low')
+    u.campusPass.value=opts.campus?(this.grade==='low'||(this.handheld&&this.grade!=='high')?1:2):0
+    if(opts.campus){
+      const lens=u.sunLens.value
+      lens.set(-.267,.128,-1.).transformDirection(cam.matrixWorldInverse)
+      const behind=lens.z>-.3
+      lens.applyMatrix4(cam.projectionMatrix)
+      lens.x=.5+lens.x*.5;lens.y=.5+lens.y*.5
+      lens.z=behind?0:Math.max(0,2*climate[4]-1)
+    }
     // Integrate airflow instead of multiplying absolute time by speed.
     // Acceleration changes drift continuously, even after an orbiting photo.
     const wet=!opts.gentle&&opts.flying&&!opts.photo&&this.grade!=='low'?this.precipitation:0
-    u.wetGlass.value=wet
+    u.wetGlass.value=wet*(1-.91*(opts.cover||0))
     if(wet>.01){
       const delta=t-(this.glassTime??-1), air=Math.min(1,(opts.speed||0)*.015+(opts.boost||0)*.29)
       if(delta<0||delta>.33){
