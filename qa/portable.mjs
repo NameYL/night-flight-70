@@ -7,6 +7,9 @@ import {mkdirSync,readFileSync,readdirSync} from 'node:fs'
 const online=process.argv.includes('--pages')
 const touch=process.argv.includes('--touch')
 const win=process.platform==='win32'
+// The hosted Windows VM draws WebGL in software. Keep the desktop layout,
+// lower pixel count, and exercise keyboard controls as well as pointer input.
+const software=!online&&!touch&&process.env.NF_SOFTWARE_GL==='1'
 const mac=process.argv.includes('--mac')
 const folder=mac?'夜航70':'NightFlight70'
 const target=online?'https://nameyl.github.io/night-flight-70/':pathToFileURL(resolve(process.env.NF_PORTABLE_ROOT||'.tools/夜航 70',folder,'game/NightFlight70.html')).href
@@ -19,12 +22,13 @@ const browser=await chromium.launch({headless:true,channel:win?'msedge':'chrome'
   env:win?process.env:{...process.env,HOME:resolve('.tools')}})
 try{
   const ctx=await browser.newContext({offline:!online,hasTouch:touch,isMobile:touch,
-    viewport:touch?{width:844,height:390}:{width:1366,height:768},deviceScaleFactor:touch?2:1})
+    viewport:touch?{width:844,height:390}:software?{width:960,height:540}:{width:1366,height:768},
+    deviceScaleFactor: touch ? 2 : software ? 0.5 : 1})
   const page=await ctx.newPage()
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,450))})
-  page.setDefaultTimeout(40000)
+  page.setDefaultTimeout(software?120000:40000)
   const response=await page.goto(target,{waitUntil:'load'})
   if(online){
     assert.equal(response.status(),200)
@@ -32,7 +36,14 @@ try{
   }
   await page.waitForSelector('#home:visible')
   console.log('Menu loaded',await page.title(),browser.version())
-  const hit=sel=>page.locator(sel)[touch?'tap':'click']()
+  const hit=async sel=>{
+    const target=page.locator(sel)
+    if(touch)return target.tap()
+    if(!software||sel==='#locker'||sel.includes('"skip"'))return target.click()
+    await target.waitFor({state:'visible'})
+    assert.ok(await target.isEnabled(),sel)
+    await target.press('Enter')
+  }
   await page.waitForSelector('#routeSwitch:visible')
   assert.equal(await page.locator('#nav [data-action=daily]').textContent().then(s=>s.trim()),'挑战中心')
   await hit('#locker')
@@ -92,13 +103,18 @@ try{
     const action=name=>hit('[data-action="'+name+'"]:visible')
     await action('pause');await action('menu')
     for(const [i,file] of samples.entries()){
+      console.log('Opening packaged replay',i+1,file)
       await action('career')
       await page.locator('#ghostFile').setInputFiles(resolve(demo,file))
       await page.waitForSelector('#card[data-kind="invite"]')
       assert.ok((await page.locator('#card .banner').textContent()).includes(['犀浦','峨眉','东部','唐山'][i]))
       await action('guestReplay');await page.waitForSelector('#replay:visible')
       await page.waitForTimeout(360)
-      await action('skip');await page.waitForSelector('#card[data-kind="invite"]')
+      await page.waitForSelector('#replay [data-action="skip"]:visible')
+      if(software&&i%2)await page.keyboard.press('Escape')
+      else await action('skip')
+      await page.waitForSelector('#card[data-kind="invite"]')
+      console.log('PASS replay',i+1,'returned to invitation',software&&i%2?'Escape':'pointer')
       await hit('#card .close')
     }
     assert.ok(!await page.evaluate(()=>window.nf),'No QA-only runtime enabled for packaged users')

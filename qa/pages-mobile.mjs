@@ -34,14 +34,17 @@ const check=message=>{console.log('PASS',message);log.push(message)}
 const cache=async()=>{
  await p.waitForFunction(()=>!!navigator.serviceWorker?.controller)
  await p.waitForFunction(async expected=>{
-  const entries=await caches.keys()
-  for(const key of entries.filter(s=>s.startsWith('nf70:/night-flight-70/:'))){
-   const c=await caches.open(key),r=await c.match('./index.html')
-   if(!r||(await c.keys()).length!==6)continue
-   const bytes=await crypto.subtle.digest('SHA-256',await r.arrayBuffer())
-   if(Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')===expected)return true
-  }
-  return false
+  // A freshly installed cache can exist before its worker controls the page.
+  // Wait for takeover before cutting the network for the first offline launch.
+  const reg=await navigator.serviceWorker.getRegistration()
+  if(!reg||reg.installing||reg.waiting||reg.active?.state!=='activated'||
+     navigator.serviceWorker.controller!==reg.active)return false
+  const entries=(await caches.keys()).filter(s=>s.startsWith('nf70:/night-flight-70/:'))
+  if(entries.length!==1)return false
+  const c=await caches.open(entries[0]),r=await c.match('./index.html')
+  if(!r||(await c.keys()).length!==6)return false
+  const bytes=await crypto.subtle.digest('SHA-256',await r.arrayBuffer())
+  return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')===expected
  },expected,{polling:350})
 }
 const chosen=async()=>{

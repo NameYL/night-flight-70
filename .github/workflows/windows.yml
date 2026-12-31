@@ -8,7 +8,7 @@ permissions:
 jobs:
   play:
     runs-on: windows-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,4 +39,5 @@ jobs:
       - name: Launch Edge offline and fly from the extracted archive
         env:
           NF_PORTABLE_ROOT: .tools/夜航 70
+          NF_SOFTWARE_GL: "1"
         run: node qa/portable.mjs --windows
